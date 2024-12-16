@@ -1,7 +1,6 @@
 # Accessible Version of Table 12
 
-divorce_t12_input <- divorce_t12_input %>% arrange(Year, Quarter) %>% 
-  filter(Case != 'Judicial Separation' | Quarter < '2023 Q2')
+divorce_t12_input <- divorce_t12_input %>% arrange(Year, Quarter)
 
 
 divorce_applications <- divorce_t12_input %>% filter(Stage == 'Petition')
