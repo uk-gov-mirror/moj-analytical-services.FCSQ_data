@@ -14,10 +14,10 @@ pub_ca_ind_child_year <- child_act_pub %>%
   summarise(pub_ind_child = sum_na(Count))
 
 #Applications made
-pub_ca_app_made_year <- child_act_pub %>%
-  filter(Type == 'Application', Count_type == 'Application events') %>% 
-  group_by(Year) %>% 
-  summarise(pub_app_made = sum_na(Count))
+# pub_ca_app_made_year <- child_act_pub %>%
+#   filter(Type == 'Application', Count_type == 'Application events') %>% 
+#   group_by(Year) %>% 
+#   summarise(pub_app_made = sum_na(Count))
 
 #Total orders applied for (Without Child Arrangement Change)
 pub_ca_ord_appl_year <- child_act_pub %>%
@@ -41,18 +41,19 @@ pub_child_arr_split_year <- child_act_pub %>%
 # Until child arrangement can be split again, it's the split that is removed from 2021 and onwards
 pub_child_arr_combine_join <- pub_ca_ord_appl_year %>% 
   left_join(pub_child_arr_comb_year, by = 'Year') %>% 
-  filter(Year < 2021) %>% 
+  filter(Year < 2021 | Year >= 2025) %>% 
   mutate(combine_col = pub_ord_appl - pub_child_arr_comb_appl) %>% 
   select(Year, combine_col)
 
 pub_child_arr_split_join <- pub_ca_ord_appl_year %>% 
   left_join(pub_child_arr_split_year, by = 'Year') %>% 
-  filter(Year >= 2021) %>% 
+  filter(Year >= 2021, Year < 2025) %>% 
   mutate(combine_col = pub_ord_appl - pub_child_arr_split_appl) %>% 
   select(Year, combine_col)
 
 # Recombining to get final total orders applied for
-pub_ca_ord_appl_year <- bind_rows(pub_child_arr_combine_join, pub_child_arr_split_join) %>% 
+pub_ca_ord_appl_year <- bind_rows(pub_child_arr_combine_join, pub_child_arr_split_join) %>%
+  arrange(Year) %>% 
   rename(pub_ord_appl = combine_col)
 
 
@@ -84,18 +85,19 @@ pub_child_arr_split_ord_year <- child_act_pub %>%
 # Until child arrangement can be split again, it's the split that is removed from 2021 and onwards
 pub_child_arr_combine_ord_join <- pub_ca_ord_made_year %>% 
   left_join(pub_child_arr_comb_ord_year, by = 'Year') %>% 
-  filter(Year < 2021) %>% 
+  filter(Year < 2021 | Year >= 2025) %>% 
   mutate(combine_col = pub_ord_made - pub_child_arr_comb_ord_made) %>% 
   select(Year, combine_col)
 
 pub_child_arr_split_ord_join <- pub_ca_ord_made_year %>% 
   left_join(pub_child_arr_split_ord_year, by = 'Year') %>% 
-  filter(Year >= 2021) %>% 
+  filter(Year >= 2021, Year < 2025) %>% 
   mutate(combine_col = pub_ord_made - pub_child_arr_split_ord_made) %>% 
   select(Year, combine_col)
 
 # Recombining to get final total orders made
 pub_ca_ord_made_year <- bind_rows(pub_child_arr_combine_ord_join, pub_child_arr_split_ord_join) %>% 
+  arrange(Year) %>% 
   rename(pub_ord_made = combine_col)
 
 #Disposals made
@@ -119,18 +121,19 @@ pub_child_arr_split_disp_year <- child_act_pub %>%
 
 pub_child_arr_combine_disp_join <- pub_ca_disp_made_year %>% 
   left_join(pub_child_arr_comb_disp_year, by = 'Year') %>% 
-  filter(Year < 2021) %>% 
+  filter(Year < 2021 | Year >= 2025) %>% 
   mutate(combine_col = pub_disp_made - pub_child_arr_comb_disp_made) %>% 
   select(Year, combine_col)
 
 pub_child_arr_split_disp_join <- pub_ca_disp_made_year %>% 
   left_join(pub_child_arr_split_disp_year, by = 'Year') %>% 
-  filter(Year >= 2021) %>% 
+  filter(Year >= 2021, Year < 2025) %>% 
   mutate(combine_col = pub_disp_made - pub_child_arr_split_disp_made) %>% 
   select(Year, combine_col)
 
 # Recombining to get final total orders made
 pub_ca_disp_made_year <- bind_rows(pub_child_arr_combine_disp_join, pub_child_arr_split_disp_join) %>% 
+  arrange(Year) %>% 
   rename(pub_disp_made = combine_col)
 
 #Cases disposed
@@ -140,7 +143,7 @@ pub_ca_case_close_year <- child_act_pub %>%
   summarise(pub_case_close = sum_na(Count))
 
 #Gathering the public law annual tables and joining them together into one data frame
-pub_annual_tables <- list(pub_ca_ind_child_year, pub_ca_app_made_year, pub_ca_ord_appl_year, pub_ca_case_start_year,
+pub_annual_tables <- list(pub_ca_ind_child_year, pub_ca_ord_appl_year, pub_ca_case_start_year,
                           pub_ca_ord_made_year, pub_ca_disp_made_year, pub_ca_case_close_year)
 
 pub_join_year <- reduce(pub_annual_tables, left_join, by = 'Year')
@@ -297,10 +300,10 @@ pub_ca_ind_child_qtr <- child_act_pub %>%
   mutate(Year = as.double(Year))
 
 #Applications made
-pub_ca_app_made_qtr <- child_act_pub %>%
-  filter(Type == 'Application', Count_type == 'Application events') %>% 
-  group_by(Year, Qtr) %>% 
-  summarise(pub_app_made = sum_na(Count))
+# pub_ca_app_made_qtr <- child_act_pub %>%
+#   filter(Type == 'Application', Count_type == 'Application events') %>% 
+#   group_by(Year, Qtr) %>% 
+#   summarise(pub_app_made = sum_na(Count))
 
 #Total orders applied for
 pub_ca_ord_appl_qtr <- child_act_pub %>%
@@ -324,18 +327,19 @@ pub_child_arr_split_qtr <- child_act_pub %>%
 # Until child arrangement can be split again, it's the split that is removed from 2021 and onwards
 pub_child_arr_combine_qtr_join <- pub_ca_ord_appl_qtr %>% 
   left_join(pub_child_arr_comb_qtr, by = c('Year', 'Qtr')) %>% 
-  filter(Year < 2021) %>% 
+  filter(Year < 2021 | Year >= 2025) %>% 
   mutate(combine_col = pub_ord_appl - pub_child_arr_comb_appl) %>% 
   select(Year, Qtr, combine_col)
 
 pub_child_arr_split_qtr_join <- pub_ca_ord_appl_qtr %>% 
   left_join(pub_child_arr_split_qtr, by = c('Year', 'Qtr')) %>% 
-  filter(Year >= 2021) %>% 
+  filter(Year >= 2021, Year < 2025) %>% 
   mutate(combine_col = pub_ord_appl - pub_child_arr_split_appl) %>% 
   select(Year, Qtr, combine_col)
 
 # Recombining to get final total orders applied for
 pub_ca_ord_appl_qtr <- bind_rows(pub_child_arr_combine_qtr_join, pub_child_arr_split_qtr_join) %>% 
+  arrange(Year) %>% 
   rename(pub_ord_appl = combine_col)
 
 #Cases starting
@@ -366,18 +370,19 @@ pub_child_arr_split_ord_qtr <- child_act_pub %>%
 # Until child arrangement can be split again, it's the split that is removed from 2021 and onwards
 pub_child_arr_combine_ord_qtr_join <- pub_ca_ord_made_qtr %>% 
   left_join(pub_child_arr_comb_ord_qtr, by = c('Year', 'Qtr')) %>% 
-  filter(Year < 2021) %>% 
+  filter(Year < 2021 | Year >= 2025) %>% 
   mutate(combine_col = pub_ord_made - pub_child_arr_comb_ord_made) %>% 
   select(Year, Qtr, combine_col)
 
 pub_child_arr_split_ord_qtr_join <- pub_ca_ord_made_qtr %>% 
   left_join(pub_child_arr_split_ord_qtr, by = c('Year', 'Qtr')) %>% 
-  filter(Year >= 2021) %>% 
+  filter(Year >= 2021, Year < 2025) %>% 
   mutate(combine_col = pub_ord_made - pub_child_arr_split_ord_made) %>% 
   select(Year, Qtr, combine_col)
 
 # Recombining to get final total orders made
-pub_ca_ord_made_qtr <- bind_rows(pub_child_arr_combine_ord_qtr_join, pub_child_arr_split_ord_qtr_join) %>% 
+pub_ca_ord_made_qtr <- bind_rows(pub_child_arr_combine_ord_qtr_join, pub_child_arr_split_ord_qtr_join) %>%
+  arrange(Year) %>% 
   rename(pub_ord_made = combine_col)
 
 #Disposals made
@@ -401,18 +406,19 @@ pub_child_arr_split_disp_qtr <- child_act_pub %>%
 
 pub_child_arr_combine_disp_qtr_join <- pub_ca_disp_made_qtr %>% 
   left_join(pub_child_arr_comb_disp_qtr, by = c('Year', 'Qtr')) %>% 
-  filter(Year < 2021) %>% 
+  filter(Year < 2021 | Year >= 2025) %>% 
   mutate(combine_col = pub_disp_made - pub_child_arr_comb_disp_made) %>% 
   select(Year, Qtr, combine_col)
 
 pub_child_arr_split_disp_qtr_join <- pub_ca_disp_made_qtr %>% 
   left_join(pub_child_arr_split_disp_qtr, by = c('Year', 'Qtr')) %>% 
-  filter(Year >= 2021) %>% 
+  filter(Year >= 2021, Year < 2025) %>% 
   mutate(combine_col = pub_disp_made - pub_child_arr_split_disp_made) %>% 
   select(Year, Qtr, combine_col)
 
 # Recombining to get final total orders made
 pub_ca_disp_made_qtr <- bind_rows(pub_child_arr_combine_disp_qtr_join, pub_child_arr_split_disp_qtr_join) %>% 
+  arrange(Year) %>% 
   rename(pub_disp_made = combine_col)
 
 #Cases disposed
@@ -422,7 +428,7 @@ pub_ca_case_close_qtr <- child_act_pub %>%
   summarise(pub_case_close = sum_na(Count))
 
 #Gathering the public law quarterly tables and joining them together
-pub_qtr_tables <- list(pub_ca_ind_child_qtr, pub_ca_app_made_qtr, pub_ca_ord_appl_qtr, pub_ca_case_start_qtr,
+pub_qtr_tables <- list(pub_ca_ind_child_qtr, pub_ca_ord_appl_qtr, pub_ca_case_start_qtr,
                           pub_ca_ord_made_qtr, pub_ca_disp_made_qtr, pub_ca_case_close_qtr)
 
 pub_join_qtr <- reduce(pub_qtr_tables, left_join, by = c('Year', 'Qtr'))

@@ -27,9 +27,11 @@ t3_child_pub_year <- child_act_csv %>%
 
 #Putting together a template of all the years and orders in the right order.
 #Full join on character() emulates a cross join. Each year should have the listed orders in the lookup even when the amount appearing is 0
+#Adding a new column that changes order code for combined child arrangement orders so I can order them more easily
 t3_pub_order_template_year <- t3_orders %>% filter(Public_or_Private != 'Private law') %>% 
   full_join(t3_years, by = character())%>% 
-  arrange(as.numeric(Order_type_code)) %>% distinct(Year, `Order type`, Order_category)
+  mutate(Order_type_code_alt = if_else(Order_type_code == 2999, '28.5', Order_type_code)) %>% 
+  arrange(as.numeric(Order_type_code_alt)) %>% distinct(Year, `Order type`, Order_category)
 
 #Joining together and pivoting to get the data in the right shape
 #Final step replaces any na with 0
@@ -52,9 +54,11 @@ t3_child_pub_qtr <- child_act_csv %>%
   summarise(Count = sum_na(Count)) %>% ungroup() 
 
 #Putting together a template of all the quarters and orders in the right order
+#Adding a new column that changes order code for combined child arrangement orders so I can order them more easily
 t3_pub_order_template_qtr <- t3_orders %>% filter(Public_or_Private != 'Private law') %>% 
   full_join(t3_quarter, by = character())%>% 
-  arrange(as.numeric(Order_type_code)) %>% distinct(Year, Qtr, `Order type`, Order_category)
+  mutate(Order_type_code_alt = if_else(Order_type_code == 2999, '28.5', Order_type_code)) %>% 
+  arrange(as.numeric(Order_type_code_alt)) %>% distinct(Year, Qtr, `Order type`, Order_category)
 
 #Joining together and pivoting to get the data in the right shape
 #Final step replaces any na with 0 and selects the last four quarters only
@@ -85,7 +89,8 @@ t3_child_priv_year <- child_act_csv %>%
 #Putting together a template of all the years and orders in the right order
 t3_priv_order_template_year <- t3_orders %>% filter(Public_or_Private != 'Public law') %>% 
   full_join(t3_years, by = character())%>% 
-  arrange(as.numeric(Order_type_code)) %>% distinct(Year, `Order type`, Order_category)
+  mutate(Order_type_code_alt = if_else(Order_type_code == 2999, '28.5', Order_type_code)) %>%
+  arrange(as.numeric(Order_type_code_alt)) %>% distinct(Year, `Order type`, Order_category)
 
 #Joining together and pivoting to get the data in the right shape
 #Final step replaces any na with 0
@@ -110,7 +115,8 @@ t3_child_priv_qtr <- child_act_csv %>%
 #Putting together a template of all the quarters and orders in the right order
 t3_priv_order_template_qtr <- t3_orders %>% filter(Public_or_Private != 'Public law') %>% 
   full_join(t3_quarter, by = character())%>% 
-  arrange(as.numeric(Order_type_code)) %>% distinct(Year, Qtr, `Order type`, Order_category)
+  mutate(Order_type_code_alt = if_else(Order_type_code == 2999, '28.5', Order_type_code)) %>%
+  arrange(as.numeric(Order_type_code_alt)) %>% distinct(Year, Qtr, `Order type`, Order_category)
 
 #Joining together and pivoting to get the data in the right shape
 #Final step replaces any na with 0 and selects the last four quarters only
