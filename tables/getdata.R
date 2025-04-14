@@ -55,6 +55,7 @@ priv_law_disposal_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder
 
 probate_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV Probate National', " ", pub_year_quarter, ".csv"), na = na_keys) %>% rename_with(str_to_title)
 probate_timeliness_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV Probate timeliness', " ", pub_year_quarter, ".csv"), na = na_keys) %>% rename_with(str_to_title)
+probate_open_caseload_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV Probate open caseload', " ", pub_year_quarter, ".csv"), na = na_keys) %>% rename_with(str_to_title)
 
 opg_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV OPG Powers of Attorney National', " ", pub_year_quarter, ".csv"), 
                       na =  na_keys) %>% rename_with(str_to_title) %>% select(1:5)
