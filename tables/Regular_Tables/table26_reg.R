@@ -25,21 +25,37 @@ probate_open_caseload_period <- bind_rows(probate_open_caseload_period_years, pr
 
 probate_open_caseload_period_rowcount <- nrow(probate_open_caseload_period)
 
-# formulae
-t25_start <- 13
+#Setting the location of the first cell to be populated in the template
+
+t26_start <- 12
 start_col <- 3
 
-#List info
-t25_list_col <- 3
-t25_list_letter <- num_to_letter(t25_list_col)
-t25_list_a_row <- 7
-t25_list_b_row <- 8
+#Setting the location of where the lists are located in the template 
 
-#Columns in Excel sheet. There are blank columns that are missed out.
-probate_time_blank_cols <- c(6, 9, 13, 16, 20, 23, 27)
-probate_time_columns_all <- seq(from = 3, to = 29)
-probate_time_columns <- setdiff(probate_time_columns_all, probate_time_blank_cols)
-probate_time_rows <- seq(probate_time_rowcount) + t25_start - 1
+t26_list_col <- 2
+t26_list_letter <- num_to_letter(t26_list_col)
+t26_list_a_row <- 7
+t26_list_b_row <- 8
+
+#Setting up the other parameters used in the process
+
+#Empty columns in the template
+
+probate_open_caseload_blank_cols <- c(4,7,11)
+
+#Start and end columns in the template
+
+probate_open_caseload_columns_all <- seq(from = 3, to = 15)
+
+#List of columns to be populated as part of the process
+
+probate_open_caseload_columns <- setdiff(probate_open_caseload_columns_all, probate_open_caseload_blank_cols)
+
+#List of rows to be populated as part of the process
+
+probate_open_caseload_rows <- seq(probate_open_caseload_period_rowcount) + t26_start - 1
+
+#up to here
 
 #Data
 full_t25 <- tibble(Year = probate_time_dates$Year,
