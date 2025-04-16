@@ -75,22 +75,20 @@ full_t26 <- tibble(Year = probate_open_caseload_period$Year,
                    age_24plus = glue('=VLOOKUP(${t26_list_letter}${t26_list_b_row}&${t26_list_letter}${t26_list_a_row}&$A{probate_open_caseload_rows}&$B{probate_open_caseload_rows},\'Table 26 source\'!$A:$O,15,FALSE)'),
                     )
 
-
-# Splitting into year and quarter for formating purposes. Marking as formula columns
+# Splitting into year and quarter for formating purposes and marking as formula columns
 
 t26_reg_year <- full_t26 %>% filter(is.na(Quarter)) %>% mutate(across(.cols = 3:ncol(.), .fns = formula_add))
 
-t25_reg_qtr_a <- full_t25 %>% filter(Year == 2019, !is.na(Quarter)) %>% mutate(across(.cols = 3:ncol(.), .fns = formula_add))
-t25_reg_qtr_b <- full_t25 %>% filter(Year != 2019, !is.na(Quarter)) %>% mutate(across(.cols = 3:ncol(.), .fns = formula_add))
+t26_reg_qtr <- full_t26 %>% filter(!is.na(Quarter)) %>% mutate(across(.cols = 3:ncol(.), .fns = formula_add))
 
-# Marking columns as formula
 
-# time period
+# Setting up the period to be used table template
+
 if(pub_quarter==4){
   
-  timeperiod25 <- paste0("Annually 2020 - ", pub_year, " and quarterly Q2 2019 - Q", pub_quarter," ", pub_year)
+  timeperiod26 <- paste0("Annually 2023 - ", pub_year, " and quarterly Q1 2023 - Q", pub_quarter," ", pub_year)
   
 } else {
   
-  timeperiod25 <- paste0("Annually 2020 - ", pub_year-1, " and quarterly Q2 2019 - Q", pub_quarter," ", pub_year)
+  timeperiod26 <- paste0("Annually 2023 - ", pub_year-1, " and quarterly Q1 2023 - Q", pub_quarter," ", pub_year)
 }
