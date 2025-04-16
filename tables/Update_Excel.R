@@ -978,6 +978,36 @@ na_adder(wb = template,
          lengths = rep(1, length(probate_time_na_columns)),
          start_row = t25_start + nrow(t25_reg_year))
 ############################################################################
+#Probate Open Caseload
+#Table 26
+
+####################################################################
+# Loads and writes the data
+source(paste0(path_to_project, "Regular_Tables/table26_reg.R"))
+openxlsx::writeData(wb = template,
+                    sheet = 'Table_26',
+                    x = timeperiod26,
+                    startRow = 4,
+                    colNames = F)
+
+# data
+
+t26_row_heights <- rep(15, length(notes26))
+t26_note_adjust <- note_adjuster(notes = c(2, 4, 5), table = 26)
+t26_row_heights[t26_note_adjust] <- c(21.4, 21.4, 23.25)
+
+write_formatted_table(workbook = template, 
+                      sheet_name = 'Table_26', 
+                      tables = list(t26_reg_year, t26_reg_qtr), 
+                      notes = notes26,
+                      starting_row = t26_start, 
+                      quarterly_format = c(2, 3),
+                      note_row_heights = t26_row_heights)
+
+
+
+
+############################################################################
 # Extra parts added for formula tables
 
 # Adding sources for formula tables
