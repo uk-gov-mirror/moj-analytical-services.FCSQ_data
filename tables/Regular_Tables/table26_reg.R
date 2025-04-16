@@ -55,44 +55,31 @@ probate_open_caseload_columns <- setdiff(probate_open_caseload_columns_all, prob
 
 probate_open_caseload_rows <- seq(probate_open_caseload_period_rowcount) + t26_start - 1
 
-#up to here
 
-#Data
-full_t25 <- tibble(Year = probate_time_dates$Year,
-                   Quarter = probate_time_dates$Quarter,
-                   probate_grants_issued = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$C$10,\'Table 25 source\'!$A:$K,7,FALSE)'),
-                   probate_sub_to_iss_mean = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$C$10,\'Table 25 source\'!$A:$K,8,FALSE)'),
-                   probate_sub_to_iss_median = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$C$10,\'Table 25 source\'!$A:$K,9,FALSE)'),
+#Defining the structure of the table - including the vlookup formulae used to get the values
+
+full_t26 <- tibble(Year = probate_open_caseload_period$Year,
+                   Quarter = probate_open_caseload_period$Quarter,
+                   total_open_caseload = glue('=VLOOKUP(${t26_list_letter}${t26_list_b_row}&${t26_list_letter}${t26_list_a_row}&$A{probate_open_caseload_rows}&$B{probate_open_caseload_rows},\'Table 26 source\'!$A:$O,6,FALSE)'),
                    blank1 = NA,
-                   probate_doc_to_iss_mean = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$C$10,\'Table 25 source\'!$A:$K,10,FALSE)'),
-                   probate_doc_to_iss_median = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$C$10,\'Table 25 source\'!$A:$K,11,FALSE)'),
+                   cases_halted = glue('=VLOOKUP(${t26_list_letter}${t26_list_b_row}&${t26_list_letter}${t26_list_a_row}&$A{probate_open_caseload_rows}&$B{probate_open_caseload_rows},\'Table 26 source\'!$A:$O,7,FALSE)'),
+                   cases_progressing = glue('=VLOOKUP(${t26_list_letter}${t26_list_b_row}&${t26_list_letter}${t26_list_a_row}&$A{probate_open_caseload_rows}&$B{probate_open_caseload_rows},\'Table 26 source\'!$A:$O,8,FALSE)'),
                    blank2 = NA,
-                   admin_will_grants_issued = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$J$10,\'Table 25 source\'!$A:$K,7,FALSE)'),
-                   admin_will_sub_to_iss_mean = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$J$10,\'Table 25 source\'!$A:$K,8,FALSE)'),
-                   admin_will_sub_to_iss_median = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$J$10,\'Table 25 source\'!$A:$K,9,FALSE)'),
+                   type_probate = glue('=VLOOKUP(${t26_list_letter}${t26_list_b_row}&${t26_list_letter}${t26_list_a_row}&$A{probate_open_caseload_rows}&$B{probate_open_caseload_rows},\'Table 26 source\'!$A:$O,9,FALSE)'),
+                   type_admin_with_will = glue('=VLOOKUP(${t26_list_letter}${t26_list_b_row}&${t26_list_letter}${t26_list_a_row}&$A{probate_open_caseload_rows}&$B{probate_open_caseload_rows},\'Table 26 source\'!$A:$O,10,FALSE)'),
+                   type_admin = glue('=VLOOKUP(${t26_list_letter}${t26_list_b_row}&${t26_list_letter}${t26_list_a_row}&$A{probate_open_caseload_rows}&$B{probate_open_caseload_rows},\'Table 26 source\'!$A:$O,11,FALSE)'),
                    blank3 = NA,
-                   admin_will_doc_to_iss_mean = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$J$10,\'Table 25 source\'!$A:$K,10,FALSE)'),
-                   admin_will_doc_to_iss_median = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$J$10,\'Table 25 source\'!$A:$K,11,FALSE)'),
-                   blank4 = NA,
-                   admin_grants_issued = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$Q$10,\'Table 25 source\'!$A:$K,7,FALSE)'),
-                   admin_sub_to_iss_mean = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$Q$10,\'Table 25 source\'!$A:$K,8,FALSE)'),
-                   admin_sub_to_iss_median = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$Q$10,\'Table 25 source\'!$A:$K,9,FALSE)'),
-                   blank5 = NA,
-                   admin_doc_to_iss_mean = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$Q$10,\'Table 25 source\'!$A:$K,10,FALSE)'),
-                   admin_doc_to_iss_median = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$Q$10,\'Table 25 source\'!$A:$K,11,FALSE)'),
-                   blank6 = NA,
-                   all_grants_grants_issued = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$X$10,\'Table 25 source\'!$A:$K,7,FALSE)'),
-                   all_grants_sub_to_iss_mean = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$X$10,\'Table 25 source\'!$A:$K,8,FALSE)'),
-                   all_grants_sub_to_iss_median = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$X$10,\'Table 25 source\'!$A:$K,9,FALSE)'),
-                   blank7 = NA,
-                   all_grants_doc_to_iss_mean = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$X$10,\'Table 25 source\'!$A:$K,10,FALSE)'),
-                   all_grants_doc_to_iss_median = glue('=VLOOKUP(${t25_list_letter}${t25_list_a_row}&$A{probate_time_rows}&$B{probate_time_rows}&${t25_list_letter}${t25_list_b_row}&$X$10,\'Table 25 source\'!$A:$K,11,FALSE)'),
-                   
-)
+                   age_0to6 = glue('=VLOOKUP(${t26_list_letter}${t26_list_b_row}&${t26_list_letter}${t26_list_a_row}&$A{probate_open_caseload_rows}&$B{probate_open_caseload_rows},\'Table 26 source\'!$A:$O,12,FALSE)'),
+                   age_6to12 = glue('=VLOOKUP(${t26_list_letter}${t26_list_b_row}&${t26_list_letter}${t26_list_a_row}&$A{probate_open_caseload_rows}&$B{probate_open_caseload_rows},\'Table 26 source\'!$A:$O,13,FALSE)'),
+                   age_12to24 = glue('=VLOOKUP(${t26_list_letter}${t26_list_b_row}&${t26_list_letter}${t26_list_a_row}&$A{probate_open_caseload_rows}&$B{probate_open_caseload_rows},\'Table 26 source\'!$A:$O,14,FALSE)'),
+                   age_24plus = glue('=VLOOKUP(${t26_list_letter}${t26_list_b_row}&${t26_list_letter}${t26_list_a_row}&$A{probate_open_caseload_rows}&$B{probate_open_caseload_rows},\'Table 26 source\'!$A:$O,15,FALSE)'),
+                    )
 
 
 # Splitting into year and quarter for formating purposes. Marking as formula columns
-t25_reg_year <- full_t25 %>% filter(is.na(Quarter)) %>% mutate(across(.cols = 3:ncol(.), .fns = formula_add))
+
+t26_reg_year <- full_t26 %>% filter(is.na(Quarter)) %>% mutate(across(.cols = 3:ncol(.), .fns = formula_add))
+
 t25_reg_qtr_a <- full_t25 %>% filter(Year == 2019, !is.na(Quarter)) %>% mutate(across(.cols = 3:ncol(.), .fns = formula_add))
 t25_reg_qtr_b <- full_t25 %>% filter(Year != 2019, !is.na(Quarter)) %>% mutate(across(.cols = 3:ncol(.), .fns = formula_add))
 
