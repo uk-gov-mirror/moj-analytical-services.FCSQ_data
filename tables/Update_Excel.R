@@ -993,19 +993,17 @@ openxlsx::writeData(wb = template,
 # data
 
 t26_row_heights <- rep(15, length(notes26))
-t26_note_adjust <- note_adjuster(notes = c(2, 4, 5), table = 26)
-t26_row_heights[t26_note_adjust] <- c(21.4, 21.4, 23.25)
+t26_note_adjust <- note_adjuster(notes = c(3, 4, 6), table = 26)
+t26_row_heights[t26_note_adjust] <- c(53, 25, 44)
 
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_26', 
-                      tables = list(t26_reg_year, t26_reg_qtr), 
+                      tables = list(t26_reg_year, t26_reg_qtr),
                       notes = notes26,
                       starting_row = t26_start, 
                       quarterly_format = c(2, 3),
-                      note_row_heights = t26_row_heights)
-
-
-
+                      note_row_heights = t26_row_heights
+                     )
 
 ############################################################################
 # Extra parts added for formula tables

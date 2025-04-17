@@ -4,7 +4,7 @@
 # The new Table 22 is now added which causes some rearrangements of the older tables. This is labelled table 22a in R despite currently being the 22nd table in the workbook 
 
 # Note Table 14 has been removed but due to keeping variable names the same in R, note14 will simply be ignored
-no_tables <- 25
+no_tables <- 26
 no_tables_seq <- append(seq(no_tables), '10b', after = 10) %>% append('12b', after = 13) %>% append('22a', after = 24)
 table_numbers <- glue('Table {no_tables_seq}')
 
@@ -45,6 +45,7 @@ table_sources_reg <- c("HMCTS FamilyMan and Core Case Data",
                    "HMCTS FamilyMan",
                    "Office of the Public Guardian data management systems SIRIUS and Casrec",
                    "HMCTS ProbateMan system to Q1 2019, HMCTS Core Case Data from Q2 2019, HMCTS Pentaho system (contested cases only)",
+                   "HMCTS Core Case Data",
                    "HMCTS Core Case Data")
 
 # notes added to regular tables
