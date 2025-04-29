@@ -19,13 +19,13 @@ names(rev_notes_list) <- glue('t{no_tables_seq}')
 notes_list <- map(no_tables_seq, ~ notes_select(notes_no_rev, .x))
 
 table_sources_reg <- c("HMCTS FamilyMan and Core Case Data",
-                   "HMCTS FamilyMan",
-                   "HMCTS FamilyMan",
-                   "HMCTS FamilyMan",
-                   "HMCTS FamilyMan",
-                   "HMCTS FamilyMan",
-                   "HMCTS FamilyMan",
-                   "HMCTS FamilyMan",
+                   "HMCTS FamilyMan and Core Case Data",
+                   "HMCTS FamilyMan and Core Case Data",
+                   "HMCTS FamilyMan and Core Case Data",
+                   "HMCTS FamilyMan and Core Case Data",
+                   "HMCTS FamilyMan and Core Case Data",
+                   "HMCTS FamilyMan and Core Case Data",
+                   "HMCTS FamilyMan and Core Case Data",
                    "HMCTS FamilyMan",
                    "HMCTS FamilyMan and Core Case Data",
                    "HMCTS Core Case Data",
@@ -38,7 +38,7 @@ table_sources_reg <- c("HMCTS FamilyMan and Core Case Data",
                    "HMCTS FamilyMan",
                    "HMCTS One Performance Truth (OPT) system",
                    "HMCTS One Performance Truth (OPT) system",
-                   "HMCTS FamilyMan",
+                   "HMCTS FamilyMan and Core Case Data",
                    "HMCTS FamilyMan and Core Case Data",
                    "Court of Protection data management system",
                    "Court of Protection data management system",
@@ -46,7 +46,7 @@ table_sources_reg <- c("HMCTS FamilyMan and Core Case Data",
                    "Office of the Public Guardian data management systems SIRIUS and Casrec",
                    "HMCTS ProbateMan system to Q1 2019, HMCTS Core Case Data from Q2 2019, HMCTS Pentaho system (contested cases only)",
                    "HMCTS Core Case Data",
-                   "HMCTS Core Case Data")
+                   "HMCTS Core Case Data" )
 
 # notes added to regular tables
 reg_notes <- pmap(list(notes_list, table_sources_reg, rev_notes_list), make_reg_notes)

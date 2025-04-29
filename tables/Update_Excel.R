@@ -59,8 +59,8 @@ t1_note_heights <- rep(14.3, length(notes1))
 
 
 
-t1_note_adjust <- note_adjuster(notes = c(2, 13), table = 1)
-t1_note_heights[t1_note_adjust] = c(23.25, 20.7)
+t1_note_adjust <- note_adjuster(notes = c(1), table = 1)
+t1_note_heights[t1_note_adjust] = c(25)
 
 # Writing the data and notes into the template
 write_formatted_table(workbook = template, 
@@ -77,7 +77,7 @@ write_formatted_table(workbook = template,
 na_cols <- c(3, 4, 7, 10, 11, 13, 14, 17, 20, 21)
 na_adder(wb = template,
          sheet = 'Table_1',
-         value = "-",
+         value = "[x]",
          cols = na_cols,
          lengths = rep(5, length(na_cols)),
          start_row = t1_start)
@@ -86,14 +86,14 @@ na_adder(wb = template,
 na_cols_fmpo_fgm <- c(8, 9, 18, 19)
 na_adder(wb = template,
          sheet = 'Table_1',
-         value = "..",
+         value = "[x]",
          cols = na_cols_fmpo_fgm,
          lengths = c(3, 9, 3, 9),
          start_row = t1_start)
 
 na_adder(wb = template,
          sheet = 'Table_1',
-         value = "..",
+         value = "[x]",
          cols = c(9, 19),
          lengths = c(18, 18),
          start_row = t1_start + nrow(t1_reg_year))
@@ -168,9 +168,9 @@ openxlsx::writeData(wb = template,
 t2_start <- 11
 t2_note_heights <- rep(14.3, length(notes2))
 
-t2_note_adjust <- note_adjuster(notes = c(1, 4, 14), table = 2)
+t2_note_adjust <- note_adjuster(notes = c(5), table = 2)
 
-t2_note_heights[t2_note_adjust] = c(21.8, 22.2, 20.7)
+t2_note_heights[t2_note_adjust] = c(25)
 
 # writing the data and notes
 write_formatted_table(workbook = template, 
@@ -218,8 +218,8 @@ source(paste0(path_to_project, "Regular_Tables/table5_reg.R"))
 
 t5_start <- 8
 t5_note_heights <- rep(14.3, length(notes5))
-t5_note_adjust <- note_adjuster(notes = c(6), table = 5)
-t5_note_heights[t5_note_adjust] <- 20.7
+#t5_note_adjust <- note_adjuster(notes = c(6), table = 5)
+#t5_note_heights[t5_note_adjust] <- 20.7
 
 openxlsx::writeData(wb = template,
                     sheet = 'Table_5',
