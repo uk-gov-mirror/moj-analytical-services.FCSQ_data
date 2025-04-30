@@ -96,3 +96,18 @@ na_formatter(wb = template,
              startRow = 2,
              skipCols = c(2, 3),
              na_value = na_value)
+
+# Creating and adding source for Table 26
+probate_open_caseload_lookup <- probate_open_caseload_lookup %>% mutate(across(where(is.numeric) & !c(Year, Quarter), ~replace_na(.x, na_value)))
+openxlsx::writeData(wb = template,
+                    sheet = 'Table 26 source',
+                    x = probate_open_caseload_lookup)
+
+na_formatter(wb = template,
+             sheet = 'Table 26 source',
+             table = probate_open_caseload_lookup,
+             value = ':',
+             startRow = 2,
+             skipCols = c(2, 3),
+             na_value = na_value)
+

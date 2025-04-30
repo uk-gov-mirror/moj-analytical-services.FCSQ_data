@@ -1,7 +1,6 @@
 # Accessible Version of Table 12
 
-divorce_t12_input <- divorce_t12_input %>% arrange(Year, Quarter) %>% 
-  filter(Case != 'Judicial Separation' | Quarter < '2023 Q2')
+divorce_t12_input <- divorce_t12_input %>% arrange(Year, Quarter)
 
 
 divorce_applications <- divorce_t12_input %>% filter(Stage == 'Petition')
@@ -135,6 +134,7 @@ t12_accessible_c <- bind_rows(t12_accessible_a, filter(t12_accessible_b, Quarter
          `Conditional Orders` = case_when(`Proceeding Type` == 'Judicial Separation' ~ na_value,
                                           TRUE ~ `Conditional Orders`),
          `Proceeding Type` = factor(`Proceeding Type`, levels = c('Divorce', 'Nullity of Marriage', 'Judicial Separation', 'All'))
+         
          
          ) %>%
   mutate(across(where(is.numeric), ~replace_zero(.x, na_value))) %>% 

@@ -9,7 +9,7 @@ options(digits = 15) # Set the number of significant figure to 15 (same as excel
 options(dplyr.summarise.inform = FALSE)
 
 # Downloads the template from the s3 bucket. This will be filled in with data
-download_file_from_s3(paste0(csv_folder, "FCSQ Template", " ", pub_year, " Q", pub_quarter, ".xlsx"), "tables/FCSQ Template.xlsx", overwrite = TRUE)
+Rs3tools::download_file_from_s3(paste0(csv_folder, "FCSQ Template", " ", pub_year, " Q", pub_quarter, ".xlsx"), "tables/FCSQ Template.xlsx", overwrite = TRUE)
 template <- openxlsx::loadWorkbook(file=paste0(path_to_project, "FCSQ Template.xlsx"))
 
 #template <- openxlsx::loadWorkbook(file=paste0(path_to_project, "My template.xlsx"))
@@ -59,8 +59,8 @@ t1_note_heights <- rep(14.3, length(notes1))
 
 
 
-t1_note_adjust <- note_adjuster(notes = c(2, 13), table = 1)
-t1_note_heights[t1_note_adjust] = c(23.25, 20.7)
+t1_note_adjust <- note_adjuster(notes = c(1), table = 1)
+t1_note_heights[t1_note_adjust] = c(25)
 
 # Writing the data and notes into the template
 write_formatted_table(workbook = template, 
@@ -77,7 +77,7 @@ write_formatted_table(workbook = template,
 na_cols <- c(3, 4, 7, 10, 11, 13, 14, 17, 20, 21)
 na_adder(wb = template,
          sheet = 'Table_1',
-         value = "-",
+         value = "[x]",
          cols = na_cols,
          lengths = rep(5, length(na_cols)),
          start_row = t1_start)
@@ -86,14 +86,14 @@ na_adder(wb = template,
 na_cols_fmpo_fgm <- c(8, 9, 18, 19)
 na_adder(wb = template,
          sheet = 'Table_1',
-         value = "..",
+         value = "[x]",
          cols = na_cols_fmpo_fgm,
          lengths = c(3, 9, 3, 9),
          start_row = t1_start)
 
 na_adder(wb = template,
          sheet = 'Table_1',
-         value = "..",
+         value = "[x]",
          cols = c(9, 19),
          lengths = c(18, 18),
          start_row = t1_start + nrow(t1_reg_year))
@@ -101,28 +101,36 @@ na_adder(wb = template,
 #Temporary Data Quality Issues blocked
 
 #Adoption Starts and Total Case Starts - Yearly
-na_adder(wb = template,
-         sheet = 'Table_1',
-         value = ":",
-         cols = c(10, 11),
-         lengths = rep(nrow(t1_reg_year) - 16, 2),
-         start_row = t1_start + 16)
-
-#Adoption Starts and Total Case Starts - Quarterly
-na_adder(wb = template,
-         sheet = 'Table_1',
-         value = ":",
-         cols = c(10, 11),
-         lengths = rep(nrow(t1_reg_qtr) - 47, 2),
-         start_row = t1_start + nrow(t1_reg_year) + 47)
-
-#Adoption Disposals and Total Case Disposals - Quarterly
-na_adder(wb = template,
-         sheet = 'Table_1',
-         value = ":",
-         cols = c(20, 21),
-         lengths = rep(nrow(t1_reg_qtr) - 48, 2),
-         start_row = t1_start + nrow(t1_reg_year) + 48)
+# na_adder(wb = template,
+#          sheet = 'Table_1',
+#          value = ":",
+#          cols = c(10, 11),
+#          lengths = rep(nrow(t1_reg_year) - 16, 2),
+#          start_row = t1_start + 16)
+# 
+# #Adoption Starts and Total Case Starts - Quarterly
+# na_adder(wb = template,
+#          sheet = 'Table_1',
+#          value = ":",
+#          cols = c(10, 11),
+#          lengths = rep(nrow(t1_reg_qtr) - 47, 2),
+#          start_row = t1_start + nrow(t1_reg_year) + 47)
+# 
+# #Adoption Disposals and Total Case Disposals - Quarterly
+# na_adder(wb = template,
+#          sheet = 'Table_1',
+#          value = ":",
+#          cols = c(20, 21),
+#          lengths = rep(nrow(t1_reg_qtr) - 48, 2),
+#          start_row = t1_start + nrow(t1_reg_year) + 48)
+# 
+# #Adoption Disposals and Total Case Disposals - Annually
+# na_adder(wb = template,
+#          sheet = 'Table_1',
+#          value = ":",
+#          cols = c(20, 21),
+#          lengths = rep(nrow(t1_reg_year) - 17, 2),
+#          start_row = t1_start + 17)
 
 # #Public Law and Total Cases Disposed - Annually
 # na_adder(wb = template,
@@ -160,9 +168,9 @@ openxlsx::writeData(wb = template,
 t2_start <- 11
 t2_note_heights <- rep(14.3, length(notes2))
 
-t2_note_adjust <- note_adjuster(notes = c(1, 4, 14), table = 2)
+t2_note_adjust <- note_adjuster(notes = c(5), table = 2)
 
-t2_note_heights[t2_note_adjust] = c(21.8, 22.2, 20.7)
+t2_note_heights[t2_note_adjust] = c(25)
 
 # writing the data and notes
 write_formatted_table(workbook = template, 
@@ -210,8 +218,8 @@ source(paste0(path_to_project, "Regular_Tables/table5_reg.R"))
 
 t5_start <- 8
 t5_note_heights <- rep(14.3, length(notes5))
-t5_note_adjust <- note_adjuster(notes = c(6), table = 5)
-t5_note_heights[t5_note_adjust] <- 20.7
+#t5_note_adjust <- note_adjuster(notes = c(6), table = 5)
+#t5_note_heights[t5_note_adjust] <- 20.7
 
 openxlsx::writeData(wb = template,
                     sheet = 'Table_5',
@@ -285,20 +293,20 @@ write_formatted_table(workbook = template,
 # Data Quality Issues
 
 #Public Law High Court - Annually
-na_adder(wb = template,
-         sheet = 'Table_7',
-         value = ':',
-         cols = c(4, 5, 6),
-         lengths = rep(nrow(t7_reg_year) - 11, 3),
-         start_row = t7_start + 11)
-
-#Public Law High Court - Quarterly
-na_adder(wb = template,
-         sheet = 'Table_7',
-         value = ':',
-         cols = c(4, 5, 6),
-         lengths = rep(nrow(t7_reg_qtr) - 46, 3),
-         start_row = t7_start + nrow(t7_reg_year) + 46)
+# na_adder(wb = template,
+#          sheet = 'Table_7',
+#          value = ':',
+#          cols = c(4, 5, 6),
+#          lengths = rep(nrow(t7_reg_year) - 11, 3),
+#          start_row = t7_start + 11)
+# 
+# #Public Law High Court - Quarterly
+# na_adder(wb = template,
+#          sheet = 'Table_7',
+#          value = ':',
+#          cols = c(4, 5, 6),
+#          lengths = rep(nrow(t7_reg_qtr) - 46, 3),
+#          start_row = t7_start + nrow(t7_reg_year) + 46)
 
 
 ####################################################################
@@ -310,8 +318,8 @@ na_adder(wb = template,
 source(paste0(path_to_project, "Regular_Tables/table8_reg.R"))
 t8_start <- 8
 t8_row_heights <- rep(15, length(notes8))
-t8_note_adjust <- note_adjuster(notes = c(1, 2, 3, 4, 5), table = 8)
-t8_row_heights[t8_note_adjust] <- c(46.5, 25.5, 22.9, 25.5, 24)
+t8_note_adjust <- note_adjuster(notes = c(1, 2, 3), table = 8)
+t8_row_heights[t8_note_adjust] <- c(13.7, 25.5, 22.9)
 
 openxlsx::writeData(wb = template,
                     sheet = 'Table_8',
@@ -329,20 +337,20 @@ write_formatted_table(workbook = template,
                       note_row_heights = t8_row_heights)
 
 # Block on disposals from 2022 onward data due to CCD affecting Public Law - Annually
-na_adder(wb = template,
-         sheet = 'Table_8',
-         value = ':',
-         cols = c(3, 4, 5, 6),
-         lengths = rep(nrow(t8_reg_year) - 11, 4),
-         start_row = t8_start + 11)
+# na_adder(wb = template,
+#          sheet = 'Table_8',
+#          value = ':',
+#          cols = c(3, 4, 5, 6),
+#          lengths = rep(nrow(t8_reg_year) - 11, 4),
+#          start_row = t8_start + 11)
 
 # Block on disposals from 2022 onward data due to CCD affecting Public Law - Quarterly
-na_adder(wb = template,
-         sheet = 'Table_8',
-         value = ':',
-         cols = c(3, 4, 5, 6),
-         lengths = rep(nrow(t8_reg_qtr) - 44, 4),
-         start_row = t8_start + nrow(t8_reg_year) + 44)
+# na_adder(wb = template,
+#          sheet = 'Table_8',
+#          value = ':',
+#          cols = c(3, 4, 5, 6),
+#          lengths = rep(nrow(t8_reg_qtr) - 44, 4),
+#          start_row = t8_start + nrow(t8_reg_year) + 44)
 
 ####################################################################
 #Private Law Disposal
@@ -420,6 +428,24 @@ na_adder(wb = template,
          cols = 11,
          lengths = 34,
          start_row = t12_start + nrow(t12_reg_year))
+
+
+#Judical Seperation Block Annually
+na_adder(wb = template,
+         sheet = 'Table_12',
+         value = ":",
+         cols = c(17, 18),
+         lengths = rep(nrow(t12_reg_year) - 20, 2),
+         start_row = t12_start + 20)
+
+#Judical Seperation Block Quarterly
+na_adder(wb = template,
+         sheet = 'Table_12',
+         value = ":",
+         cols = c(17, 18),
+         lengths = rep(nrow(t12_reg_qtr) - 49, 2),
+         start_row = t12_start + nrow(t12_reg_year) + 49)
+
 
 # Adding a dotted line to separate the old and new divorce law
 dotted_line_style <- openxlsx::createStyle(border = "top",
@@ -674,20 +700,20 @@ write_formatted_table(workbook = template,
 #Data Quality Issues
 
 #Adoption Placement Order Applications blocked
-na_adder(wb = template,
-         sheet = 'Table_18',
-         value = ':',
-         cols = c(10, 13, 14),
-         lengths = rep(nrow(t19_reg_qtr) - 47, 3),
-         start_row = t19_start + nrow(t19_reg_year) + 47)
-
-
-na_adder(wb = template,
-         sheet = 'Table_18',
-         value = ':',
-         cols = c(10, 13, 14),
-         lengths = rep(nrow(t19_reg_year) - 11, 3),
-         start_row = t19_start + 11)
+# na_adder(wb = template,
+#          sheet = 'Table_18',
+#          value = ':',
+#          cols = c(10, 13, 14),
+#          lengths = rep(nrow(t19_reg_qtr) - 47, 3),
+#          start_row = t19_start + nrow(t19_reg_year) + 47)
+# 
+# 
+# na_adder(wb = template,
+#          sheet = 'Table_18',
+#          value = ':',
+#          cols = c(10, 13, 14),
+#          lengths = rep(nrow(t19_reg_year) - 11, 3),
+#          start_row = t19_start + 11)
 
 
 ####################################################################
@@ -717,12 +743,12 @@ write_formatted_table(workbook = template,
                       note_row_heights = t20_row_heights)
 
 #Adoption Disposals blocked
-na_adder(wb = template,
-         sheet = 'Table_19',
-         value = ':',
-         cols = c(26),
-         lengths = rep(nrow(t20_reg_qtr) - 48, 3),
-         start_row = t20_start + nrow(t20_reg_year) + 48)
+# na_adder(wb = template,
+#          sheet = 'Table_19',
+#          value = ':',
+#          cols = c(26),
+#          lengths = rep(nrow(t20_reg_qtr) - 48, 3),
+#          start_row = t20_start + nrow(t20_reg_year) + 48)
 
 ####################################################################
 #Applications under the Mental Capacity Act
@@ -805,10 +831,10 @@ t22a_row_heights[t22a_note_adjust] <- c(22.9)
 
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_22', 
-                      tables = list(t22a_reg_qtr), 
+                      tables = list(t22a_reg_qtr_a, t22a_reg_qtr_b), 
                       notes = notes22a, 
                       starting_row = t22a_start, 
-                      quarterly_format = c(1))
+                      quarterly_format = c(1, 2))
 ####################################################################
 #OPG
 #Table 23
@@ -951,6 +977,34 @@ na_adder(wb = template,
          cols = probate_time_na_columns,
          lengths = rep(1, length(probate_time_na_columns)),
          start_row = t25_start + nrow(t25_reg_year))
+############################################################################
+#Probate Open Caseload
+#Table 26
+
+####################################################################
+# Loads and writes the data
+source(paste0(path_to_project, "Regular_Tables/table26_reg.R"))
+openxlsx::writeData(wb = template,
+                    sheet = 'Table_26',
+                    x = timeperiod26,
+                    startRow = 4,
+                    colNames = F)
+
+# data
+
+t26_row_heights <- rep(15, length(notes26))
+t26_note_adjust <- note_adjuster(notes = c(3, 4, 6), table = 26)
+t26_row_heights[t26_note_adjust] <- c(53, 25, 44)
+
+write_formatted_table(workbook = template, 
+                      sheet_name = 'Table_26', 
+                      tables = list(t26_reg_year, t26_reg_qtr),
+                      notes = notes26,
+                      starting_row = t26_start, 
+                      quarterly_format = c(2, 3),
+                      note_row_heights = t26_row_heights
+                     )
+
 ############################################################################
 # Extra parts added for formula tables
 

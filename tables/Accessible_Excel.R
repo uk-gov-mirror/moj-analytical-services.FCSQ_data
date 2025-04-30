@@ -2,15 +2,24 @@
 
 
 # A cover page, with subheaded sections of information
-cover_df <- tribble(
-  ~"Subsection title", ~"Subsection body",
-  "Description", "Statistics on the types and volume of cases that have passed through the Family Court in an accessible format",
-  "Public Law Data issues to note", "As a result of Reform for Family Public Law, there are data issues that affect a number of data series (across Tables 2, 4a,  8, 10 and 11). Please refer to the 'Data Quality issues' section of the accompanying bulletin for further details",
-  "Format", "A set of tables, all in an accessible format. Each tab contains only one table each. The data for what is Tables 3 and 4 in the regular tables contains two separate counts so are split into Tables 3a, 3b, 4a and 4b respectively",
-  "Publication dates", glue("This data was originally published at 9:30am on {pub_date}. The next publication will be published at 9:30 am on {next_pub_date}."),
-  "Contact details", "Carly Gray\nHead of Access to Justice Data and Statistics\nPhone Number: 0778 427 5495",
-  "Statistical Contact Email", ""
-)
+# cover_df <- tribble(
+#   ~"Subsection title", ~"Subsection body",
+#   "Description", "Statistics on the types and volume of cases that have passed through the Family Court in an accessible format",
+#   "Public Law Data issues to note", "As a result of Reform for Family Public Law, there are data issues that affect a number of data series (across Tables 2, 4a,  8, 10 and 11). Please refer to the 'Data Quality issues' section of the accompanying bulletin for further details",
+#   "Format", "A set of tables, all in an accessible format. Each tab contains only one table each. The data for what is Tables 3 and 4 in the regular tables contains two separate counts so are split into Tables 3a, 3b, 4a and 4b respectively",
+#   "Publication dates", glue("This data was originally published at 9:30am on {pub_date}. The next publication will be published at 9:30 am on {next_pub_date}."),
+#   "Contact details", "Carly Gray\nHead of Access to Justice Data and Statistics\nPhone Number: 0778 427 5495",
+#   "Statistical Contact Email", ""
+# )
+
+cover_df <- list(
+  "Description" = c("Statistics on the types and volume of cases that have passed through the Family Court in an accessible format"),
+  "Public Law Data issues to note" = c("As a result of Reform for Family Public Law, there are data issues that affect a number of data series (across Tables 2, 4a,  8, 10 and 11). Please refer to the 'Data Quality issues' section of the accompanying bulletin for further details"),
+  "Format" = c("A set of tables, all in an accessible format. Each tab contains only one table each. The data for what is Tables 3 and 4 in the regular tables contains two separate counts so are split into Tables 3a, 3b, 4a and 4b respectively"),
+  "Publication dates" = c(glue("This data was originally published at 9:30am on {pub_date}. The next publication will be published at 9:30 am on {next_pub_date}.")),
+  "Contact details" = c("Carly Gray\nHead of Access to Justice Data and Statistics\nPhone Number: 0778 427 5495"),
+  "Statistical Contact Email", "")
+  
 
 table_sources_access <- c("HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan",
