@@ -11,7 +11,7 @@ t2_pub_law <- full_t2 %>%
             Year,
             Quarter = Qtr,
             `Individual children involved in Applications` = pub_ind_child,
-            `Applications made` = pub_app_made,
+            `Applications made` = -1,
             `Total orders applied for` = pub_ord_appl,
             `Cases starting` = pub_case_start,
             `Orders made` = pub_ord_made,
@@ -34,6 +34,4 @@ t2_priv_law <- full_t2 %>%
 #Combining for the final table
 #Issues with switch to CCD means disposals made is blocked.
 t2_accessible <- bind_rows(t2_pub_law, t2_priv_law) %>% 
-  mutate(Quarter = replace_na(Quarter, 'Annual')) %>% 
-  mutate(`Disposals made` = case_when(Category == 'Public law' & Year >= 2022 ~ na_value,
-                                      TRUE ~ `Disposals made`))
+  mutate(Quarter = replace_na(Quarter, 'Annual'))

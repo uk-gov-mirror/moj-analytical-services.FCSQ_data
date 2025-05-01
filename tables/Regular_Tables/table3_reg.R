@@ -8,7 +8,7 @@
 #priv_row_start is where private law data starts. Everything before will be not applicable
 head_row <- 9
 start_row <- 11
-end_row <- 48
+end_row <- 49
 start_col <- 2
 t3_priv_row_start <- 35
 
@@ -18,7 +18,7 @@ t3_note_adjust <- note_adjuster(notes = c(2), table = 3)
 t3_row_heights[t3_note_adjust] = 33
 
 # Empty rows in Table 3
-t3_empty <- c(11, 15, 16, 24, 25, 29, 30, 33, 34, 38, 39, 45, 46)
+t3_empty <- c(11, 15, 16, 24, 25, 29, 30, 33, 34, 38, 39, 46, 47)
 
 t3_years <- annual_year - 2010  #Number of full years in the table
 nrow_lookup <- nrow(table_3_lookup) + 1
@@ -56,7 +56,7 @@ for (i in t3_pub_rows) {
 }
 
 #Some orders have errors without this addition
-for (i in c(37, 44)) {
+for (i in c(37, 45)) {
   lookup_col <- 2
   for (j in t3_pub_columns) {
     formula <- glue("=IFERROR(VLOOKUP($BA{i}&$A$8&$B$9&$BA$7,'Table 3_4_source'!$A$2:${t3_last_col}${nrow_lookup},{lookup_col},FALSE),0)")

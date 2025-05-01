@@ -184,28 +184,28 @@ write_formatted_table(workbook = template,
 # Data Quality Issues block
 
 # Block on public law orders made and cases disposed - Annually
-na_adder(wb = template,
-         sheet = 'Table_2',
-         value = ':',
-         cols = c(9),
-         lengths = rep(nrow(t2_reg_year) - 11, 1),
-         start_row = t2_start + 11)
+# na_adder(wb = template,
+#          sheet = 'Table_2',
+#          value = ':',
+#          cols = c(9),
+#          lengths = rep(nrow(t2_reg_year) - 11, 1),
+#          start_row = t2_start + 11)
 
-# # Block on public law orders made and cases disposed - Quarterly
+# Block on public law orders made and cases disposed - Quarterly
 # na_adder(wb = template,
 #          sheet = 'Table_2',
 #          value = ':',
 #          cols = c(8, 10),
 #          lengths = rep(nrow(t2_reg_qtr) - 46, 2),
 #          start_row = t2_start + nrow(t2_reg_year) + 46)
-
-# Block on public law disposals from 2022 onward data due to CCD affecting public law - Quarterly
-na_adder(wb = template,
-         sheet = 'Table_2',
-         value = ':',
-         cols = 9,
-         lengths = nrow(t2_reg_qtr) - 44,
-         start_row = t2_start + nrow(t2_reg_year) + 44)
+# 
+# # Block on public law disposals from 2022 onward data due to CCD affecting public law - Quarterly
+# na_adder(wb = template,
+#          sheet = 'Table_2',
+#          value = ':',
+#          cols = 9,
+#          lengths = nrow(t2_reg_qtr) - 44,
+#          start_row = t2_start + nrow(t2_reg_year) + 44)
 
 ####################################################################
 #Children Act Individual children
