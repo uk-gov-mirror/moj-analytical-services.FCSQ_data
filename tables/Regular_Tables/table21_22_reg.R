@@ -9,7 +9,7 @@ table21_cols <- c('Year', 'Quarter',	'Applications made under the mental capacit
                   'Applications relating to enduring powers of attorney',	'Applications relating to lasting powers of attorney',
                   'Applications by an existing deputy or registered attorney',	
                   'Applications for discharge of the deputy',
-                  'Deprivation of Liberty',	'Other')
+                  'Deprivation of Liberty',	'Other','Interim applications')
 
 
 
@@ -23,7 +23,7 @@ table22_cols <- c('Year', 'Quarter',	'Orders made under the mental capacity act 
                   'Orders relating to enduring powers of attorney',	'Orders relating to lasting powers of attorney',
                   'Orders by an existing deputy or registered attorney',	
                   'Orders for discharge of the deputy',
-                  'Deprivation of Liberty',	'Other')
+                  'Deprivation of Liberty',	'Other','Interim orders')
 
 cop_tidy <- function(table, cols){
   #Tidies the data, supply colnames with it
