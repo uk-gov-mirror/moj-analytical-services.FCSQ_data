@@ -573,8 +573,8 @@ write_formatted_table(workbook = template,
 # Loads and writes the data frame. This table is all formula
 source(paste0(path_to_project, "Regular_Tables/table16_reg.R"))
 t16_row_heights <- rep(15, length(notes16))
-t16_note_adjust <- note_adjuster(notes = c(1, 2, 3, 4, 5, 6, 7), table = 16)
-t16_row_heights[t16_note_adjust] <- c(12.75, 36, 12.75, 12.75, 22.5, 22.5, 15)
+t16_note_adjust <- note_adjuster(notes = c(1, 2, 3, 4), table = 16)
+t16_row_heights[t16_note_adjust] <- c(12.75, 36, 12.75, 12.75)
 
 openxlsx::writeData(wb = template,
                     sheet = 'Table_15',
