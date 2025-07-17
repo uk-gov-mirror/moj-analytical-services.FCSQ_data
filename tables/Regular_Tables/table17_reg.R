@@ -117,7 +117,7 @@ t17_reg_year <- fmpo_joined_year %>% filter(Year <= annual_year) %>%
 
 # Quarterly #################################################
 fmpo_qtrs <- fmpo_csv %>% distinct(Year, Quarter) %>% 
-  filter(Year > 2008 | (Year == 2008 && Quarter == 4))
+  filter(Year > 2008 | (Year == 2008 & Quarter == 4))
 
 # Under 17
 fmpo_under_17_qtr <- fmpo_csv %>% 

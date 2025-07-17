@@ -34,6 +34,10 @@ dropdown24b_df <- tibble(c("All", "Personal", "Solicitor"))
 dropdown25a_df <- tibble(c("All", "Paper", "Digital"))
 dropdown25b_df <- tibble(c("All", "Stopped", "Not Stopped"))
 
+#table 26
+dropdown26a_df <- tibble(c("All", "Paper", "Digital"))
+dropdown26b_df <- tibble(c("All", "Personal", "Solicitor"))
+
 
 # Output ##########################################################################################
 # table 3/4 #####################################
@@ -247,3 +251,33 @@ openxlsx::writeData(wb = template,
                     x = 'All',
                     startRow = t25_list_b_row,
                     startCol = t25_list_col)
+
+# table 26 ###################
+list_add(wb = template,
+         sheet = 'Table_26',
+         list = dropdown26a_df,
+         listRow = t26_list_a_row,
+         listCol = t26_list_col,
+         startRow = t26_start,
+         startCol = ncol(t26_reg_year) + 1)
+
+
+list_add(wb = template,
+         sheet = 'Table_26',
+         list = dropdown26b_df,
+         listRow = t26_list_b_row,
+         listCol = t26_list_col,
+         startRow = t26_start,
+         startCol = ncol(t26_reg_year) + 2)
+
+openxlsx::writeData(wb = template,
+                    sheet = 'Table_26',
+                    x = 'All',
+                    startRow = t26_list_a_row,
+                    startCol = t26_list_col)
+
+openxlsx::writeData(wb = template,
+                    sheet = 'Table_26',
+                    x = 'All',
+                    startRow = t26_list_b_row,
+                    startCol = t26_list_col)

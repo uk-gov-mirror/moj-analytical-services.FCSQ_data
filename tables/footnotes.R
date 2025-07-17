@@ -4,7 +4,7 @@
 # The new Table 22 is now added which causes some rearrangements of the older tables. This is labelled table 22a in R despite currently being the 22nd table in the workbook 
 
 # Note Table 14 has been removed but due to keeping variable names the same in R, note14 will simply be ignored
-no_tables <- 25
+no_tables <- 26
 no_tables_seq <- append(seq(no_tables), '10b', after = 10) %>% append('12b', after = 13) %>% append('22a', after = 24)
 table_numbers <- glue('Table {no_tables_seq}')
 
@@ -19,13 +19,13 @@ names(rev_notes_list) <- glue('t{no_tables_seq}')
 notes_list <- map(no_tables_seq, ~ notes_select(notes_no_rev, .x))
 
 table_sources_reg <- c("HMCTS FamilyMan and Core Case Data",
-                   "HMCTS FamilyMan",
-                   "HMCTS FamilyMan",
-                   "HMCTS FamilyMan",
-                   "HMCTS FamilyMan",
-                   "HMCTS FamilyMan",
-                   "HMCTS FamilyMan",
-                   "HMCTS FamilyMan",
+                   "HMCTS FamilyMan and Core Case Data",
+                   "HMCTS FamilyMan and Core Case Data",
+                   "HMCTS FamilyMan and Core Case Data",
+                   "HMCTS FamilyMan and Core Case Data",
+                   "HMCTS FamilyMan and Core Case Data",
+                   "HMCTS FamilyMan and Core Case Data",
+                   "HMCTS FamilyMan and Core Case Data",
                    "HMCTS FamilyMan",
                    "HMCTS FamilyMan and Core Case Data",
                    "HMCTS Core Case Data",
@@ -38,14 +38,15 @@ table_sources_reg <- c("HMCTS FamilyMan and Core Case Data",
                    "HMCTS FamilyMan",
                    "HMCTS One Performance Truth (OPT) system",
                    "HMCTS One Performance Truth (OPT) system",
-                   "HMCTS FamilyMan",
+                   "HMCTS FamilyMan and Core Case Data",
                    "HMCTS FamilyMan and Core Case Data",
                    "Court of Protection data management system",
                    "Court of Protection data management system",
                    "HMCTS FamilyMan",
                    "Office of the Public Guardian data management systems SIRIUS and Casrec",
                    "HMCTS ProbateMan system to Q1 2019, HMCTS Core Case Data from Q2 2019, HMCTS Pentaho system (contested cases only)",
-                   "HMCTS Core Case Data")
+                   "HMCTS Core Case Data",
+                   "HMCTS Core Case Data" )
 
 # notes added to regular tables
 reg_notes <- pmap(list(notes_list, table_sources_reg, rev_notes_list), make_reg_notes)

@@ -7,7 +7,7 @@
 #Head row is the row where the heading starts
 head_row <- 9
 start_row <- 11
-end_row <- 69
+end_row <- 66
 start_col <- 2
 t4_priv_row_start <- 29
 
@@ -16,7 +16,7 @@ t4_row_heights <- rep(14.3, length(notes4))
 t4_note_adjust <- note_adjuster(notes = c(2), table = 4)
 t4_row_heights[t4_note_adjust] = 33
 
-t4_empty <- c(11, 15, 16, 24, 25, 32, 33, 37, 38, 43, 44, 51, 52, 55, 56, 59, 60, 67, 68) #rows excluded because they are blank
+t4_empty <- c(11, 15, 16, 24, 25, 32, 33, 37, 38, 43, 44, 52, 53, 56, 57, 60, 61, 64, 65) #rows excluded because they are blank
 
 t4_years <- annual_year - 2010  #Number of full years in the table
 nrow_lookup <- nrow(table_3_lookup) + 1
@@ -39,7 +39,7 @@ t4_list_row <- 7
 for (i in t4_pub_rows) {
   lookup_col <- 2
   for (j in t4_pub_columns) {
-    formula <- glue("=VLOOKUP($BA{i}&$A$8&$B$9&$BA$7,'Table 3_4_source'!$A$2:$R${nrow_lookup},{lookup_col},FALSE)")
+    formula <- glue("=VLOOKUP($BA{i}&$A$8&$B$9&$BA$7,'Table 3_4_source'!$A$2:${t3_last_col}${nrow_lookup},{lookup_col},FALSE)")
     writeFormula(wb=template,
                  sheet='Table_4',
                  x=formula,
@@ -95,7 +95,7 @@ pri_start_letter <- num_to_letter(pri_start_col)
 for (i in t4_priv_rows) {
   lookup_col <- 2
   for (j in t4_priv_columns) {
-    formula <- glue("=VLOOKUP($BA{i}&$A$8&${pri_start_letter}$9&$BA$7,'Table 3_4_source'!$A$2:$R${nrow_lookup},{lookup_col},FALSE)")
+    formula <- glue("=VLOOKUP($BA{i}&$A$8&${pri_start_letter}$9&$BA$7,'Table 3_4_source'!$A$2:${t3_last_col}${nrow_lookup},{lookup_col},FALSE)")
     writeFormula(wb=template,
                  sheet='Table_4',
                  x=formula,
@@ -112,7 +112,7 @@ na_adder(wb = template,
          value = "..",
          cols = t4_priv_columns,
          lengths = rep(1, length(t4_priv_columns)),
-         start_row = 69)
+         start_row = 66)
 
 #Total number of cols
 t4_total_cols <- (t4_years + 6) * 2 

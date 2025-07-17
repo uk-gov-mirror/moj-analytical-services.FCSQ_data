@@ -78,5 +78,5 @@ openxlsx::writeData(wb = template,
 openxlsx::writeData(wb = template,
                     sheet = 'Index',
                     x = publish_dates,
-                    startRow = 42,
+                    startRow = 49,
                     colNames = F)
