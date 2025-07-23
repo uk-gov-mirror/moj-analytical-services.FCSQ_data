@@ -62,7 +62,7 @@ opg_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV OPG Pow
 
 divorce_t12_input <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'DIVORCE_FCSQ_T12', " ", pub_year_quarter, '.csv'), na = na_keys) %>% rename_with(str_to_title)
 divorce_t12b_input <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV Divorce New Law', " ", pub_year_quarter, '.csv'), na = na_keys) %>% rename_with(str_to_title)
-dol_hc_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV High Court Deprivation of Liberty', " ", pub_year_quarter, ' - Region level.csv'), na = na_keys) %>% rename_with(str_to_title)
+dol_hc_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV High Court Deprivation of Liberty', " ", pub_year_quarter, '.csv'), na = na_keys) %>% rename_with(str_to_title)
 
 #Additional non csv inputs
 care_disposal_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CARE_FINAL', " ", pub_year_quarter,'.csv'), na = na_keys) %>% rename_with(str_to_title)
