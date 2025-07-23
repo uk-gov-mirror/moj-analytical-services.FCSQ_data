@@ -547,8 +547,8 @@ na_adder(wb = template,
 source(paste0(path_to_project, "Regular_Tables/table15_reg.R"))
 t15_start <- 7
 t15_row_heights <- rep(15, length(notes15))
-t15_note_adjust <- note_adjuster(notes = c(1, 2, 3, 4, 5, 6), table = 15)
-t15_row_heights[t15_note_adjust] <- c(24.75, 34.5, 24.75, 24.75, 24.75, 12.75)
+t15_note_adjust <- note_adjuster(notes = c(1, 2, 3, 4), table = 15)
+t15_row_heights[t15_note_adjust] <- c(24.75, 34.5, 24.75, 24.75)
 
 openxlsx::writeData(wb = template,
                     sheet = 'Table_14',
@@ -573,8 +573,8 @@ write_formatted_table(workbook = template,
 # Loads and writes the data frame. This table is all formula
 source(paste0(path_to_project, "Regular_Tables/table16_reg.R"))
 t16_row_heights <- rep(15, length(notes16))
-t16_note_adjust <- note_adjuster(notes = c(1, 2, 3, 4, 5, 6, 7), table = 16)
-t16_row_heights[t16_note_adjust] <- c(12.75, 36, 12.75, 12.75, 22.5, 22.5, 15)
+t16_note_adjust <- note_adjuster(notes = c(1, 2, 3, 4), table = 16)
+t16_row_heights[t16_note_adjust] <- c(12.75, 36, 12.75, 12.75)
 
 openxlsx::writeData(wb = template,
                     sheet = 'Table_15',
@@ -687,8 +687,8 @@ openxlsx::writeData(wb = template,
 # data
 t19_start <- 10
 t19_row_heights <- rep(15, length(notes19))
-t19_note_adjust <- note_adjuster(notes = c(7), table = 19)
-t19_row_heights[t19_note_adjust] <- 24.75
+t19_note_adjust <- note_adjuster(notes = c(1), table = 19)
+t19_row_heights[t19_note_adjust] <- 15
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_18', 
                       tables = list(t19_reg_year, t19_reg_qtr), 
