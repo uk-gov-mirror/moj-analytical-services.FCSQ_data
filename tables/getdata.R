@@ -32,7 +32,7 @@ child_act_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, "CSV C
                               Disposal_type = col_character(),
                               Order_type = col_character(),
                               Order_type_code = col_character(),
-                              Gender = col_character(),
+                              Sex = col_character(),
                               age_band = col_character(),
                               Applicants_in_case = col_character(),
                               Respondents_in_case = col_character(),
