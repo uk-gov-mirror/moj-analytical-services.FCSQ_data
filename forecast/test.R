@@ -12,3 +12,25 @@ dv_ts_qr <- dv_app_event_all_qtr %>% ungroup() %>% mutate(Qr = yearquarter(paste
   as_tsibble(index = Qr) %>% select(Qr, Apps = `Applications made`)
 
 dv_ts_graph <- dv_ts_qr %>% gg_subseries(Apps)
+
+dv_fit <- dv_ts_qr %>% filter(Qr < yearquarter('2024 Q1')) %>% 
+  model(Snaive = SNAIVE(Apps), Mean = MEAN(Apps), hw_damp_auto = ETS(Apps ~ error("M") + trend("Ad") + season("M"), opt_crit = "mse"))
+dv_forecast <- dv_fit %>% forecast(h = 4)
+dv_forecast %>% autoplot(dv_ts_qr, level = NULL)
+autoplot(dv_forecast)
+
+#Establishing model definition
+path_to_forecast <- '~/FCSQ_data/forecast/'  
+model_def <- openxlsx::read.xlsx(paste0(path_to_forecast, "model_def.xlsx"), sheet = 1) %>% as_tibble()
+
+model_def <- model_def %>% 
+  select(-case_type_name_group)
+
+# Parse model definition and group them into lists
+model_def_expr <- model_def %>% 
+  # dplyr::filter(is_cmbn_model == FALSE) %>% 
+  dplyr::rowwise() %>% 
+  dplyr::mutate(model_expr = rlang::list2("{model_name}" := rlang::parse_expr(model_def)) %>% list()) %>% 
+  dplyr::group_by(across(-c(model_name, model_def, model_expr))) %>% 
+  dplyr::summarise(model_expr = list(unlist(model_expr)), .groups="drop") %>% 
+  dplyr::ungroup()
