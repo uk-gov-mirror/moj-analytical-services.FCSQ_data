@@ -473,15 +473,15 @@ openxlsx::writeData(wb = template,
 
 # data
 t12b_row_heights <- rep(15, length(notes12b))
-t12b_note_adjust <- note_adjuster(notes = c(1, 2, 3, 4, 5), table = "12b")
-t12b_row_heights[t12b_note_adjust] <- c(24, 17.7, 13.2, 14.7, 14.7)
+t12b_note_adjust <- note_adjuster(notes = c(1, 6), table = "12b")
+t12b_row_heights[t12b_note_adjust] <- c(24, 24)
 
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_12b', 
-                      tables = list(t12b_reg_qtr_a, t12b_reg_qtr_b), 
+                      tables = list( t12b_reg_year, t12b_reg_qtr_a, t12b_reg_qtr_b), 
                       notes = notes12b, 
                       starting_row = t12b_start, 
-                      quarterly_format = c(1, 2),
+                      quarterly_format = c(2),
                       note_row_heights = t12b_row_heights)
 
 
