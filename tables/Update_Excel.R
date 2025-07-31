@@ -481,7 +481,7 @@ write_formatted_table(workbook = template,
                       tables = list( t12b_reg_year, t12b_reg_qtr_a, t12b_reg_qtr_b), 
                       notes = notes12b, 
                       starting_row = t12b_start, 
-                      quarterly_format = c(2),
+                      quarterly_format = c(2,3),
                       note_row_heights = t12b_row_heights)
 
 
