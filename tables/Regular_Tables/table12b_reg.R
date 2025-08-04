@@ -46,7 +46,7 @@ current_div_year_new <- divorce_t12b_input %>%  distinct(Year) %>% arrange(Year)
                        #,
                        j_apps = glue('=IF(SUMIFS(Table_12b_source!$H:$H,Table_12b_source!$C:$C,$A{div_year_row_seq_new},Table_12b_source!$B:$B,$M$5,Table_12b_source!$A:$A,$M$12,Table_12b_source!$E:$E,${t12b_list_letter}${t12b_list_a_row})=0,".",SUMIFS(Table_12b_source!$H:$H,Table_12b_source!$C:$C,$A{div_year_row_seq_new},Table_12b_source!$B:$B,$M$5,Table_12b_source!$A:$A,$M$12,Table_12b_source!$E:$E,${t12b_list_letter}${t12b_list_a_row}))')
                        ,
-                       j_final = glue('=IF(SUMIFS(Table_12b_source!$H:$H,Table_12b_source!$C:$C,$A{div_year_row_seq_new},Table_12b_source!$B:$B,Q$5,Table_12b_source!$A:$A,$P$12,Table_12b_source!$E:$E,${t12b_list_letter}${t12b_list_a_row})=0,".",SUMIFS(Table_12b_source!$H:$H,Table_12b_source!$C:$C,$A{div_year_row_seq_new},Table_12b_source!$B:$B,Q$5,Table_12b_source!$A:$A,$P$12,Table_12b_source!$E:$E,${t12b_list_letter}${t12b_list_a_row}))')
+                       j_final = glue('=IF(SUMIFS(Table_12b_source!$H:$H,Table_12b_source!$C:$C,$A{div_year_row_seq_new},Table_12b_source!$B:$B,$N$5,Table_12b_source!$A:$A,$M$12,Table_12b_source!$E:$E,${t12b_list_letter}${t12b_list_a_row})=0,".",SUMIFS(Table_12b_source!$H:$H,Table_12b_source!$C:$C,$A{div_year_row_seq_new},Table_12b_source!$B:$B,$N$5,Table_12b_source!$A:$A,$M$12,Table_12b_source!$E:$E,${t12b_list_letter}${t12b_list_a_row}))')
                        
  )
  
