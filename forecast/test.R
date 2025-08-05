@@ -14,10 +14,32 @@ dv_ts_qr <- dv_app_event_all_qtr %>% ungroup() %>% mutate(Qr = yearquarter(paste
 dv_ts_graph <- dv_ts_qr %>% gg_subseries(Apps)
 
 dv_fit <- dv_ts_qr %>% filter(Qr < yearquarter('2024 Q1')) %>% 
-  model(Snaive = SNAIVE(Apps), Mean = MEAN(Apps), hw_damp_auto = ETS(Apps ~ error("M") + trend("Ad") + season("M"), opt_crit = "mse"))
+  model(Snaive = SNAIVE(Apps), Mean = MEAN(Apps), hw_damp_auto = ETS(Apps ~ error("M") + trend("Ad") + season("M"), opt_crit = "mse"),
+        stl = STL(Apps))
+
+dv_fit_stl <- dv_ts_qr %>% filter(Qr < yearquarter('2024 Q1')) %>% 
+  model(Snaive = SNAIVE(Apps), Mean = MEAN(Apps), hw_damp_auto = ETS(Apps ~ error("M") + trend("Ad") + season("M"), opt_crit = "mse"),
+        stl = STL(Apps)) %>% select(stl) %>% components() %>% autoplot
+
+
+dv_ts_qr %>% stretch_tsibble(.init = 12, .step = 1) %>% 
+  model(hw_damp_auto = ETS(Apps ~ error("M") + trend("Ad") + season("M"), opt_crit = "mse")) %>% 
+  forecast(h = 1) %>% accuracy(dv_ts_qr, by = c('Qr', '.model'))
+
 dv_forecast <- dv_fit %>% forecast(h = 4)
 dv_forecast %>% autoplot(dv_ts_qr, level = NULL)
 autoplot(dv_forecast)
+
+#Establishing accuracy
+accuracy(dv_forecast, dv_ts_qr)
+
+#Tourism check
+tourism %>% 
+  model(hw_damp_auto = ETS(Trips ~ error("M") + trend("Ad") + season("M"), opt_crit = "mse")) %>% 
+  forecast(h = 1)
+
+#Features
+dv_ts_qr %>% features(Apps, feat_stl)
 
 #Establishing model definition
 path_to_forecast <- '~/FCSQ_data/forecast/'  
