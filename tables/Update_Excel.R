@@ -308,6 +308,21 @@ write_formatted_table(workbook = template,
 #          lengths = rep(nrow(t7_reg_qtr) - 46, 3),
 #          start_row = t7_start + nrow(t7_reg_year) + 46)
 
+#Private Law High Court - Annually
+na_adder(wb = template,
+         sheet = 'Table_7',
+         value = '[x]',
+         cols = c(9, 10, 11),
+         lengths = rep(nrow(t7_reg_year) - 12, 3),
+         start_row = t7_start + 12)
+
+#Private Law High Court - Quarterly
+na_adder(wb = template,
+         sheet = 'Table_7',
+         value = '[x]',
+         cols = c(9, 10, 11),
+         lengths = rep(nrow(t7_reg_qtr) - 48, 3),
+         start_row = t7_start + nrow(t7_reg_year) + 48)
 
 ####################################################################
 #Care and Supervision
