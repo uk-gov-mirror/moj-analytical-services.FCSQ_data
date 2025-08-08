@@ -80,7 +80,7 @@ t4b_accessible <- t4b_accessible %>% mutate(Notes = case_when(`Order type` %in% 
 )
 
 # Table 5
-title_note_t5 <- glue('[note {note_lookup_selector(note_frame_list, 5, "01")}]')
+title_note_t5 <- glue('[note {note_lookup_selector(note_frame_list, 5, "05")}]')
 
 t5_col_change <- c(9, 10)
 new_t5_cols <- c(glue('Other age\n[note {note_lookup_selector(note_frame_list, 5, "03")}]'),
@@ -118,8 +118,9 @@ new_t7_cols <- c(glue('High Court cases started in Central London DFJ\n[note {no
 )
 
 t7_accessible <- t7_accessible %>% add_col_notes(table_num = 7, col_nums = t7_col_change, new_cols = new_t7_cols) %>% 
-  mutate(Notes = case_when(`Category` == 'Private law' ~ glue('[note {note_lookup_selector(note_frame_list, 7, "02")}]'
-  )
+  mutate(Notes = case_when(`Category` == 'Private law' ~ glue('[note {note_lookup_selector(note_frame_list, 7, "02")}]'),
+                           `Category` == 'Private law' &
+                           'High Court cases started in Central London DFJ' == '[x]' ~ glue('[note {note_lookup_selector(note_frame_list, 7, "02")}, {note_lookup_selector(note_frame_list, 7, "06")}]'),
   ))
 
 # Table 8
@@ -141,9 +142,8 @@ t9_accessible <- t9_accessible %>% add_col_notes(table_num = 9, col_nums = t9_co
 # Table 10
 title_note_t10 <- glue('[note {note_lookup_selector(note_frame_list, 10, "01")}]')
 
-t10_col_change <- c(1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)
-new_t10_cols <- c(glue('Category\n[notes {note_lookup_selector(note_frame_list, 10, "01")},{note_lookup_selector(note_frame_list, 10, "01")}\\,{note_lookup_selector(note_frame_list, 10, "01")},{note_lookup_selector(note_frame_list, 10, "01")}]'),
-                  glue('Both Applicant and Respondent - Number of Disposals\n[note {note_lookup_selector(note_frame_list, 10, "06")}]'),
+t10_col_change <- c(4, 5, 6, 7, 8, 9, 10, 11, 12, 13)
+new_t10_cols <- c(glue('Both Applicant and Respondent - Number of Disposals\n[note {note_lookup_selector(note_frame_list, 10, "06")}]'),
                   glue('Both Applicant and Respondent - Mean duration in weeks\n[note {note_lookup_selector(note_frame_list, 10, "05")},{note_lookup_selector(note_frame_list, 10, "06")}]'),
                   glue('Applicant only - Number of Disposals\n[note {note_lookup_selector(note_frame_list, 10, "06")}]'),
                   glue('Applicant only - Mean duration in weeks\n[note {note_lookup_selector(note_frame_list, 10, "05")},{note_lookup_selector(note_frame_list, 10, "06")}]'),
@@ -155,34 +155,43 @@ new_t10_cols <- c(glue('Category\n[notes {note_lookup_selector(note_frame_list, 
                   glue('All types of representation - Mean duration in weeks\n[note {note_lookup_selector(note_frame_list, 10, "05")},{note_lookup_selector(note_frame_list, 10, "07")}]')
 )
 
-t10_accessible <- t10_accessible %>% add_col_notes(table_num = 10, col_nums = t10_col_change, new_cols = new_t10_cols)
+t10_accessible <- t10_accessible %>% add_col_notes(table_num = 10, col_nums = t10_col_change, new_cols = new_t10_cols) %>% 
+  mutate(Notes = case_when(`Category` == 'Adoption' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "02")}]'),
+                           `Category` == 'Domestic Violence' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "13")}]'),
+                           `Category` == 'Financial Remedy' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "13")}, {note_lookup_selector(note_frame_list, 10, "14")}]'),
+                           `Category` == 'Old Divorce (incl. annulment and FR)' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "03")}, {note_lookup_selector(note_frame_list, 10, "08")}, {note_lookup_selector(note_frame_list, 10, "11")}, {note_lookup_selector(note_frame_list, 10, "15")}, {note_lookup_selector(note_frame_list, 10, "13")}]'),
+                           `Category` == 'Public Law' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "09")}]')
+  ))
+
 
 #Table 10b
-title_note_t10b <- glue('[note {note_lookup_selector(note_frame_list, "10b", "01")}][note {note_lookup_selector(note_frame_list, "10b", "01")}][note {note_lookup_selector(note_frame_list, "10b", "01")}][note {note_lookup_selector(note_frame_list, "10b", "01")}]')
+title_note_t10b <- glue('[note {note_lookup_selector(note_frame_list, "10b", "05")}, {note_lookup_selector(note_frame_list, "10b", "06")}, {note_lookup_selector(note_frame_list, "10b", "08")}]')
+
 t10b_col_change <- c(1, 5, 7, 9, 11, 13)
 new_t10b_cols <- c(glue('Category\n[note {note_lookup_selector(note_frame_list, "10b", "01")}]'),
-                   glue('Both Applicant and Respondent - Mean duration in weeks\n[note {note_lookup_selector(note_frame_list, "10b", "01")}][note {note_lookup_selector(note_frame_list, "10b", "01")}]'),
-                   glue('Applicant only - Mean duration in weeks\n[note {note_lookup_selector(note_frame_list, "10b", "01")}][note {note_lookup_selector(note_frame_list, "10b", "01")}]'),
-                   glue('Respondent only - Mean duration in weeks\n[note {note_lookup_selector(note_frame_list, "10b", "01")}][note {note_lookup_selector(note_frame_list, "10b", "01")}]'),
-                   glue('Neither Applicant nor Respondent - Mean duration in weeks\n[note {note_lookup_selector(note_frame_list, "10b", "01")}][note {note_lookup_selector(note_frame_list, "10b", "01")}]'),
-                   glue('All types of representation - Mean duration in weeks\n[note {note_lookup_selector(note_frame_list, "10b", "01")}][note {note_lookup_selector(note_frame_list, "10b", "01")}]')
-                   )
-
-t10b_accessible <- t10b_accessible %>% add_col_notes(table_num = '10b', col_nums = t10b_col_change, new_cols = new_t10b_cols)
-
-# Table 11
-title_note_t11 <- glue('[note {note_lookup_selector(note_frame_list, 11, "01")}][note {note_lookup_selector(note_frame_list, 11, "01")}][note {note_lookup_selector(note_frame_list, 11, "01")}]')
-t11_col_change <- c(1, 7, 9)
-new_t11_cols <- c(glue('Category\n[notes {note_lookup_selector(note_frame_list, 11, "01")},{note_lookup_selector(note_frame_list, 11, "01")}\\
-,{note_lookup_selector(note_frame_list, 11, "01")},{note_lookup_selector(note_frame_list, 11, "01")},{note_lookup_selector(note_frame_list, 11, "01")}\\
-,{note_lookup_selector(note_frame_list, 11, "01")},{note_lookup_selector(note_frame_list, 11, "01")}]'),
-                  glue('Applicants - unrepresented parties\n[note {note_lookup_selector(note_frame_list, 11, "01")}]'),
-                  glue('Respondents - unrepresented parties\n[note {note_lookup_selector(note_frame_list, 11, "01")}]')
-                  
-  
+                   glue('Both Applicant and Respondent - Mean duration in weeks\n[note {note_lookup_selector(note_frame_list, "10b", "02")}, {note_lookup_selector(note_frame_list, "10b", "03")}]'),
+                   glue('Applicant only - Mean duration in weeks\n[note {note_lookup_selector(note_frame_list, "10b", "02")}, {note_lookup_selector(note_frame_list, "10b", "03")}]'),
+                   glue('Respondent only - Mean duration in weeks\n[note {note_lookup_selector(note_frame_list, "10b", "02")}, {note_lookup_selector(note_frame_list, "10b", "03")}]'),
+                   glue('Neither Applicant nor Respondent - Mean duration in weeks\n[note {note_lookup_selector(note_frame_list, "10b", "02")}, {note_lookup_selector(note_frame_list, "10b", "03")}]'),
+                   glue('All types of representation - Mean duration in weeks\n[note {note_lookup_selector(note_frame_list, "10b", "02")}, {note_lookup_selector(note_frame_list, "10b", "03")}]')
 )
 
-t11_accessible <- t11_accessible %>% add_col_notes(table_num = 11, col_nums = t11_col_change, new_cols = new_t11_cols)
+t10b_accessible <- t10b_accessible %>% add_col_notes(table_num = '10b', col_nums = t10b_col_change, new_cols = new_t10b_cols) 
+
+# Table 11
+title_note_t11 <- glue('[note {note_lookup_selector(note_frame_list, 11, "01")},{note_lookup_selector(note_frame_list, 11, "02")}]')
+
+t11_col_change <- c(7, 9)
+new_t11_cols <- c(glue('Applicants - unrepresented parties\n[note {note_lookup_selector(note_frame_list, "11", "10")}]'),
+                  glue('Respondents - unrepresented parties\n[note {note_lookup_selector(note_frame_list, "11", "10")}]')
+)
+
+t11_accessible <- t11_accessible %>% add_col_notes(table_num = 11, col_nums = t11_col_change, new_cols = new_t11_cols) %>% 
+  mutate(Notes = case_when(`Category` == 'Adoption' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "04")}]'),
+                           `Category` == 'Divorce (incl. FR)' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "05")}, {note_lookup_selector(note_frame_list, 11, "13")}, {note_lookup_selector(note_frame_list, 11, "16")}, {note_lookup_selector(note_frame_list, 11, "18")}]'),
+                           `Category` == 'Financial Remedy' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "06")}, {note_lookup_selector(note_frame_list, 11, "07")}, {note_lookup_selector(note_frame_list, 11, "08")}, {note_lookup_selector(note_frame_list, 11, "18")}]'),
+                           `Category` == 'Public Law' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "09")}]')
+  ))
 
 # Table 12
 title_note_t12 <- glue('[note {note_lookup_selector(note_frame_list, 12, "01")}][note {note_lookup_selector(note_frame_list, 12, "01")}][note {note_lookup_selector(note_frame_list, 12, "01")}][note {note_lookup_selector(note_frame_list, 12, "01")}]')
