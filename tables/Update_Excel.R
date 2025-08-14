@@ -685,7 +685,7 @@ openxlsx::writeData(wb = template,
                     colNames = F)
 
 # data
-t19_start <- 10
+t19_start <- 8
 t19_row_heights <- rep(15, length(notes19))
 t19_note_adjust <- note_adjuster(notes = c(1), table = 19)
 t19_row_heights[t19_note_adjust] <- 15
@@ -730,7 +730,7 @@ openxlsx::writeData(wb = template,
                     colNames = F)
 
 # data
-t20_start <- 10
+t20_start <- 8
 t20_row_heights <- rep(15, length(notes20))
 t20_note_adjust <- note_adjuster(notes = c(1), table = 20)
 t20_row_heights[t20_note_adjust] <- 24.75
@@ -764,7 +764,7 @@ openxlsx::writeData(wb = template,
                     colNames = F)
 
 # data
-t21_start <- 7
+t21_start <- 9
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_20', 
                       tables = list(t21_reg_year, t21_reg_qtr), 
@@ -793,7 +793,7 @@ openxlsx::writeData(wb = template,
                     colNames = F)
 
 # data
-t22_start <- 7
+t22_start <- 9
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_21', 
                       tables = list(t22_reg_year, t22_reg_qtr), 
