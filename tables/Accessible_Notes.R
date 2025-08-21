@@ -67,22 +67,26 @@ t3b_accessible <- t3b_accessible %>%
   ))
   
 # Table 4
-title_note_t4 <- glue('[note {note_lookup_selector(note_frame_list, 4, "01")}][note {note_lookup_selector(note_frame_list, 4, "01")}]')
+title_note_t4 <- glue('[note {note_lookup_selector(note_frame_list, 4, "01")}, {note_lookup_selector(note_frame_list, 4, "02")}]')
 
-t4a_accessible <- t4a_accessible %>% mutate(Notes = case_when(`Order type` %in% c('Authorising search, taking charge and delivery', 'Authority to obtain information on missing child') ~ glue('[note {note_lookup_selector(note_frame_list, 4, "01")}]'),
-                                            `Order type` %in% c('Recovery order', 'Authority to search for another child') ~ glue('[note {note_lookup_selector(note_frame_list, 4, "01")}]'),
-                                            `Order type` == 'Parental order' ~ glue('[note {note_lookup_selector(note_frame_list, 4, "01")}]'),
-                                            `Order type category` == 'Interim Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 4, "01")}]'),
-                                            `Order type category` == 'Combined Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 4, "01")}]')
+t4a_accessible <- t4a_accessible %>% mutate(Notes = case_when(`Order type` %in% c('Authorising search, taking charge and delivery', 'Authority to obtain information on missing child') ~ glue('[note {note_lookup_selector(note_frame_list, 4, "03")}]'),
+                                            `Order type` %in% c('Recovery order', 'Authority to search for another child') ~ glue('[note {note_lookup_selector(note_frame_list, 4, "04")}]'),
+                                            `Order type` == 'Parental order' ~ glue('[note {note_lookup_selector(note_frame_list, 4, "05")}]'),
+                                            `Order type` == 'Child Arrangement  / Prohibited steps / Specific Issue Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "12")}]'),
+                                            `Order type` == 'Schedule 1 Financial' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "14")}]'),
+                                            `Order type category` == 'Interim Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 4, "06")}]'),
+                                            `Order type category` == 'Combined Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 4, "11")}]')
                                             )
 )
 
 
-t4b_accessible <- t4b_accessible %>% mutate(Notes = case_when(`Order type` %in% c('Authorising search, taking charge and delivery', 'Authority to obtain information on missing child') ~ glue('[note {note_lookup_selector(note_frame_list, 4, "01")}]'),
-                                                              `Order type` %in% c('Recovery order', 'Authority to search for another child') ~ glue('[note {note_lookup_selector(note_frame_list, 4, "01")}]'),
-                                                              `Order type` == 'Parental order' ~ glue('[note {note_lookup_selector(note_frame_list, 4, "01")}]'),
-                                                              `Order type category` == 'Interim Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 4, "01")}]'),
-                                                              `Order type category` == 'Combined Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 4, "01")}]')
+t4b_accessible <- t4b_accessible %>% mutate(Notes = case_when(`Order type` %in% c('Authorising search, taking charge and delivery', 'Authority to obtain information on missing child') ~ glue('[note {note_lookup_selector(note_frame_list, 4, "03")}]'),
+                                                              `Order type` %in% c('Recovery order', 'Authority to search for another child') ~ glue('[note {note_lookup_selector(note_frame_list, 4, "04")}]'),
+                                                              `Order type` == 'Parental order' ~ glue('[note {note_lookup_selector(note_frame_list, 4, "05")}]'),
+                                                              `Order type` == 'Child Arrangement  / Prohibited steps / Specific Issue Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "12")}]'),
+                                                              `Order type` == 'Schedule 1 Financial' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "14")}]'),
+                                                              `Order type category` == 'Interim Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 4, "06")}]'),
+                                                              `Order type category` == 'Combined Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 4, "11")}]')
 )
 )
 
