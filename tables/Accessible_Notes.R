@@ -38,23 +38,33 @@ t2_accessible <- t2_accessible %>% add_col_notes(table_num = 2, col_nums = t2_co
 
 # Table 3
 title_note_t3 <- glue('[note {note_lookup_selector(note_frame_list, 3, "01")}, {note_lookup_selector(note_frame_list, 3, "02")}]')
+
 t3a_accessible <- t3a_accessible %>% 
-  mutate(Notes = case_when(`Order type` == 'Parental order' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "04")}]'),
-                           `Order type` == 'Enforcement' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "06")}]'),
-                           `Order type` == 'Schedule 1 Financial' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "05")}, {note_lookup_selector(note_frame_list, 3, "13")}]'),
-                           `Order type` == 'Child Arrangement  / Prohibited steps / Specific Issue Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "05")}, {note_lookup_selector(note_frame_list, 3, "11")}]'),
-                           `Order type category` == 'Return of Missing or Taken Children' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "03")}]'),
-                           )
-                           
-         )
+  mutate(Notes = case_when(
+    `Order type` == 'Parental order' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "04")}]'),
+    `Order type` == 'Enforcement' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "06")}]'),
+    `Order type` == 'Schedule 1 Financial' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "05")}, {note_lookup_selector(note_frame_list, 3, "13")}]'),
+    `Order type` == 'Child Arrangement  / Prohibited steps / Specific Issue Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "05")}, {note_lookup_selector(note_frame_list, 3, "11")}]'),
+    `Order type category` == 'Return of Missing or Taken Children' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "03")}]'),
+    `Category` == 'Public law' & `Order type category` %in% c('Child Arrangement Order (Contact)', 'Child Arrangement Order (Residence)', 'Section 8 Prohibited Steps', 'Section 8 Specific Issue') ~ 
+      glue('[note {note_lookup_selector(note_frame_list, 3, "05")}, {note_lookup_selector(note_frame_list, 3, "12")}]'),
+    `Category` == 'Private law' & `Order type category` %in% c('Child Arrangement Order (Contact)', 'Child Arrangement Order (Residence)', 'Section 8 Prohibited Steps', 'Section 8 Specific Issue') ~ 
+      glue('[note {note_lookup_selector(note_frame_list, 3, "05")}]'),
+
+  ))
 
 t3b_accessible <- t3b_accessible %>% 
-  mutate(Notes = case_when(`Order type` == 'Parental order' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "01")}]'),
-                           `Order type` == 'Enforcement' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "01")}]'),
-                           `Order type category` == 'Return of Missing or Taken Children' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "01")}]'),
-                           `Order type category` == 'Post Separation Support and Dispute Resolution' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "01")}]'))
-         
-  )
+  mutate(Notes = case_when(
+    `Order type` == 'Parental order' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "04")}]'),
+    `Order type` == 'Enforcement' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "06")}]'),
+    `Order type` == 'Schedule 1 Financial' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "05")}, {note_lookup_selector(note_frame_list, 3, "13")}]'),
+    `Order type` == 'Child Arrangement  / Prohibited steps / Specific Issue Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "05")}, {note_lookup_selector(note_frame_list, 3, "11")}]'),
+    `Order type category` == 'Return of Missing or Taken Children' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "03")}]'),
+    `Category` == 'Public law' & `Order type category` %in% c('Child Arrangement Order (Contact)', 'Child Arrangement Order (Residence)', 'Section 8 Prohibited Steps', 'Section 8 Specific Issue') ~ 
+      glue('[note {note_lookup_selector(note_frame_list, 3, "05")}, {note_lookup_selector(note_frame_list, 3, "12")}]'),
+    `Category` == 'Private law' & `Order type category` %in% c('Child Arrangement Order (Contact)', 'Child Arrangement Order (Residence)', 'Section 8 Prohibited Steps', 'Section 8 Specific Issue') ~ 
+      glue('[note {note_lookup_selector(note_frame_list, 3, "05")}]'),
+  ))
   
 # Table 4
 title_note_t4 <- glue('[note {note_lookup_selector(note_frame_list, 4, "01")}][note {note_lookup_selector(note_frame_list, 4, "01")}]')
