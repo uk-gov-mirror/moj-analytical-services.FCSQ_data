@@ -208,13 +208,15 @@ t11_accessible <- t11_accessible %>% add_col_notes(table_num = 11, col_nums = t1
 title_note_t12 <- glue('[note {note_lookup_selector(note_frame_list, 12, "01")}, {note_lookup_selector(note_frame_list, 12, "03")}, {note_lookup_selector(note_frame_list, 12, "04")}, {note_lookup_selector(note_frame_list, 12, "06")}, {note_lookup_selector(note_frame_list, 12, "07")}, {note_lookup_selector(note_frame_list, 12, "08")}, {note_lookup_selector(note_frame_list, 12, "09")}, {note_lookup_selector(note_frame_list, 12, "10")}]')
 t12_col_change <- c(4)
 new_t12_cols <- c(glue('Case Type\n[note {note_lookup_selector(note_frame_list, 12, "02")}]')
-                  )
-t12_accessible <- t12_accessible %>% add_col_notes(table_num = 12, col_nums = t12_col_change, new_cols = new_t12_cols) 
+)
+t12_accessible <- t12_accessible %>% add_col_notes(table_num = 12, col_nums = t12_col_change, new_cols = new_t12_cols)
+
 
 # Table 12b
-title_note_t12b <- glue('[note {note_lookup_selector(note_frame_list, "12b", "01")}]')
-t12b_col_change <- c(4)
-new_t12b_cols <- c(glue('Application Type\n[note {note_lookup_selector(note_frame_list, "12b", "01")}]')
+title_note_t12b <- glue('[note {note_lookup_selector(note_frame_list, "12b", "01")}, {note_lookup_selector(note_frame_list, "12b", "02")}, {note_lookup_selector(note_frame_list, "12b", "04")}, {note_lookup_selector(note_frame_list, "12b", "06")}]')
+t12b_col_change <- c(4, 6)
+new_t12b_cols <- c(glue('Application Type\n[note {note_lookup_selector(note_frame_list, "12b", "05")}]'),
+                   glue('Conditional Orders\n[note {note_lookup_selector(note_frame_list, "12b", "07")}]')
 )
 
 t12b_accessible <- t12b_accessible %>% add_col_notes(table_num = '12b', col_nums = t12b_col_change, new_cols = new_t12b_cols)
