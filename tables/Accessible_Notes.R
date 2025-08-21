@@ -238,20 +238,20 @@ new_t13_cols <- c(glue('Divorce cases started\n[note {note_lookup_selector(note_
 t13_accessible <- t13_accessible %>% add_col_notes(table_num = 13, col_nums = t13_col_change, new_cols = new_t13_cols)
 
 # Table 14
-title_note_t14 <-  glue('[note {note_lookup_selector(note_frame_list, 14, "01")}][note {note_lookup_selector(note_frame_list, 14, "01")}]')
+title_note_t14 <-  glue('[note {note_lookup_selector(note_frame_list, 14, "01")}]')
 
 # Table 15
-title_note_t15 <- glue('[note {note_lookup_selector(note_frame_list, 15, "01")}][note {note_lookup_selector(note_frame_list, 15, "01")}]')
+title_note_t15 <- glue('[note {note_lookup_selector(note_frame_list, 15, "01")}]')
 t15_col_change <- c(3, 4, 5, 6, 7, 8, 9, 10, 11)
-new_t15_cols <- c(glue('Uncontested Applications\n[note {note_lookup_selector(note_frame_list, 15, "01")}][note {note_lookup_selector(note_frame_list, 15, "01")}]'),
-                  glue('Contested Applications\n[note {note_lookup_selector(note_frame_list, 15, "01")}][note {note_lookup_selector(note_frame_list, 15, "01")}]'),
-                  glue('Total Applications\n[note {note_lookup_selector(note_frame_list, 15, "01")}][note {note_lookup_selector(note_frame_list, 15, "01")}]'),
-                  glue('Total cases starting\n[note {note_lookup_selector(note_frame_list, 15, "01")}][note {note_lookup_selector(note_frame_list, 15, "01")}]'),
-                  glue('Uncontested Disposals\n[note {note_lookup_selector(note_frame_list, 15, "01")}]'),
-                  glue('Initially Contested Disposals\n[note {note_lookup_selector(note_frame_list, 15, "01")}]'),
-                  glue('Contested Disposals\n[note {note_lookup_selector(note_frame_list, 15, "01")}]'),
-                  glue('Total Disposals\n[note {note_lookup_selector(note_frame_list, 15, "01")}]'),
-                  glue('Total cases disposed\n[note {note_lookup_selector(note_frame_list, 15, "01")}]')
+new_t15_cols <- c(glue('Uncontested Applications\n[note {note_lookup_selector(note_frame_list, 15, "03")}, {note_lookup_selector(note_frame_list, 15, "04")}]'),
+                  glue('Contested Applications\n[note {note_lookup_selector(note_frame_list, 15, "03")}, {note_lookup_selector(note_frame_list, 15, "04")}]'),
+                  glue('Total Applications\n[note {note_lookup_selector(note_frame_list, 15, "03")}, {note_lookup_selector(note_frame_list, 15, "04")}]'),
+                  glue('Total cases starting\n[note {note_lookup_selector(note_frame_list, 15, "03")}, {note_lookup_selector(note_frame_list, 15, "04")}]'),
+                  glue('Uncontested Disposals\n[note {note_lookup_selector(note_frame_list, 15, "05")}]'),
+                  glue('Initially Contested Disposals\n[note {note_lookup_selector(note_frame_list, 15, "05")}]'),
+                  glue('Contested Disposals\n[note {note_lookup_selector(note_frame_list, 15, "05")}]'),
+                  glue('Total Disposals\n[note {note_lookup_selector(note_frame_list, 15, "05")}]'),
+                  glue('Total cases disposed\n[note {note_lookup_selector(note_frame_list, 15, "05")}]')
                   )
 
 t15_accessible <- t15_accessible %>% add_col_notes(table_num = 15, col_nums = t15_col_change, new_cols = new_t15_cols)
