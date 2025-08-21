@@ -293,16 +293,16 @@ t17_accessible <- t17_accessible %>% add_col_notes(table_num = 17, col_nums = t1
 
 
 # Table 18
-title_note_t18 <- glue('[note {note_lookup_selector(note_frame_list, 18, "01")}]')
-t18_col_change <- c(6, 7, 8, 10, 11, 12, 14)
-new_t18_cols <- c(
-                  glue('Applications: Applicant type - Person to be protected\n[note {note_lookup_selector(note_frame_list, 18, "01")}]'),
-                  glue('Applications: Applicant type - Relevant 3rd party\n[note {note_lookup_selector(note_frame_list, 18, "01")}]'),
-                  glue('Applications: Applicant type - Other 3rd party\n[note {note_lookup_selector(note_frame_list, 18, "01")}]'),
-                  glue('Total cases started\n[note {note_lookup_selector(note_frame_list, 18, "01")}]'),
-                  glue('Disposals: Total FGMPO orders made\n[note {note_lookup_selector(note_frame_list, 18, "01")}]'),
-                  glue('Disposals: Other disposals\n[note {note_lookup_selector(note_frame_list, 18, "01")}]'),
-                  glue('Total cases concluded\n[note {note_lookup_selector(note_frame_list, 18, "01")}][note {note_lookup_selector(note_frame_list, 18, "01")}]')
+title_note_t18 <- glue('[note {note_lookup_selector(note_frame_list, 18, "01")}, {note_lookup_selector(note_frame_list, 18, "11")}]')
+t18_col_change <- c(1, 6, 7, 8, 10, 11, 12, 14)
+new_t18_cols <- c(glue('Year\n[note {note_lookup_selector(note_frame_list, 18, "01")}]'),
+                  glue('Applications: Applicant type - Person to be protected\n[note {note_lookup_selector(note_frame_list, 18, "02")}]'),
+                  glue('Applications: Applicant type - Relevant 3rd party\n[note {note_lookup_selector(note_frame_list, 18, "03")}]'),
+                  glue('Applications: Applicant type - Other 3rd party\n[note {note_lookup_selector(note_frame_list, 18, "04")}]'),
+                  glue('Total cases started\n[note {note_lookup_selector(note_frame_list, 18, "05")}]'),
+                  glue('Disposals: Total FGMPO orders made\n[note {note_lookup_selector(note_frame_list, 18, "06")}]'),
+                  glue('Disposals: Other disposals\n[note {note_lookup_selector(note_frame_list, 18, "07")}]'),
+                  glue('Total cases concluded\n[note {note_lookup_selector(note_frame_list, 18, "08")}, {note_lookup_selector(note_frame_list, 18, "09")}]')
 )
 
 t18_accessible <- t18_accessible %>% add_col_notes(table_num = 18, col_nums = t18_col_change, new_cols = new_t18_cols)
