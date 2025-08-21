@@ -8,9 +8,6 @@ note_frame_list <- map(no_tables_seq, get_note_frame)
 names(note_frame_list) <- table_numbers
 
 # Table 1
-# Note to add into title
-title_note_t1 <- glue('[note {note_lookup_selector(note_frame_list, 1, "01")}][note {note_lookup_selector(note_frame_list, 1, "01")}]')
-
 # Modifying columns to have notes in them
 t1_col_change <- c(3, 4, 5, 6, 7, 10, 11)
 new_t1_cols <- c(glue('Stage\n[note {note_lookup_selector(note_frame_list, 1, "02")}]'),
@@ -40,7 +37,7 @@ new_t2_cols <- c(glue('Individual children involved in Applications\n[note {note
 t2_accessible <- t2_accessible %>% add_col_notes(table_num = 2, col_nums = t2_col_change, new_cols = new_t2_cols)
 
 # Table 3
-title_note_t3 <- glue('[note {note_lookup_selector(note_frame_list, 3, "01")}, {note_lookup_selector(note_frame_list, 3, "02")}')
+title_note_t3 <- glue('[note {note_lookup_selector(note_frame_list, 3, "01")}, {note_lookup_selector(note_frame_list, 3, "02")}]')
 t3a_accessible <- t3a_accessible %>% 
   mutate(Notes = case_when(`Order type` == 'Parental order' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "04")}]'),
                            `Order type` == 'Enforcement' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "06")}]'),
