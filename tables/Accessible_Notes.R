@@ -310,16 +310,14 @@ t18_accessible <- t18_accessible %>% add_col_notes(table_num = 18, col_nums = t1
 # Table 19
 title_note_t19 <- ''
 t19_col_change <- c(3, 4, 5, 6, 7, 8, 10)
-new_t19_cols <- c(glue('Adoption applications: Adopter - Male/female couple\n[note {note_lookup_selector(note_frame_list, 19, "01")}][note {note_lookup_selector(note_frame_list, 19, "01")}][note {note_lookup_selector(note_frame_list, 19, "01")}]'),
+new_t19_cols <- c(glue('Adoption applications: Adopter - Male/female couple\n[note {note_lookup_selector(note_frame_list, 19, "01")}, {note_lookup_selector(note_frame_list, 19, "02")}, {note_lookup_selector(note_frame_list, 19, "05")}]'),
                   glue('Adoption applications: Adopter - Sole applicant\n[note {note_lookup_selector(note_frame_list, 19, "01")}]'),
                   glue('Adoption applications: Adopter - Step parent\n[note {note_lookup_selector(note_frame_list, 19, "01")}]'),
                   glue('Adoption applications: Adopter - Same sex couple\n[note {note_lookup_selector(note_frame_list, 19, "01")}]'),
-                  glue('Adoption applications: Adopter - Other or not stated\n[note {note_lookup_selector(note_frame_list, 19, "01")}][note {note_lookup_selector(note_frame_list, 19, "01")}]'),
+                  glue('Adoption applications: Adopter - Other or not stated\n[note {note_lookup_selector(note_frame_list, 19, "01")}, {note_lookup_selector(note_frame_list, 19, "03")}]'),
                   glue('Adoption applications: Total adoption applications\n[note {note_lookup_selector(note_frame_list, 19, "01")}]'),
-                  glue('Non-Adoption applications - Other orders\n[note {note_lookup_selector(note_frame_list, 19, "01")}]')
+                  glue('Non-Adoption applications - Other orders\n[note {note_lookup_selector(note_frame_list, 19, "04")}]')
                   
-                  
-  
 )
 
 t19_accessible <- t19_accessible %>% add_col_notes(table_num = 19, col_nums = t19_col_change, new_cols = new_t19_cols)
@@ -327,28 +325,24 @@ t19_accessible <- t19_accessible %>% add_col_notes(table_num = 19, col_nums = t1
 # Table 20
 title_note_t20 <- glue('[note {note_lookup_selector(note_frame_list, 20, "01")}]')
 t20_col_change <- c(3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20)
-new_t20_cols <- c(glue('Adoption orders: Adopter - Male/female couple\n[note {note_lookup_selector(note_frame_list, 20, "01")}][note {note_lookup_selector(note_frame_list, 20, "01")}][note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Adoption orders: Adopter - Sole applicant\n[note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Adoption orders: Adopter - Step parent\n[note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Adoption orders: Adopter - Same sex couple\n[note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Adoption orders: Adopter - Other or not stated\n[note {note_lookup_selector(note_frame_list, 20, "01")}][note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Adoption orders: Adopted Child Sex - Male\n[note {note_lookup_selector(note_frame_list, 20, "01")}][note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Adoption orders: Adopted Child Sex - Female\n[note {note_lookup_selector(note_frame_list, 20, "01")}][note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Adoption orders: Adopted Child Age - Less than 1 years old\n[note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Adoption orders: Adopted Child Age - 1-4 years old\n[note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Adoption orders: Adopted Child Age - 5-9 years old\n[note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Adoption orders: Adopted Child Age - 10-14 years old\n[note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Adoption orders: Adopted Child Age - 15-17 years old\n[note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Adoption orders: Adopted Child Age - Other\n[note {note_lookup_selector(note_frame_list, 20, "01")}][note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Adoption orders: Adopted Child Age - Unknown\n[note {note_lookup_selector(note_frame_list, 20, "01")}][note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Adoption orders: Total adoption orders\n[note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Non-Adoption orders - Placement orders\n[note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Non-Adoption orders - Other orders\n[note {note_lookup_selector(note_frame_list, 20, "01")}]'),
-                  glue('Other disposals of Adoption and Children Act 2002 cases\n[note {note_lookup_selector(note_frame_list, 20, "01")}]')
-                  
-                  
-                  
-                  
+new_t20_cols <- c(glue('Adoption orders: Adopter - Male/female couple\n[note {note_lookup_selector(note_frame_list, 20, "02")}, {note_lookup_selector(note_frame_list, 20, "03")}, {note_lookup_selector(note_frame_list, 20, "11")}]'),
+                  glue('Adoption orders: Adopter - Sole applicant\n[note {note_lookup_selector(note_frame_list, 20, "02")}]'),
+                  glue('Adoption orders: Adopter - Step parent\n[note {note_lookup_selector(note_frame_list, 20, "02")}]'),
+                  glue('Adoption orders: Adopter - Same sex couple\n[note {note_lookup_selector(note_frame_list, 20, "02")}]'),
+                  glue('Adoption orders: Adopter - Other or not stated\n[note {note_lookup_selector(note_frame_list, 20, "02")}, {note_lookup_selector(note_frame_list, 20, "04")}]'),
+                  glue('Adoption orders: Adopted Child Sex - Male\n[note {note_lookup_selector(note_frame_list, 20, "02")}, {note_lookup_selector(note_frame_list, 20, "05")}]'),
+                  glue('Adoption orders: Adopted Child Sex - Female\n[note {note_lookup_selector(note_frame_list, 20, "02")}, {note_lookup_selector(note_frame_list, 20, "05")}]'),
+                  glue('Adoption orders: Adopted Child Age - Less than 1 years old\n[note {note_lookup_selector(note_frame_list, 20, "02")}]'),
+                  glue('Adoption orders: Adopted Child Age - 1-4 years old\n[note {note_lookup_selector(note_frame_list, 20, "02")}]'),
+                  glue('Adoption orders: Adopted Child Age - 5-9 years old\n[note {note_lookup_selector(note_frame_list, 20, "02")}]'),
+                  glue('Adoption orders: Adopted Child Age - 10-14 years old\n[note {note_lookup_selector(note_frame_list, 20, "02")}]'),
+                  glue('Adoption orders: Adopted Child Age - 15-17 years old\n[note {note_lookup_selector(note_frame_list, 20, "02")}]'),
+                  glue('Adoption orders: Adopted Child Age - Other\n[note {note_lookup_selector(note_frame_list, 20, "02")}, {note_lookup_selector(note_frame_list, 20, "06")}]'),
+                  glue('Adoption orders: Adopted Child Age - Unknown\n[note {note_lookup_selector(note_frame_list, 20, "02")}, {note_lookup_selector(note_frame_list, 20, "07")}]'),
+                  glue('Adoption orders: Total adoption orders\n[note {note_lookup_selector(note_frame_list, 20, "02")}]'),
+                  glue('Non-Adoption orders - Placement orders\n[note {note_lookup_selector(note_frame_list, 20, "13")}]'),
+                  glue('Non-Adoption orders - Other orders\n[note {note_lookup_selector(note_frame_list, 20, "08")}]'),
+                  glue('Other disposals of Adoption and Children Act 2002 cases\n[note {note_lookup_selector(note_frame_list, 20, "09")}]')
                   
 )
 
