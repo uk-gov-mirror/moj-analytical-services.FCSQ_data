@@ -349,7 +349,7 @@ new_t20_cols <- c(glue('Adoption orders: Adopter - Male/female couple\n[note {no
 t20_accessible <- t20_accessible %>% add_col_notes(table_num = 20, col_nums = t20_col_change, new_cols = new_t20_cols)
 
 # Table 21
-title_note_t21 <- 'glue('[note {note_lookup_selector(note_frame_list, 21, "10")}]')'
+title_note_t21 <- glue('[note {note_lookup_selector(note_frame_list, 21, "10")}]')
 t21_col_change <- c(8, 10, 12, 13, 15, 16, 17)
 new_t21_cols <- c(glue('Applications for appointment of a hybrid deputy\n[note {note_lookup_selector(note_frame_list, 21, "01")}]'),
                   glue('Applications for orders appointing new trustees\n[note {note_lookup_selector(note_frame_list, 21, "02")}]'),
@@ -365,14 +365,15 @@ new_t21_cols <- c(glue('Applications for appointment of a hybrid deputy\n[note {
 t21_accessible <- t21_accessible %>% add_col_notes(table_num = 21, col_nums = t21_col_change, new_cols = new_t21_cols)
 
 # Table 22
-title_note_t22 <- ''
-t22_col_change <- c(8, 10, 12, 13, 15, 17)
-new_t22_cols <- c(glue('Orders for appointment of a hybrid deputy\n[note {note_lookup_selector(note_frame_list, 22, "01")}]'),
-                  glue('Orders for orders appointing new trustees\n[note {note_lookup_selector(note_frame_list, 22, "01")}]'),
-                  glue('Orders relating to enduring powers of attorney\n[note {note_lookup_selector(note_frame_list, 22, "01")}]'),
-                  glue('Orders relating to lasting powers of attorney\n[note {note_lookup_selector(note_frame_list, 22, "01")}]'),
-                  glue('Orders for discharge of the deputy\n[note {note_lookup_selector(note_frame_list, 22, "01")}]'),
-                  glue('Other\n[note {note_lookup_selector(note_frame_list, 22, "01")}]')
+title_note_t22 <- glue('[note {note_lookup_selector(note_frame_list, 22, "11")}]')
+t22_col_change <- c(3, 8, 10, 12, 13, 15, 17)
+new_t22_cols <- c(glue('Orders made under the mental capacity act 2005 of which\n[note {note_lookup_selector(note_frame_list, 22, "06")}, {note_lookup_selector(note_frame_list, 22, "07")}]'),
+                  glue('Orders for appointment of a hybrid deputy\n[note {note_lookup_selector(note_frame_list, 22, "01")}]'),
+                  glue('Orders for orders appointing new trustees\n[note {note_lookup_selector(note_frame_list, 22, "02")}]'),
+                  glue('Orders relating to enduring powers of attorney\n[note {note_lookup_selector(note_frame_list, 22, "03")}]'),
+                  glue('Orders relating to lasting powers of attorney\n[note {note_lookup_selector(note_frame_list, 22, "03")}]'),
+                  glue('Orders for discharge of the deputy\n[note {note_lookup_selector(note_frame_list, 22, "05")}]'),
+                  glue('Other\n[note {note_lookup_selector(note_frame_list, 22, "04")}]')
                   
                   
 )
