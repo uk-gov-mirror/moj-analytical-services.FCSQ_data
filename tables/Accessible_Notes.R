@@ -349,15 +349,15 @@ new_t20_cols <- c(glue('Adoption orders: Adopter - Male/female couple\n[note {no
 t20_accessible <- t20_accessible %>% add_col_notes(table_num = 20, col_nums = t20_col_change, new_cols = new_t20_cols)
 
 # Table 21
-title_note_t21 <- ''
+title_note_t21 <- 'glue('[note {note_lookup_selector(note_frame_list, 21, "10")}]')'
 t21_col_change <- c(8, 10, 12, 13, 15, 16, 17)
 new_t21_cols <- c(glue('Applications for appointment of a hybrid deputy\n[note {note_lookup_selector(note_frame_list, 21, "01")}]'),
-                  glue('Applications for orders appointing new trustees\n[note {note_lookup_selector(note_frame_list, 21, "01")}]'),
-                  glue('Applications relating to enduring powers of attorney\n[note {note_lookup_selector(note_frame_list, 21, "01")}]'),
-                  glue('Applications relating to lasting powers of attorney\n[note {note_lookup_selector(note_frame_list, 21, "01")}]'),
-                  glue('Applications for discharge of the deputy\n[note {note_lookup_selector(note_frame_list, 21, "01")}]'),
-                  glue('Deprivation of Liberty\n[note {note_lookup_selector(note_frame_list, 21, "01")}]'),
-                  glue('Other\n[note {note_lookup_selector(note_frame_list, 21, "01")}]')
+                  glue('Applications for orders appointing new trustees\n[note {note_lookup_selector(note_frame_list, 21, "02")}]'),
+                  glue('Applications relating to enduring powers of attorney\n[note {note_lookup_selector(note_frame_list, 21, "03")}]'),
+                  glue('Applications relating to lasting powers of attorney\n[note {note_lookup_selector(note_frame_list, 21, "03")}]'),
+                  glue('Applications for discharge of the deputy\n[note {note_lookup_selector(note_frame_list, 21, "05")}]'),
+                  glue('Deprivation of Liberty\n[note {note_lookup_selector(note_frame_list, 21, "06")}]'),
+                  glue('Other\n[note {note_lookup_selector(note_frame_list, 21, "04")}]')
                   
   
 )
