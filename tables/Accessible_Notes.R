@@ -9,9 +9,8 @@ names(note_frame_list) <- table_numbers
 
 # Table 1
 # Modifying columns to have notes in them
-t1_col_change <- c(3, 4, 5, 6, 7, 10, 11)
-new_t1_cols <- c(glue('Stage\n[note {note_lookup_selector(note_frame_list, 1, "02")}]'),
-                 glue('Public Law\n[note {note_lookup_selector(note_frame_list, 1, "06")}]'),
+t1_col_change <- c(4, 5, 6, 7, 10, 11)
+new_t1_cols <- c(glue('Public Law\n[note {note_lookup_selector(note_frame_list, 1, "06")}]'),
                  glue('Private Law\n[note {note_lookup_selector(note_frame_list, 1, "06")}, {note_lookup_selector(note_frame_list, 1, "07")}]'),
                  glue('Matrimonial Matters\n[note {note_lookup_selector(note_frame_list, 1, "08")}]'),
                  glue('Financial Remedies\n[note {note_lookup_selector(note_frame_list, 1, "03")}]'),
@@ -20,7 +19,10 @@ new_t1_cols <- c(glue('Stage\n[note {note_lookup_selector(note_frame_list, 1, "0
                  
 )
 
-t1_accessible <- t1_accessible %>% add_col_notes(table_num = 1, col_nums = t1_col_change, new_cols = new_t1_cols)
+t1_accessible <- t1_accessible %>% add_col_notes(table_num = 1, col_nums = t1_col_change, new_cols = new_t1_cols)%>% 
+  mutate(Notes = case_when(`Stage` == 'Cases closed' ~ glue('[note {note_lookup_selector(note_frame_list, 1, "02")}]'
+  )
+  ))
 
 # Table 2
 title_note_t2 <- glue('[note {note_lookup_selector(note_frame_list, 2, "01")}][note {note_lookup_selector(note_frame_list, 2, "01")}][note {note_lookup_selector(note_frame_list, 2, "01")}]')
@@ -34,7 +36,10 @@ new_t2_cols <- c(glue('Individual children involved in Applications\n[note {note
   
 )
 
-t2_accessible <- t2_accessible %>% add_col_notes(table_num = 2, col_nums = t2_col_change, new_cols = new_t2_cols)
+t2_accessible <- t2_accessible %>% add_col_notes(table_num = 2, col_nums = t2_col_change, new_cols = new_t2_cols)%>% 
+  mutate(Notes = case_when(`Category` == 'Private law' ~ glue('[note {note_lookup_selector(note_frame_list, 2, "03")}]'
+  )
+  ))
 
 # Table 3
 title_note_t3 <- glue('[note {note_lookup_selector(note_frame_list, 3, "01")}, {note_lookup_selector(note_frame_list, 3, "02")}]')
@@ -395,43 +400,44 @@ new_t22a_cols <- c(glue('Total Orders Made\n[note {note_lookup_selector(note_fra
 t22a_accessible <- t22a_accessible %>% add_col_notes(table_num = '22a', col_nums = t22a_col_change, new_cols = new_t22a_cols)
 
 # Table 23
-title_note_t23 <- glue('[note {note_lookup_selector(note_frame_list, 23, "01")}]')
+title_note_t23 <- glue('[note {note_lookup_selector(note_frame_list, 23, "01")}, {note_lookup_selector(note_frame_list, 23, "02")}]')
 t23_col_change <- c(3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20)
-new_t23_cols <- c(glue('Registered applications - Application Type: Enduring Power of Attorney\n[note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Application Type: Lasting Power of Attorney\n[note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Case Subtype: Property and finance\n[note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Case Subtype: Health and welfare\n[note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Gender of Donor: Female\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Gender of Donor: Male\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Gender of Donor: Unknown\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Age of Donor: 18-24\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Age of Donor: 25-34\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Age of Donor: 35-44\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Age of Donor: 45-54\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Age of Donor: 55-64\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Age of Donor: 65-74\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Age of Donor: 75-84\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Age of Donor: 85+\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Registered applications - Age of Donor: Unknown\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}]'),
-                  glue('Number of deputyships appointed\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "01")}]')
+new_t23_cols <- c(glue('Registered applications - Application Type: Enduring Power of Attorney\n[note {note_lookup_selector(note_frame_list, 23, "03")}]'),
+                  glue('Registered applications - Application Type: Lasting Power of Attorney\n[note {note_lookup_selector(note_frame_list, 23, "04")}]'),
+                  glue('Registered applications - Case Subtype: Property and finance\n[note {note_lookup_selector(note_frame_list, 23, "05")}]'),
+                  glue('Registered applications - Case Subtype: Health and welfare\n[note {note_lookup_selector(note_frame_list, 23, "05")}]'),
+                  glue('Registered applications - Gender of Donor: Female\n[note  {note_lookup_selector(note_frame_list, 23, "06")}]'),
+                  glue('Registered applications - Gender of Donor: Male\n[note {note_lookup_selector(note_frame_list, 23, "06")}]'),
+                  glue('Registered applications - Gender of Donor: Unknown\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "06")}][note {note_lookup_selector(note_frame_list, 23, "08")}]'),
+                  glue('Registered applications - Age of Donor: 18-24\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}]'),
+                  glue('Registered applications - Age of Donor: 25-34\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}]'),
+                  glue('Registered applications - Age of Donor: 35-44\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}]'),
+                  glue('Registered applications - Age of Donor: 45-54\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}]'),
+                  glue('Registered applications - Age of Donor: 55-64\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}]'),
+                  glue('Registered applications - Age of Donor: 65-74\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}]'),
+                  glue('Registered applications - Age of Donor: 75-84\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}]'),
+                  glue('Registered applications - Age of Donor: 85+\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}, {note_lookup_selector(note_frame_list, 23, "19")}]'),
+                  glue('Registered applications - Age of Donor: Unknown\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}, {note_lookup_selector(note_frame_list, 23, "11")}]'),
+                  glue('Number of deputyships appointed\n[note {note_lookup_selector(note_frame_list, 23, "12")}, {note_lookup_selector(note_frame_list, 23, "13")}]')
                   )
 
 t23_accessible <- t23_accessible %>% add_col_notes(table_num = 23, col_nums = t23_col_change, new_cols = new_t23_cols)
 
 # Table 24
-title_note_t24 <- glue('[note {note_lookup_selector(note_frame_list, 24, "01")}][note {note_lookup_selector(note_frame_list, 24, "01")}][note {note_lookup_selector(note_frame_list, 24, "01")}]')
-t24_col_change <- 5:15
-new_t24_cols <- c(glue('Applications Made: Grant of Probate\n[note {note_lookup_selector(note_frame_list, 24, "01")}][note {note_lookup_selector(note_frame_list, 24, "01")}][note {note_lookup_selector(note_frame_list, 24, "01")}]'),
-                  glue('Applications Made: Grant of Administration with Will annexed\n[note {note_lookup_selector(note_frame_list, 24, "01")}][note {note_lookup_selector(note_frame_list, 24, "01")}][note {note_lookup_selector(note_frame_list, 24, "01")}]'),
-                  glue('Applications Made: Grant of Administration\n[note {note_lookup_selector(note_frame_list, 24, "01")}][note {note_lookup_selector(note_frame_list, 24, "01")}][note {note_lookup_selector(note_frame_list, 24, "01")}]'),
-                  glue('Applications Made: All grant types\n[note {note_lookup_selector(note_frame_list, 24, "01")}][note {note_lookup_selector(note_frame_list, 24, "01")}][note {note_lookup_selector(note_frame_list, 24, "01")}]'),
-                  glue('Grants issued: Grant of Probate\n[note {note_lookup_selector(note_frame_list, 24, "01")}]'),
-                  glue('Grants issued: Grant of Administration with Will annexed\n[note {note_lookup_selector(note_frame_list, 24, "01")}]'),
-                  glue('Grants issued: Grant of Administration\n[note {note_lookup_selector(note_frame_list, 24, "01")}]'),
-                  glue('Grants issued: All grant types\n[note {note_lookup_selector(note_frame_list, 24, "01")}]'),
-                  glue('Grants revoked\n[note {note_lookup_selector(note_frame_list, 24, "01")}]'),
-                  glue('Standing Search\n[note {note_lookup_selector(note_frame_list, 24, "01")}]'),
-                  glue('Contested Probate cases\n[note {note_lookup_selector(note_frame_list, 24, "01")}][note {note_lookup_selector(note_frame_list, 24, "01")}]')
+title_note_t24 <- glue('[note {note_lookup_selector(note_frame_list, 24, "01")}, {note_lookup_selector(note_frame_list, 24, "02")}, {note_lookup_selector(note_frame_list, 24, "03")}]')
+t24_col_change <- c(3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
+new_t24_cols <- c(glue('Digital or Paper\n[note {note_lookup_selector(note_frame_list, 24, "09")}]'),
+                  glue('Applications Made: Grant of Probate\n[note {note_lookup_selector(note_frame_list, 24, "04")}, {note_lookup_selector(note_frame_list, 24, "05")}]'),
+                  glue('Applications Made: Grant of Administration with Will annexed\n[note {note_lookup_selector(note_frame_list, 24, "04")}, {note_lookup_selector(note_frame_list, 24, "05")}]'),
+                  glue('Applications Made: Grant of Administration\n[note {note_lookup_selector(note_frame_list, 24, "04")}, {note_lookup_selector(note_frame_list, 24, "05")}]'),
+                  glue('Applications Made: All grant types\n[note {note_lookup_selector(note_frame_list, 24, "04")}, {note_lookup_selector(note_frame_list, 24, "05")}]'),
+                  glue('Grants issued: Grant of Probate\n[note {note_lookup_selector(note_frame_list, 24, "06")}]'),
+                  glue('Grants issued: Grant of Administration with Will annexed\n[note {note_lookup_selector(note_frame_list, 24, "06")}]'),
+                  glue('Grants issued: Grant of Administration\n[note {note_lookup_selector(note_frame_list, 24, "06")}]'),
+                  glue('Grants issued: All grant types\n[note {note_lookup_selector(note_frame_list, 24, "06")}]'),
+                  glue('Grants revoked\n[note {note_lookup_selector(note_frame_list, 24, "07")}]'),
+                  glue('Standing Search\n[note {note_lookup_selector(note_frame_list, 24, "07")}]'),
+                  glue('Contested Probate cases\n[note {note_lookup_selector(note_frame_list, 24, "07")}, {note_lookup_selector(note_frame_list, 24, "08")}]')
                   
                   
   
@@ -440,21 +446,22 @@ new_t24_cols <- c(glue('Applications Made: Grant of Probate\n[note {note_lookup_
 t24_accessible <- t24_accessible %>% add_col_notes(table_num = 24, col_nums = t24_col_change, new_cols = new_t24_cols)
 
 # Table 25
-title_note_t25 <- glue('[note {note_lookup_selector(note_frame_list, 25, "01")}][note {note_lookup_selector(note_frame_list, 25, "01")}][note {note_lookup_selector(note_frame_list, 25, "01")}][note {note_lookup_selector(note_frame_list, 25, "01")}][note {note_lookup_selector(note_frame_list, 25, "01")}]')
-t25_col_change <- c(8, 9, 13, 14, 18, 19, 23, 24)
+title_note_t25 <- glue('[note {note_lookup_selector(note_frame_list, 25, "01")}, {note_lookup_selector(note_frame_list, 25, "02")}, {note_lookup_selector(note_frame_list, 25, "03")}, {note_lookup_selector(note_frame_list, 25, "04")}, {note_lookup_selector(note_frame_list, 25, "06")}, {note_lookup_selector(note_frame_list, 25, "07")}]')
+t25_col_change <- c(3, 8, 9, 13, 14, 18, 19, 23, 24)
 
-new_t25_cols <- c(glue('Probate: Document receipt to grant issue - Mean weeks\n[note {note_lookup_selector(note_frame_list, 25, "01")}]'),
-                  glue('Probate: Document receipt to grant issue - Median weeks\n[note {note_lookup_selector(note_frame_list, 25, "01")}]'),
-                  glue('Letter of Administration with will annexed: Document receipt to grant issue - Mean weeks\n[note {note_lookup_selector(note_frame_list, 25, "01")}]'),
-                  glue('Letter of Administration with will annexed: Document receipt to grant issue - Median weeks\n[note {note_lookup_selector(note_frame_list, 25, "01")}]'),
-                  glue('Letter of Administration: Document receipt to grant issue - Mean weeks\n[note {note_lookup_selector(note_frame_list, 25, "01")}]'),
-                  glue('Letter of Administration: Document receipt to grant issue - Median weeks\n[note {note_lookup_selector(note_frame_list, 25, "01")}]'),
-                  glue('All grants: Document receipt to grant issue - Mean weeks\n[note {note_lookup_selector(note_frame_list, 25, "01")}]'),
-                  glue('All grants: Document receipt to grant issue - Median weeks\n[note {note_lookup_selector(note_frame_list, 25, "01")}]')
+new_t25_cols <- c(glue('Digital or Paper\n[note {note_lookup_selector(note_frame_list, 25, "08")}]'),
+                  glue('Probate: Document receipt to grant issue - Mean weeks\n[note {note_lookup_selector(note_frame_list, 25, "05")}]'),
+                  glue('Probate: Document receipt to grant issue - Median weeks\n[note {note_lookup_selector(note_frame_list, 25, "05")}]'),
+                  glue('Letter of Administration with will annexed: Document receipt to grant issue - Mean weeks\n[note {note_lookup_selector(note_frame_list, 25, "05")}]'),
+                  glue('Letter of Administration with will annexed: Document receipt to grant issue - Median weeks\n[note {note_lookup_selector(note_frame_list, 25, "05")}]'),
+                  glue('Letter of Administration: Document receipt to grant issue - Mean weeks\n[note {note_lookup_selector(note_frame_list, 25, "05")}]'),
+                  glue('Letter of Administration: Document receipt to grant issue - Median weeks\n[note {note_lookup_selector(note_frame_list, 25, "05")}]'),
+                  glue('All grants: Document receipt to grant issue - Mean weeks\n[note {note_lookup_selector(note_frame_list, 25, "05")}]'),
+                  glue('All grants: Document receipt to grant issue - Median weeks\n[note {note_lookup_selector(note_frame_list, 25, "05")}]')
                   )
 
 t25_accessible <- t25_accessible %>% add_col_notes(table_num = 25, col_nums = t25_col_change, new_cols = new_t25_cols) %>% 
-  mutate(Notes = case_when(Year == 2019 & Quarter == 'Q2' ~ glue('[note {note_lookup_selector(note_frame_list, 25, "01")}]' )
+  mutate(Notes = case_when(Year == 2019 & Quarter == 'Q2' ~ glue('[note {note_lookup_selector(note_frame_list, 25, "06")}]' )
                            )
          )
 
