@@ -536,6 +536,17 @@ na_adder(wb = template,
 #          lengths = rep(nrow(t13_reg_qtr) - 46, 4),
 #          start_row = t13_start + nrow(t13_reg_year) + 46)
 
+# Adding a dotted line to separate the old and new divorce law - between Q1 2022 and Q2 2022 - using dotted_line style created for T12
+
+openxlsx::addStyle(wb = template,
+                   sheet = 'Table_13',
+                   style = dotted_line_style,
+                   rows = t13_start + nrow(t13_reg_year) + 45,
+                   cols = seq(ncol(t13_reg_year)),
+                   stack = T,
+                   gridExpand = T)
+
+
 # Note that the old Table 14 got removed. 
 # This means that from here each table while retaining the same number variable wise is in the sheet before the table number
 ####################################################################
@@ -780,6 +791,16 @@ na_adder(wb = template,
          lengths = 1,
          start_row = t21_start)
 
+# Adding a dotted line to separate the old and new data sources - between Q2 2024 and Q3 2024 - using dotted_line style created for T12
+
+openxlsx::addStyle(wb = template,
+                   sheet = 'Table_20',
+                   style = dotted_line_style,
+                   rows = t21_start + nrow(t21_reg_year) + 54,
+                   cols = seq(ncol(t21_reg_year)),
+                   stack = T,
+                   gridExpand = T)
+
 ####################################################################
 #Orders under the Mental Capacity Act
 #Table 22
@@ -808,6 +829,16 @@ na_adder(wb = template,
          cols = 16,
          lengths = 1,
          start_row = t22_start)
+
+# Adding a dotted line to separate the old and new data sources - between Q2 2024 and Q3 2024 - using dotted_line style created for T12
+
+openxlsx::addStyle(wb = template,
+                   sheet = 'Table_21',
+                   style = dotted_line_style,
+                   rows = t22_start + nrow(t22_reg_year) + 54,
+                   cols = seq(ncol(t22_reg_year)),
+                   stack = T,
+                   gridExpand = T)
 
 
 ####################################################################
