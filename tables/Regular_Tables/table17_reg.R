@@ -4,7 +4,7 @@
 #Adding to have the correct years available
 
 # Annually #################################################
-fmpo_years <- fmpo_csv %>% distinct(Year) %>% filter(Year > 2008)
+fmpo_years <- fmpo_csv %>% distinct(Year) %>% filter(Year > 2007)
 
 # Under 17
 fmpo_under_17_year <- fmpo_csv %>% 
@@ -236,9 +236,9 @@ t17_reg_qtr_b <- t17_reg_qtr_all %>% filter(Year != 2008)
 # time period
 if(pub_quarter==4){
   
-  timeperiod17 <- paste0("Annually 2009 - ", pub_year, " and quarterly Q4 2008 - Q", pub_quarter," ", pub_year)
+  timeperiod17 <- paste0("Annually 2008 - ", pub_year, " and quarterly Q4 2008 - Q", pub_quarter," ", pub_year)
   
 } else {
   
-  timeperiod17 <- paste0("Annually 2009 - ", pub_year-1, " and quarterly Q4 2008 - Q", pub_quarter," ", pub_year)
+  timeperiod17 <- paste0("Annually 2008 - ", pub_year-1, " and quarterly Q4 2008 - Q", pub_quarter," ", pub_year)
 }
