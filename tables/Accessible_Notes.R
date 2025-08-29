@@ -9,6 +9,7 @@ names(note_frame_list) <- table_numbers
 
 # Table 1
 # Modifying columns to have notes in them
+title_note_t1 <- ''
 t1_col_change <- c(4, 5, 6, 7, 10, 11)
 new_t1_cols <- c(glue('Public Law\n[note {note_lookup_selector(note_frame_list, 1, "06")}]'),
                  glue('Private Law\n[note {note_lookup_selector(note_frame_list, 1, "06")}, {note_lookup_selector(note_frame_list, 1, "07")}]'),
@@ -51,9 +52,9 @@ t3a_accessible <- t3a_accessible %>%
     `Order type` == 'Schedule 1 Financial' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "05")}, {note_lookup_selector(note_frame_list, 3, "13")}]'),
     `Order type` == 'Child Arrangement  / Prohibited steps / Specific Issue Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "05")}, {note_lookup_selector(note_frame_list, 3, "11")}]'),
     `Order type category` == 'Return of Missing or Taken Children' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "03")}]'),
-    `Category` == 'Public law' & `Order type category` %in% c('Child Arrangement Order (Contact)', 'Child Arrangement Order (Residence)', 'Section 8 Prohibited Steps', 'Section 8 Specific Issue') ~ 
+    `Category` == 'Public law' & `Order type` %in% c('Child Arrangement Order (Contact)', 'Child Arrangement Order (Residence)', 'Section 8 Prohibited Steps', 'Section 8 Specific Issue') ~ 
       glue('[note {note_lookup_selector(note_frame_list, 3, "05")}, {note_lookup_selector(note_frame_list, 3, "12")}]'),
-    `Category` == 'Private law' & `Order type category` %in% c('Child Arrangement Order (Contact)', 'Child Arrangement Order (Residence)', 'Section 8 Prohibited Steps', 'Section 8 Specific Issue') ~ 
+    `Category` == 'Private law' & `Order type` %in% c('Child Arrangement Order (Contact)', 'Child Arrangement Order (Residence)', 'Section 8 Prohibited Steps', 'Section 8 Specific Issue') ~ 
       glue('[note {note_lookup_selector(note_frame_list, 3, "05")}]'),
 
   ))
@@ -65,12 +66,13 @@ t3b_accessible <- t3b_accessible %>%
     `Order type` == 'Schedule 1 Financial' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "05")}, {note_lookup_selector(note_frame_list, 3, "13")}]'),
     `Order type` == 'Child Arrangement  / Prohibited steps / Specific Issue Orders' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "05")}, {note_lookup_selector(note_frame_list, 3, "11")}]'),
     `Order type category` == 'Return of Missing or Taken Children' ~ glue('[note {note_lookup_selector(note_frame_list, 3, "03")}]'),
-    `Category` == 'Public law' & `Order type category` %in% c('Child Arrangement Order (Contact)', 'Child Arrangement Order (Residence)', 'Section 8 Prohibited Steps', 'Section 8 Specific Issue') ~ 
+    `Category` == 'Public law' & `Order type` %in% c('Child Arrangement Order (Contact)', 'Child Arrangement Order (Residence)', 'Section 8 Prohibited Steps', 'Section 8 Specific Issue') ~ 
       glue('[note {note_lookup_selector(note_frame_list, 3, "05")}, {note_lookup_selector(note_frame_list, 3, "12")}]'),
-    `Category` == 'Private law' & `Order type category` %in% c('Child Arrangement Order (Contact)', 'Child Arrangement Order (Residence)', 'Section 8 Prohibited Steps', 'Section 8 Specific Issue') ~ 
+    `Category` == 'Private law' & `Order type` %in% c('Child Arrangement Order (Contact)', 'Child Arrangement Order (Residence)', 'Section 8 Prohibited Steps', 'Section 8 Specific Issue') ~ 
       glue('[note {note_lookup_selector(note_frame_list, 3, "05")}]'),
   ))
-  
+
+
 # Table 4
 title_note_t4 <- glue('[note {note_lookup_selector(note_frame_list, 4, "01")}, {note_lookup_selector(note_frame_list, 4, "02")}]')
 
@@ -293,8 +295,10 @@ new_t17_cols <- c(glue('Year\n[note {note_lookup_selector(note_frame_list, 17, "
                   
 )
 
-t17_accessible <- t17_accessible %>% add_col_notes(table_num = 17, col_nums = t17_col_change, new_cols = new_t17_cols) %>% 
-  mutate(Notes = case_when(Year == 2008 & Quarter == 'Q4' ~ glue('[note {note_lookup_selector(note_frame_list, 17, "01")}]')))
+t17_accessible <- t17_accessible %>% 
+  mutate(Notes = case_when(Year == 2008 & Quarter == 'Q4' ~ glue('[note {note_lookup_selector(note_frame_list, 17, "01")}]'))) %>% 
+  add_col_notes(table_num = 17, col_nums = t17_col_change, new_cols = new_t17_cols)
+  
 
 
 # Table 18
@@ -386,7 +390,7 @@ new_t22_cols <- c(glue('Orders made under the mental capacity act 2005 of which\
 t22_accessible <- t22_accessible %>% add_col_notes(table_num = 22, col_nums = t22_col_change, new_cols = new_t22_cols)
 
 # Table 22a
-title_note_t22a <- glue('[note {note_lookup_selector(note_frame_list, "22a", "01"), {note_lookup_selector(note_frame_list, "22a", "02"), {note_lookup_selector(note_frame_list, "22a", "03")}]')
+title_note_t22a <- glue('[note {note_lookup_selector(note_frame_list, "22a", "01")}, {note_lookup_selector(note_frame_list, "22a", "02")}, {note_lookup_selector(note_frame_list, "22a", "03")}]')
 t22a_col_change <- c(10, 11, 12, 13, 14, 15, 16)
 new_t22a_cols <- c(glue('Total Orders Made\n[note {note_lookup_selector(note_frame_list, "22a", "04")}]'),
                   glue('Number of orders that have had a final order made\n[note {note_lookup_selector(note_frame_list, "22a", "05")}]'),
@@ -416,7 +420,7 @@ new_t23_cols <- c(glue('Registered applications - Application Type: Enduring Pow
                   glue('Registered applications - Age of Donor: 55-64\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}]'),
                   glue('Registered applications - Age of Donor: 65-74\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}]'),
                   glue('Registered applications - Age of Donor: 75-84\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}]'),
-                  glue('Registered applications - Age of Donor: 85+\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}, {note_lookup_selector(note_frame_list, 23, "19")}]'),
+                  glue('Registered applications - Age of Donor: 85+\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}, {note_lookup_selector(note_frame_list, 23, "10")}]'),
                   glue('Registered applications - Age of Donor: Unknown\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}, {note_lookup_selector(note_frame_list, 23, "11")}]'),
                   glue('Number of deputyships appointed\n[note {note_lookup_selector(note_frame_list, 23, "12")}, {note_lookup_selector(note_frame_list, 23, "13")}]')
                   )
