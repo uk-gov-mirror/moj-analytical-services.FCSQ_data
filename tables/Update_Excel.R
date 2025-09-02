@@ -331,7 +331,7 @@ na_adder(wb = template,
 ####################################################################
 # Loads and writes the data
 source(paste0(path_to_project, "Regular_Tables/table8_reg.R"))
-t8_start <- 8
+t8_start <- 6
 t8_row_heights <- rep(15, length(notes8))
 t8_note_adjust <- note_adjuster(notes = c(1, 2, 3), table = 8)
 t8_row_heights[t8_note_adjust] <- c(13.7, 25.5, 22.9)
@@ -423,7 +423,7 @@ write_formatted_table(workbook = template,
 # Pre 2006 Timeliness block
 na_adder(wb = template,
          sheet = 'Table_12',
-         value = ".",
+         value = "[x]",
          cols = c(6, 7, 9, 10),
          lengths = rep(3, 4),
          start_row = t12_start)
@@ -431,7 +431,7 @@ na_adder(wb = template,
 # Digital Column Block
 na_adder(wb = template,
          sheet = 'Table_12',
-         value = ".",
+         value = "[x]",
          cols = 11,
          lengths = 16,
          start_row = t12_start)
@@ -439,27 +439,27 @@ na_adder(wb = template,
 # Digital Column Block
 na_adder(wb = template,
          sheet = 'Table_12',
-         value = ".",
+         value = "[x]",
          cols = 11,
          lengths = 34,
          start_row = t12_start + nrow(t12_reg_year))
 
 
-#Judical Seperation Block Annually
-na_adder(wb = template,
-         sheet = 'Table_12',
-         value = ":",
-         cols = c(17, 18),
-         lengths = rep(nrow(t12_reg_year) - 20, 2),
-         start_row = t12_start + 20)
-
-#Judical Seperation Block Quarterly
-na_adder(wb = template,
-         sheet = 'Table_12',
-         value = ":",
-         cols = c(17, 18),
-         lengths = rep(nrow(t12_reg_qtr) - 49, 2),
-         start_row = t12_start + nrow(t12_reg_year) + 49)
+# #Judical Seperation Block Annually
+# na_adder(wb = template,
+#          sheet = 'Table_12',
+#          value = ":",
+#          cols = c(17, 18),
+#          lengths = rep(nrow(t12_reg_year) - 20, 2),
+#          start_row = t12_start + 20)
+# 
+# #Judical Seperation Block Quarterly
+# na_adder(wb = template,
+#          sheet = 'Table_12',
+#          value = ":",
+#          cols = c(17, 18),
+#          lengths = rep(nrow(t12_reg_qtr) - 49, 2),
+#          start_row = t12_start + nrow(t12_reg_year) + 49)
 
 
 # Adding a dotted line to separate the old and new divorce law

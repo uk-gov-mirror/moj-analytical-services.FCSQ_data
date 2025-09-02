@@ -1,17 +1,17 @@
 # NAs are stripped when read in R so need to be put back afterwards
 # Adding source for Table 3 and 4
 
-table_3_lookup <- table_3_lookup %>% mutate(across(where(is.numeric), ~replace_na(.x, na_value)))
+table_3_lookup <- table_3_lookup %>% mutate(across(where(is.numeric), ~replace_na(.x, 0)))
 openxlsx::writeData(wb = template,
                     sheet = 'Table 3_4_source',
                     x = table_3_lookup)
 
-na_formatter(wb = template,
-             sheet = 'Table 3_4_source',
-             table = table_3_lookup,
-             value = "[x]",
-             startRow = 2,
-             na_value = na_value)
+# na_formatter(wb = template,
+#              sheet = 'Table 3_4_source',
+#              table = table_3_lookup,
+#              value = "[x]",
+#              startRow = 2,
+#              na_value = na_value)
 
 # Adding source for Table 10
 table_10_lookup <- table_10_lookup %>% mutate(across(where(is.numeric), ~replace_na(.x, na_value)))
@@ -40,12 +40,12 @@ na_formatter(wb = template,
              na_value = na_value)
 
 #Replacing zeroes
-na_formatter(wb = template,
-             sheet = 'Table_10b_source',
-             table = table_10b_lookup,
-             value = "[z]",
-             startRow = 2,
-             na_value = 0)
+# na_formatter(wb = template,
+#              sheet = 'Table_10b_source',
+#              table = table_10b_lookup,
+#              value = "[z]",
+#              startRow = 2,
+#              na_value = 0)
 
 # Adding source for Table 11
 table_11_lookup <- table_11_lookup %>% mutate(across(where(is.numeric), ~replace_na(.x, na_value)))
