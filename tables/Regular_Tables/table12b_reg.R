@@ -120,5 +120,5 @@ if(pub_quarter==4){
 } else {
   
   timeperiod12b <- paste0("Annually 2022 - ", pub_year-1, " and quarterly Q2 2022 - Q", pub_quarter," ", pub_year)
-}
 
+}

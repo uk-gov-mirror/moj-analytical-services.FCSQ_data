@@ -4,7 +4,7 @@
 #Adding to have the correct years available
 
 # Annually #################################################
-fgm_years <- fgm_csv %>% distinct(Year) %>% filter(Year > 2015)
+fgm_years <- fgm_csv %>% distinct(Year) %>% filter(Year > 2014)
 
 # Under 17
 fgm_under_17_year <- fgm_csv %>% 
@@ -202,9 +202,9 @@ t18_reg_qtr_b <- t18_reg_qtr_all %>% filter(Year != 2015)
 # time period
 if(pub_quarter==4){
   
-  timeperiod18 <- paste0("Annually 2016 - ", pub_year, " and quarterly Q3 2015 - Q", pub_quarter," ", pub_year)
+  timeperiod18 <- paste0("Annually 2015 - ", pub_year, " and quarterly Q3 2015 - Q", pub_quarter," ", pub_year)
   
 } else {
   
-  timeperiod18 <- paste0("Annually 2016 - ", pub_year-1, " and quarterly Q3 2015 - Q", pub_quarter," ", pub_year)
+  timeperiod18 <- paste0("Annually 2015 - ", pub_year-1, " and quarterly Q3 2015 - Q", pub_quarter," ", pub_year)
 }

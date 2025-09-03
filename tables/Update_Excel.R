@@ -536,6 +536,17 @@ na_adder(wb = template,
 #          lengths = rep(nrow(t13_reg_qtr) - 46, 4),
 #          start_row = t13_start + nrow(t13_reg_year) + 46)
 
+# Adding a dotted line to separate the old and new divorce law - between Q1 2022 and Q2 2022 - using dotted_line style created for T12
+
+openxlsx::addStyle(wb = template,
+                   sheet = 'Table_13',
+                   style = dotted_line_style,
+                   rows = t13_start + nrow(t13_reg_year) + 45,
+                   cols = seq(ncol(t13_reg_year)),
+                   stack = T,
+                   gridExpand = T)
+
+
 # Note that the old Table 14 got removed. 
 # This means that from here each table while retaining the same number variable wise is in the sheet before the table number
 ####################################################################
@@ -685,7 +696,7 @@ openxlsx::writeData(wb = template,
                     colNames = F)
 
 # data
-t19_start <- 10
+t19_start <- 8
 t19_row_heights <- rep(15, length(notes19))
 t19_note_adjust <- note_adjuster(notes = c(1), table = 19)
 t19_row_heights[t19_note_adjust] <- 15
@@ -730,7 +741,7 @@ openxlsx::writeData(wb = template,
                     colNames = F)
 
 # data
-t20_start <- 10
+t20_start <- 8
 t20_row_heights <- rep(15, length(notes20))
 t20_note_adjust <- note_adjuster(notes = c(1), table = 20)
 t20_row_heights[t20_note_adjust] <- 24.75
@@ -764,7 +775,7 @@ openxlsx::writeData(wb = template,
                     colNames = F)
 
 # data
-t21_start <- 7
+t21_start <- 9
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_20', 
                       tables = list(t21_reg_year, t21_reg_qtr), 
@@ -780,6 +791,16 @@ na_adder(wb = template,
          lengths = 1,
          start_row = t21_start)
 
+# Adding a dotted line to separate the old and new data sources - between Q2 2024 and Q3 2024 - using dotted_line style created for T12
+
+openxlsx::addStyle(wb = template,
+                   sheet = 'Table_20',
+                   style = dotted_line_style,
+                   rows = t21_start + nrow(t21_reg_year) + 54,
+                   cols = seq(ncol(t21_reg_year)),
+                   stack = T,
+                   gridExpand = T)
+
 ####################################################################
 #Orders under the Mental Capacity Act
 #Table 22
@@ -793,7 +814,7 @@ openxlsx::writeData(wb = template,
                     colNames = F)
 
 # data
-t22_start <- 7
+t22_start <- 9
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_21', 
                       tables = list(t22_reg_year, t22_reg_qtr), 
@@ -808,6 +829,16 @@ na_adder(wb = template,
          cols = 16,
          lengths = 1,
          start_row = t22_start)
+
+# Adding a dotted line to separate the old and new data sources - between Q2 2024 and Q3 2024 - using dotted_line style created for T12
+
+openxlsx::addStyle(wb = template,
+                   sheet = 'Table_21',
+                   style = dotted_line_style,
+                   rows = t22_start + nrow(t22_reg_year) + 54,
+                   cols = seq(ncol(t22_reg_year)),
+                   stack = T,
+                   gridExpand = T)
 
 
 ####################################################################

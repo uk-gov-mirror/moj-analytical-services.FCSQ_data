@@ -28,7 +28,7 @@ dol_unknown_qtr <- dol_hc_csv %>%
   summarise(unknown = sum_na(Count))
 
 dol_total_child_qtr <- dol_hc_csv %>% 
-  filter(Count_type == 'Child_Gender') %>% 
+  filter(Count_type == 'Child_Sex') %>% 
   group_by(Year, Quarter) %>% 
   summarise(total_child = sum_na(Count))
 
