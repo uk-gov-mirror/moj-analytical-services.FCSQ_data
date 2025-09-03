@@ -15,7 +15,7 @@ t2_pub_law <- full_t2 %>%
             `Total orders applied for` = pub_ord_appl,
             `Cases starting` = pub_case_start,
             `Orders made` = pub_ord_made,
-            `Disposals made` = pub_disp_made,
+            `Disposals made` = na_value,
             `Cases disposed` = pub_case_close)
 
 # Private Law
