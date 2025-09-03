@@ -137,15 +137,35 @@ note_footer(wb = template,
 
 # Content #########################################################################################
 
-# time period
-if(pub_quarter==4){
-  
-  timeperiod4 <- paste0("Annually 2011 - ", pub_year, " and quarterly Q1 2011 - Q", pub_quarter," ", pub_year)
-  
+# time period - quarterly period needs to be the last 4 quarters only
+# ---- Annual string ----
+# Annual coverage ends at pub_year if Q4, or pub_year - 1 otherwise
+annual_string <- if(pub_quarter == 4){
+  paste0("Annually 2011 - ", pub_year)
 } else {
-  
-  timeperiod4 <- paste0("Annually 2011 - ", pub_year-1, " and quarterly Q1 2011 - Q", pub_quarter," ", pub_year)
+  paste0("Annually 2011 - ", pub_year - 1)
 }
+
+# ---- Quarterly range: last 4 quarters ----
+# Convert to a single index (quarter-based)
+latest_q_index <- pub_year * 4 + pub_quarter
+start_q_index <- latest_q_index - 3
+
+# Convert back to year and quarter
+start_year <- start_q_index %/% 4
+start_quarter <- start_q_index %% 4
+if(start_quarter == 0){
+  start_quarter <- 4
+  start_year <- start_year - 1
+}
+
+# Format the quarterly range string
+quarterly_string <- paste0("quarterly Q", start_quarter, " ", start_year,
+                           " to Q", pub_quarter, " ", pub_year)
+
+# ---- Combine them into one heading ----
+timeperiod4 <- paste(annual_string, "and", quarterly_string)
+
 
 openxlsx::writeData(wb = template,
                     sheet = 'Table_4',
