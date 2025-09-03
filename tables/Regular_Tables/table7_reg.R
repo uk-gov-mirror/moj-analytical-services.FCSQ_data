@@ -14,7 +14,7 @@ pub_ca_case_start_year <- child_act_pub %>%
 
 # Cases started in the High Court
 pub_high_court_year <- child_act_pub %>%
-  filter(Hc_indicator %in% c('Central London DFJ','Not central London DFJ')) %>% 
+  filter(Hc_indicator %in% c('Central London DFJ','Not central London DFJ', 'Not Central London DFJ')) %>% 
   group_by(Year) %>% 
   summarise(pub_all_hc = sum_na(Count))
   
@@ -26,7 +26,7 @@ pub_central_lond_year <- child_act_pub %>%
 
 # High Court outside Central London DFJ
 pub_outside_lond_year <- child_act_pub %>%
-  filter(Hc_indicator == 'Not central London DFJ') %>% 
+  filter(Hc_indicator %in% c('Not central London DFJ', 'Not Central London DFJ')) %>% 
   group_by(Year) %>% 
   summarise(pub_outside_london_hc = sum_na(Count))
 
@@ -50,7 +50,7 @@ priv_ca_case_start_year <- child_act_priv %>%
 
 # Cases started in the High Court
 priv_high_court_year <- child_act_priv %>%
-  filter(Hc_indicator %in% c('Central London DFJ','Not central London DFJ')) %>% 
+  filter(Hc_indicator %in% c('Central London DFJ','Not central London DFJ', 'Not Central London DFJ')) %>% 
   group_by(Year) %>% 
   summarise(priv_all_hc = sum_na(Count))
 
@@ -62,7 +62,7 @@ priv_central_lond_year <- child_act_priv %>%
 
 # High Court outside Central London DFJ
 priv_outside_lond_year <- child_act_priv %>%
-  filter(Hc_indicator == 'Not central London DFJ') %>% 
+  filter(Hc_indicator %in% c('Not central London DFJ', 'Not Central London DFJ')) %>% 
   group_by(Year) %>% 
   summarise(priv_outside_london_hc = sum_na(Count))
 
@@ -93,7 +93,7 @@ pub_ca_case_start_qtr <- child_act_pub %>%
 
 # Cases started in the High Court
 pub_high_court_qtr <- child_act_pub %>%
-  filter(Hc_indicator %in% c('Central London DFJ','Not central London DFJ')) %>% 
+  filter(Hc_indicator %in% c('Central London DFJ','Not central London DFJ', 'Not Central London DFJ')) %>% 
   group_by(Year, Qtr) %>% 
   summarise(pub_all_hc = sum_na(Count))
 
@@ -105,7 +105,7 @@ pub_central_lond_qtr <- child_act_pub %>%
 
 # High Court outside Central London DFJ
 pub_outside_lond_qtr <- child_act_pub %>%
-  filter(Hc_indicator == 'Not central London DFJ') %>% 
+  filter(Hc_indicator %in% c('Not central London DFJ', 'Not Central London DFJ')) %>% 
   group_by(Year, Qtr) %>% 
   summarise(pub_outside_london_hc = sum_na(Count))
 
@@ -126,7 +126,7 @@ priv_ca_case_start_qtr <- child_act_priv %>%
 
 # Cases started in the High Court
 priv_high_court_qtr <- child_act_priv %>%
-  filter(Hc_indicator %in% c('Central London DFJ','Not central London DFJ')) %>% 
+  filter(Hc_indicator %in% c('Central London DFJ','Not central London DFJ', 'Not Central London DFJ')) %>% 
   group_by(Year, Qtr) %>% 
   summarise(priv_all_hc = sum_na(Count))
 
@@ -138,7 +138,7 @@ priv_central_lond_qtr <- child_act_priv %>%
 
 # High Court outside Central London DFJ
 priv_outside_lond_qtr <- child_act_priv %>%
-  filter(Hc_indicator == 'Not central London DFJ') %>% 
+  filter(Hc_indicator %in% c('Not central London DFJ', 'Not Central London DFJ')) %>% 
   group_by(Year, Qtr) %>% 
   summarise(priv_outside_london_hc = sum_na(Count))
 

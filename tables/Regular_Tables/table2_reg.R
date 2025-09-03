@@ -101,40 +101,40 @@ pub_ca_ord_made_year <- bind_rows(pub_child_arr_combine_ord_join, pub_child_arr_
   rename(pub_ord_made = combine_col)
 
 #Disposals made
-pub_ca_disp_made_year <- child_act_pub %>%
-  filter(Type == 'Disposal', Count_type == 'Order type', !Disposal_type %in% c('Interim order', 'Interim Order')) %>% 
-  group_by(Year) %>% 
-  summarise(pub_disp_made = sum_na(Count))
+# pub_ca_disp_made_year <- child_act_pub %>%
+#   filter(Type == 'Disposal', Count_type == 'Order type', !Disposal_type %in% c('Interim order', 'Interim Order')) %>% 
+#   group_by(Year) %>% 
+#   summarise(pub_disp_made = sum_na(Count))
 
 # Child Arrangement Combined Disposals
-pub_child_arr_comb_disp_year <- child_act_pub %>%
-  filter(Type == 'Disposal', Count_type == 'Order type', Order_type == 'Child arrangements, prohibited steps or specific issue') %>% 
-  group_by(Year) %>% 
-  summarise(pub_child_arr_comb_disp_made = sum_na(Count))
+# pub_child_arr_comb_disp_year <- child_act_pub %>%
+#   filter(Type == 'Disposal', Count_type == 'Order type', Order_type == 'Child arrangements, prohibited steps or specific issue') %>% 
+#   group_by(Year) %>% 
+#   summarise(pub_child_arr_comb_disp_made = sum_na(Count))
 
 # Child Arrangement Split Disposals
-pub_child_arr_split_disp_year <- child_act_pub %>%
-  filter(Type == 'Disposal', Count_type == 'Order type', 
-         Order_type %in% c('Section 8 Contact Order', 'Section 8 Residence Order', 'Section 8 Prohibited Steps Order', 'Section 8 Specific Issue Order')) %>% 
-  group_by(Year) %>% 
-  summarise(pub_child_arr_split_disp_made = sum_na(Count))
-
-pub_child_arr_combine_disp_join <- pub_ca_disp_made_year %>% 
-  left_join(pub_child_arr_comb_disp_year, by = 'Year') %>% 
-  filter(Year < 2021 | Year >= 2025) %>% 
-  mutate(combine_col = pub_disp_made - pub_child_arr_comb_disp_made) %>% 
-  select(Year, combine_col)
-
-pub_child_arr_split_disp_join <- pub_ca_disp_made_year %>% 
-  left_join(pub_child_arr_split_disp_year, by = 'Year') %>% 
-  filter(Year >= 2021, Year < 2025) %>% 
-  mutate(combine_col = pub_disp_made - pub_child_arr_split_disp_made) %>% 
-  select(Year, combine_col)
+# pub_child_arr_split_disp_year <- child_act_pub %>%
+#   filter(Type == 'Disposal', Count_type == 'Order type', 
+#          Order_type %in% c('Section 8 Contact Order', 'Section 8 Residence Order', 'Section 8 Prohibited Steps Order', 'Section 8 Specific Issue Order')) %>% 
+#   group_by(Year) %>% 
+#   summarise(pub_child_arr_split_disp_made = sum_na(Count))
+# 
+# pub_child_arr_combine_disp_join <- pub_ca_disp_made_year %>% 
+#   left_join(pub_child_arr_comb_disp_year, by = 'Year') %>% 
+#   filter(Year < 2021 | Year >= 2025) %>% 
+#   mutate(combine_col = pub_disp_made - pub_child_arr_comb_disp_made) %>% 
+#   select(Year, combine_col)
+# 
+# pub_child_arr_split_disp_join <- pub_ca_disp_made_year %>% 
+#   left_join(pub_child_arr_split_disp_year, by = 'Year') %>% 
+#   filter(Year >= 2021, Year < 2025) %>% 
+#   mutate(combine_col = pub_disp_made - pub_child_arr_split_disp_made) %>% 
+#   select(Year, combine_col)
 
 # Recombining to get final total orders made
-pub_ca_disp_made_year <- bind_rows(pub_child_arr_combine_disp_join, pub_child_arr_split_disp_join) %>% 
-  arrange(Year) %>% 
-  rename(pub_disp_made = combine_col)
+# pub_ca_disp_made_year <- bind_rows(pub_child_arr_combine_disp_join, pub_child_arr_split_disp_join) %>% 
+#   arrange(Year) %>% 
+#   rename(pub_disp_made = combine_col)
 
 #Cases disposed
 pub_ca_case_close_year <- child_act_pub %>%
@@ -144,7 +144,7 @@ pub_ca_case_close_year <- child_act_pub %>%
 
 #Gathering the public law annual tables and joining them together into one data frame
 pub_annual_tables <- list(pub_ca_ind_child_year, pub_ca_ord_appl_year, pub_ca_case_start_year,
-                          pub_ca_ord_made_year, pub_ca_disp_made_year, pub_ca_case_close_year)
+                          pub_ca_ord_made_year, pub_ca_case_close_year)
 
 pub_join_year <- reduce(pub_annual_tables, left_join, by = 'Year')
 
@@ -386,40 +386,40 @@ pub_ca_ord_made_qtr <- bind_rows(pub_child_arr_combine_ord_qtr_join, pub_child_a
   rename(pub_ord_made = combine_col)
 
 #Disposals made
-pub_ca_disp_made_qtr <- child_act_pub %>%
-  filter(Type == 'Disposal', Count_type == 'Order type', !Disposal_type %in% c('Interim order', 'Interim Order')) %>% 
-  group_by(Year, Qtr) %>% 
-  summarise(pub_disp_made = sum_na(Count))
+# pub_ca_disp_made_qtr <- child_act_pub %>%
+#   filter(Type == 'Disposal', Count_type == 'Order type', !Disposal_type %in% c('Interim order', 'Interim Order')) %>% 
+#   group_by(Year, Qtr) %>% 
+#   summarise(pub_disp_made = sum_na(Count))
 
 # Child Arrangement Combined Disposals
-pub_child_arr_comb_disp_qtr <- child_act_pub %>%
-  filter(Type == 'Disposal', Count_type == 'Order type', Order_type == 'Child arrangements, prohibited steps or specific issue') %>% 
-  group_by(Year, Qtr) %>% 
-  summarise(pub_child_arr_comb_disp_made = sum_na(Count))
+# pub_child_arr_comb_disp_qtr <- child_act_pub %>%
+#   filter(Type == 'Disposal', Count_type == 'Order type', Order_type == 'Child arrangements, prohibited steps or specific issue') %>% 
+#   group_by(Year, Qtr) %>% 
+#   summarise(pub_child_arr_comb_disp_made = sum_na(Count))
 
 # Child Arrangement Split Disposals
-pub_child_arr_split_disp_qtr <- child_act_pub %>%
-  filter(Type == 'Disposal', Count_type == 'Order type', 
-         Order_type %in% c('Section 8 Contact Order', 'Section 8 Residence Order', 'Section 8 Prohibited Steps Order', 'Section 8 Specific Issue Order')) %>% 
-  group_by(Year, Qtr) %>% 
-  summarise(pub_child_arr_split_disp_made = sum_na(Count))
-
-pub_child_arr_combine_disp_qtr_join <- pub_ca_disp_made_qtr %>% 
-  left_join(pub_child_arr_comb_disp_qtr, by = c('Year', 'Qtr')) %>% 
-  filter(Year < 2021 | Year >= 2025) %>% 
-  mutate(combine_col = pub_disp_made - pub_child_arr_comb_disp_made) %>% 
-  select(Year, Qtr, combine_col)
-
-pub_child_arr_split_disp_qtr_join <- pub_ca_disp_made_qtr %>% 
-  left_join(pub_child_arr_split_disp_qtr, by = c('Year', 'Qtr')) %>% 
-  filter(Year >= 2021, Year < 2025) %>% 
-  mutate(combine_col = pub_disp_made - pub_child_arr_split_disp_made) %>% 
-  select(Year, Qtr, combine_col)
+# pub_child_arr_split_disp_qtr <- child_act_pub %>%
+#   filter(Type == 'Disposal', Count_type == 'Order type', 
+#          Order_type %in% c('Section 8 Contact Order', 'Section 8 Residence Order', 'Section 8 Prohibited Steps Order', 'Section 8 Specific Issue Order')) %>% 
+#   group_by(Year, Qtr) %>% 
+#   summarise(pub_child_arr_split_disp_made = sum_na(Count))
+# 
+# pub_child_arr_combine_disp_qtr_join <- pub_ca_disp_made_qtr %>% 
+#   left_join(pub_child_arr_comb_disp_qtr, by = c('Year', 'Qtr')) %>% 
+#   filter(Year < 2021 | Year >= 2025) %>% 
+#   mutate(combine_col = pub_disp_made - pub_child_arr_comb_disp_made) %>% 
+#   select(Year, Qtr, combine_col)
+# 
+# pub_child_arr_split_disp_qtr_join <- pub_ca_disp_made_qtr %>% 
+#   left_join(pub_child_arr_split_disp_qtr, by = c('Year', 'Qtr')) %>% 
+#   filter(Year >= 2021, Year < 2025) %>% 
+#   mutate(combine_col = pub_disp_made - pub_child_arr_split_disp_made) %>% 
+#   select(Year, Qtr, combine_col)
 
 # Recombining to get final total orders made
-pub_ca_disp_made_qtr <- bind_rows(pub_child_arr_combine_disp_qtr_join, pub_child_arr_split_disp_qtr_join) %>% 
-  arrange(Year) %>% 
-  rename(pub_disp_made = combine_col)
+# pub_ca_disp_made_qtr <- bind_rows(pub_child_arr_combine_disp_qtr_join, pub_child_arr_split_disp_qtr_join) %>% 
+#   arrange(Year) %>% 
+#   rename(pub_disp_made = combine_col)
 
 #Cases disposed
 pub_ca_case_close_qtr <- child_act_pub %>%
@@ -429,7 +429,7 @@ pub_ca_case_close_qtr <- child_act_pub %>%
 
 #Gathering the public law quarterly tables and joining them together
 pub_qtr_tables <- list(pub_ca_ind_child_qtr, pub_ca_ord_appl_qtr, pub_ca_case_start_qtr,
-                          pub_ca_ord_made_qtr, pub_ca_disp_made_qtr, pub_ca_case_close_qtr)
+                          pub_ca_ord_made_qtr, pub_ca_case_close_qtr)
 
 pub_join_qtr <- reduce(pub_qtr_tables, left_join, by = c('Year', 'Qtr'))
 

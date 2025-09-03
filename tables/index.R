@@ -46,7 +46,8 @@ timeperiod_col <- data.frame(c(paste0("2006 - ", pub_year, " (", pub_months_shor
                            paste0("2023 - ", pub_year, " (", pub_months_short, ")"),
                            paste0("2008 - ", pub_year, " (", pub_months_short, ")"),
                            paste0("2012 - ", pub_year, " (", pub_months_short, ")"),
-                           paste0("2019 (Apr-Jun) - ", pub_year, " (", pub_months_short, ")")))
+                           paste0("2019 (Apr-Jun) - ", pub_year, " (", pub_months_short, ")"),
+                           paste0("2023 - ", pub_year, " (", pub_months_short, ")")))
 
 publish_dates <- data.frame(c(paste0("Published ", pub_date), paste0("Next update ", next_pub_date)))
 
