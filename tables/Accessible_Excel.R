@@ -114,9 +114,11 @@ table_titles <- paste0(space_tab_names, ': ', table_titles, ', ', timeperiods_al
 # A notes page, notes_all is made from the update excel file
 notes_df2 <- tribble(
   ~"Table number", ~"Note number", ~"Note text",
-  "All Tables","[c]", "Confidential: suppressed.",
- "All Tables", "[z]", "Not applicable.",
- "All Tables", "[r]", "Revised.")
+  "All Tables","[c]", "Suppress values (confidential).",
+ "All Tables", "[r]", "Revision.",
+ "All Tables", "[x]", "Not available.",
+ "All Tables", "[z]", "Not applicable.")
+
 
 notes_df <- bind_rows(notes_df2, notes_all)
 
