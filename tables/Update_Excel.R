@@ -655,14 +655,14 @@ na_adder(wb = template,
          lengths = rep(5, length(fmpo_dash_columns)),
          start_row = t17_start + nrow(t17_reg_year))
 
-# adds [x] for FMPO with POA from 2014 Q2 to the current year/quarter - as this data is no longer available
+# adds [x] for FMPO with POA from 2014 Q2 to the current year/quarter - as this data is no longer available - partial year data for 2014 needs to be included.
 fmpo_dot_columns <- c(14, 15)
 na_adder(wb = template,
          sheet = 'Table_16',
          value = "[x]",
          cols = fmpo_dot_columns,
-         lengths = rep(annual_year - 2013, length(fmpo_dot_columns)),
-         start_row = t17_start + 6)
+         lengths = rep(annual_year - 2014, length(fmpo_dot_columns)),
+         start_row = t17_start + 7)
 
 na_adder(wb = template,
          sheet = 'Table_16',
@@ -853,13 +853,29 @@ write_formatted_table(workbook = template,
                       starting_row = t22_start, 
                       quarterly_format = c(2))
 
-# Adding dot to table for first deprivation of liberty
+# Adding [x] to table for first deprivation of liberty
 na_adder(wb = template,
          sheet = 'Table_21',
-         value = "..",
+         value = "[x]",
          cols = 16,
          lengths = 1,
          start_row = t22_start)
+
+# Adding [x] to table for the years where interim orders are not available on the old data system.
+na_adder(wb = template,
+         sheet = 'Table_21',
+         value = "[x]",
+         cols = 18,
+         lengths = 16,
+         start_row = t22_start)
+
+# Adding [x] to table for the quarters where interim orders are not available on the old data system.
+na_adder(wb = template,
+         sheet = 'Table_21',
+         value = "[x]",
+         cols = 18,
+         lengths = 54,
+         start_row = t22_start + nrow(t22_reg_year))
 
 # Adding a dotted line to separate the old and new data sources - between Q2 2024 and Q3 2024 - using dotted_line style created for T12
 
