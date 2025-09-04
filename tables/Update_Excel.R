@@ -643,14 +643,14 @@ write_formatted_table(workbook = template,
 fmpo_dash_columns <- c(3, 4, 7, 8, 9, 10)
 na_adder(wb = template,
          sheet = 'Table_16',
-         value = "-",
+         value = "[x]",
          cols = fmpo_dash_columns,
          lengths = rep(1, length(fmpo_dash_columns)),
          start_row = t17_start)
 
 na_adder(wb = template,
          sheet = 'Table_16',
-         value = "-",
+         value = "[x]",
          cols = fmpo_dash_columns,
          lengths = rep(5, length(fmpo_dash_columns)),
          start_row = t17_start + nrow(t17_reg_year))
@@ -659,14 +659,14 @@ na_adder(wb = template,
 fmpo_dot_columns <- c(14, 15)
 na_adder(wb = template,
          sheet = 'Table_16',
-         value = "..",
+         value = "[x]",
          cols = fmpo_dot_columns,
          lengths = rep(annual_year - 2013, length(fmpo_dot_columns)),
          start_row = t17_start + 5)
 
 na_adder(wb = template,
          sheet = 'Table_16',
-         value = "..",
+         value = "[x]",
          cols = fmpo_dot_columns,
          lengths = rep(nrow(t17_reg_qtr_all) - 23, length(fmpo_dot_columns)),
          start_row = t17_start + nrow(t17_reg_year) + 23)

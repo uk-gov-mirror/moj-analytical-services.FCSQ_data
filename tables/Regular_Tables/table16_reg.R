@@ -13,16 +13,16 @@ t16_start <- 10
 dv_hard_code_seq <- seq(from = 3, to = 10)
 dv_hard_code <- tibble(Year = 2003:2010,
                        Quarter = NA_character_,
-                       Nmo_app = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!O{dv_hard_code_seq},"-")'),
-                       Oo_app = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!P{dv_hard_code_seq},"-")'),
-                       Appl_total = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!Q{dv_hard_code_seq},"-")'),
-                       App_made = '-',
-                       Case_start = '-',
+                       Nmo_app = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!O{dv_hard_code_seq},"[x]")'),
+                       Oo_app = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!P{dv_hard_code_seq},"[x]")'),
+                       Appl_total = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!Q{dv_hard_code_seq},"[x]")'),
+                       App_made = '[x]',
+                       Case_start = '[x]',
                        blank1 = NA,
-                       Nmo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!T{dv_hard_code_seq},"-")'),
-                       Oo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!U{dv_hard_code_seq},"-")'),
-                       Ords_total = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!V{dv_hard_code_seq},"-")'),
-                       Case_close = '-')
+                       Nmo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!T{dv_hard_code_seq},"[x]")'),
+                       Oo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!U{dv_hard_code_seq},"[x]")'),
+                       Ords_total = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!V{dv_hard_code_seq},"[x]")'),
+                       Case_close = '[x]')
 
 #Marking formula columns. This is so write data writes the column as a formula.
 #marking columns as formula
@@ -56,10 +56,10 @@ dv_year <- tibble(Year = current_dv_year,
                   Appl_total = glue('C{dv_year_row_seq}+D{dv_year_row_seq}'),
                   
                   App_made = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_year_row_seq}\\
-                                    ,Table_15_source!$D:$D,"Application events"), "-")'),
+                                    ,Table_15_source!$D:$D,"Application events"), "[x]")'),
                                     
                   Case_start = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_year_row_seq}\\
-                                      ,Table_15_source!$D:$D,LEFT(G$8, LEN(G$8)-1)),"-")'),
+                                      ,Table_15_source!$D:$D,LEFT(G$8, LEN(G$8)-1)),"[x]")'),
                   blank1 = NA,
                                       
                   Nmo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_year_row_seq}\\
@@ -75,7 +75,7 @@ dv_year <- tibble(Year = current_dv_year,
                   Ords_total = glue('I{dv_year_row_seq}+J{dv_year_row_seq}'),
                   
                   Case_close = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_year_row_seq}\\
-                                      ,Table_15_source!$D:$D,LEFT(L$8, LEN(L$8)-1)),"-")'))
+                                      ,Table_15_source!$D:$D,LEFT(L$8, LEN(L$8)-1)),"[x]")'))
 
 #Marking formula columns. This is so write data writes the column as a formula.
 dv_year <- dv_year %>% mutate(across(.cols = 3:ncol(.), .fns = formula_add))
@@ -87,16 +87,16 @@ current_t16 <- current_t16 + nrow(dv_year)
 dv_hard_code_qtr_seq <- seq(from = 13, to = 20)
 dv_hard_code_qtr <- tibble(Year = rep(c(2009, 2010), each = 4),
                        Quarter = paste0('Q', rep(1:4, 2)),
-                       Nmo_app = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!O{dv_hard_code_qtr_seq},"-")'),
-                       Oo_app = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!P{dv_hard_code_qtr_seq},"-")'),
-                       Appl_total = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!Q{dv_hard_code_qtr_seq},"-")'),
-                       App_made = '-',
-                       Case_start = '-',
+                       Nmo_app = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!O{dv_hard_code_qtr_seq},"[x]")'),
+                       Oo_app = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!P{dv_hard_code_qtr_seq},"[x]")'),
+                       Appl_total = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!Q{dv_hard_code_qtr_seq},"[x]")'),
+                       App_made = '[x]',
+                       Case_start = '[x]',
                        blank1 = NA,
-                       Nmo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!T{dv_hard_code_qtr_seq},"-")'),
-                       Oo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!U{dv_hard_code_qtr_seq},"-")'),
-                       Ords_total = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!V{dv_hard_code_qtr_seq},"-")'),
-                       Case_close = '-')
+                       Nmo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!T{dv_hard_code_qtr_seq},"[x]")'),
+                       Oo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!U{dv_hard_code_qtr_seq},"[x]")'),
+                       Ords_total = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!V{dv_hard_code_qtr_seq},"[x]")'),
+                       Case_close = '[x]')
 
 
 #Marking formula columns. This is so write data writes the column as a formula.
@@ -137,12 +137,12 @@ dv_qtr <- tibble(Year = current_dv_years,
                   App_made = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_qtr_row_seq}\\
                                     ,Table_15_source!$D:$D,"Application events"\\
                                     ,Table_15_source!$B:$B,MID($B{dv_qtr_row_seq},2,1))\\
-                                    ,"-")'),
+                                    ,"[x]")'),
                   
                   Case_start = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_qtr_row_seq}\\
                                       ,Table_15_source!$D:$D,LEFT(G$8, LEN(G$8)-1)\\
                                       ,Table_15_source!$B:$B,MID($B{dv_qtr_row_seq},2,1))\\
-                                      ,"-")'),
+                                      ,"[x]")'),
                  blank1 = NA,
                   
                   Nmo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_qtr_row_seq}\\
@@ -164,7 +164,7 @@ dv_qtr <- tibble(Year = current_dv_years,
                   Case_close = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_qtr_row_seq}\\
                                       ,Table_15_source!$D:$D,LEFT(L$8, LEN(L$8)-1)\\
                                       ,Table_15_source!$B:$B,MID($B{dv_qtr_row_seq},2,1))\\
-                                      ,"-")'))
+                                      ,"[x]")'))
 
 #Marking formula columns. This is so write data writes the column as a formula.
 dv_qtr <- dv_qtr %>% mutate(across(.cols = 3:ncol(.), .fns = formula_add))
