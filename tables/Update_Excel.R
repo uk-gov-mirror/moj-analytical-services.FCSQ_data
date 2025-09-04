@@ -639,13 +639,13 @@ write_formatted_table(workbook = template,
                       starting_row = t17_start, 
                       quarterly_format = c(2, 3))
 
-# adding all the nas for this table. This adds dashes for the years and quarters without data
+# adding not available entries for this table. This adds [x] for the years and quarters without a full break down of the data.
 fmpo_dash_columns <- c(3, 4, 7, 8, 9, 10)
 na_adder(wb = template,
          sheet = 'Table_16',
          value = "[x]",
          cols = fmpo_dash_columns,
-         lengths = rep(1, length(fmpo_dash_columns)),
+         lengths = rep(2, length(fmpo_dash_columns)),
          start_row = t17_start)
 
 na_adder(wb = template,
@@ -655,14 +655,14 @@ na_adder(wb = template,
          lengths = rep(5, length(fmpo_dash_columns)),
          start_row = t17_start + nrow(t17_reg_year))
 
-# adds dots for FMPO with POA from 2014 Q2 to the current year/quarter
+# adds [x] for FMPO with POA from 2014 Q2 to the current year/quarter - as this data is no longer available
 fmpo_dot_columns <- c(14, 15)
 na_adder(wb = template,
          sheet = 'Table_16',
          value = "[x]",
          cols = fmpo_dot_columns,
          lengths = rep(annual_year - 2013, length(fmpo_dot_columns)),
-         start_row = t17_start + 5)
+         start_row = t17_start + 6)
 
 na_adder(wb = template,
          sheet = 'Table_16',
