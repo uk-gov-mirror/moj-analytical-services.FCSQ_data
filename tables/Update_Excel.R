@@ -527,7 +527,7 @@ write_formatted_table(workbook = template,
                       quarterly_format = c(2),
                       note_row_heights = t13_row_heights)
 
-# Block hearings from 2022 Q2
+# Block hearings with [x] from 2022 Q2
 na_adder(wb = template,
          sheet = 'Table_13',
          value = '[x]',
@@ -535,7 +535,7 @@ na_adder(wb = template,
          lengths = rep(nrow(t13_reg_qtr) - 45, 2),
          start_row = t13_start + nrow(t13_reg_year) + 45)
 
-# Block hearings from 2022
+# Block hearings with [x] from 2022
 na_adder(wb = template,
          sheet = 'Table_13',
          value = '[x]',

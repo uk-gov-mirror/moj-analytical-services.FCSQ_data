@@ -15,7 +15,7 @@ current_div_year_new <- divorce_t12b_input %>%  distinct(Year) %>% arrange(Year)
 #current_div_year_new <- divorce_t12b_input %>%  distinct(Year) %>% filter(Year > 2021) %>% pull(Year)
 
 #####################
-#Annually
+#Annually - [x] is being used where JS were not being issued under NFD.  
 #####################
  div_year_row_seq_new <- seq(from = t12b_start, to = t12b_start + length(current_div_year_new) - 1)
  
@@ -58,7 +58,7 @@ current_div_year_new <- divorce_t12b_input %>%  distinct(Year) %>% arrange(Year)
    mutate(across(where(is.numeric), ~replace_na(.x, 0))) 
  
 #####################
-#Quarterly
+#Quarterly - [x] is being used for NFD cases where is is not possible for 20 weeks to have passed between application and issue of conditional order, and where JS were not being issued under NFD. 
 #####################
 t12b_start_qtr <- t12b_start + length(current_div_year_new)
 
