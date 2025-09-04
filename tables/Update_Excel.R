@@ -798,13 +798,29 @@ write_formatted_table(workbook = template,
                       starting_row = t21_start, 
                       quarterly_format = c(2))
 
-# Adding dot to table for first deprivation of liberty
+# Adding [x] to table for first deprivation of liberty
 na_adder(wb = template,
          sheet = 'Table_20',
-         value = "..",
+         value = "[x]",
          cols = 16,
          lengths = 1,
          start_row = t21_start)
+
+# Adding [x] to table for the years where interim applications are not available on the old data system.
+na_adder(wb = template,
+         sheet = 'Table_20',
+         value = "[x]",
+         cols = 18,
+         lengths = 16,
+         start_row = t21_start)
+
+# Adding [x] to table for the quarters where interim applications are not available on the old data system.
+na_adder(wb = template,
+         sheet = 'Table_20',
+         value = "[x]",
+         cols = 18,
+         lengths = 54,
+         start_row = t21_start + nrow(t21_reg_year))
 
 # Adding a dotted line to separate the old and new data sources - between Q2 2024 and Q3 2024 - using dotted_line style created for T12
 
