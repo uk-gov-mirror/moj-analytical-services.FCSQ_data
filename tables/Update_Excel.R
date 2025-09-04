@@ -941,26 +941,26 @@ write_formatted_table(workbook = template,
                       quarterly_format = c(2),
                       note_row_heights = t23_row_heights)
 
-# Adding stars to table
+# Adding [c] to table
 na_formatter(wb = template,
              sheet = 'Table_23',
              table = full_t23,
-             value = '*',
+             value = '[c]',
              startRow = t23_start,
              na_value = suppress_value)
 
-# # Block on deputyships from 2008 - 2014 quarterly
+#Adding [x] to deputyships column from 2008 - 2014 quarterly
 na_adder(wb = template,
          sheet = 'Table_23',
-         value = '-',
+         value = '[x]',
          cols = 25,
          lengths = 28,
          start_row = t23_start + nrow(t23_reg_year))
 
-# Block deputyships from 2008 - 2014 annually
+#Adding [x] to deputyships column from 2008 - 2014 annually
 na_adder(wb = template,
          sheet = 'Table_23',
-         value = '-',
+         value = '[x]',
          cols = 25,
          lengths = 7,
          start_row = t23_start)
