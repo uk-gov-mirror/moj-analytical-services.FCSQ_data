@@ -59,7 +59,7 @@ dv_year <- tibble(Year = current_dv_year,
                                     ,Table_15_source!$D:$D,"Application events"), "[x]")'),
                                     
                   Case_start = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_year_row_seq}\\
-                                      ,Table_15_source!$D:$D,LEFT(G$8, LEN(G$8)-1)),"[x]")'),
+                                      ,Table_15_source!$D:$D,"Cases started"),"[x]")'),
                   blank1 = NA,
                                       
                   Nmo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_year_row_seq}\\
@@ -140,7 +140,7 @@ dv_qtr <- tibble(Year = current_dv_years,
                                     ,"[x]")'),
                   
                   Case_start = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_qtr_row_seq}\\
-                                      ,Table_15_source!$D:$D,LEFT(G$8, LEN(G$8)-1)\\
+                                      ,Table_15_source!$D:$D,"Cases started"\\
                                       ,Table_15_source!$B:$B,MID($B{dv_qtr_row_seq},2,1))\\
                                       ,"[x]")'),
                  blank1 = NA,
