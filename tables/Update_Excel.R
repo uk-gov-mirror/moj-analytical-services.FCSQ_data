@@ -269,7 +269,7 @@ write_formatted_table(workbook = template,
 ####################################################################
 # Loads and writes the data
 source(paste0(path_to_project, "Regular_Tables/table7_reg.R"))
-t7_start <- 10
+t7_start <- 8
 
 t7_note_heights <- rep(14.3, length(notes7))
 t7_note_adjust <- note_adjuster(notes = c(1), table = 7)
@@ -409,8 +409,8 @@ openxlsx::writeData(wb = template,
 
 # data
 t12_row_heights <- rep(15, length(notes12))
-t12_note_adjust <- note_adjuster(notes = c(1, 2, 3, 4, 5, 6, 7, 8), table = 12)
-t12_row_heights[t12_note_adjust] <- c(24, 22.5, 11.25, 12.75, 12.75, 24.75, 12.75, 22.5)
+t12_note_adjust <- note_adjuster(notes = c(1, 2, 3, 4, 5, 6, 7, 8, 9), table = 12)
+t12_row_heights[t12_note_adjust] <- c(24, 22.5, 11.7, 12.75, 25, 15, 25, 15, 28)
 
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_12', 
