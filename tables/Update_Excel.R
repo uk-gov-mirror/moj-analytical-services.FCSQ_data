@@ -269,7 +269,7 @@ write_formatted_table(workbook = template,
 ####################################################################
 # Loads and writes the data
 source(paste0(path_to_project, "Regular_Tables/table7_reg.R"))
-t7_start <- 10
+t7_start <- 8
 
 t7_note_heights <- rep(14.3, length(notes7))
 t7_note_adjust <- note_adjuster(notes = c(1), table = 7)
@@ -409,8 +409,8 @@ openxlsx::writeData(wb = template,
 
 # data
 t12_row_heights <- rep(15, length(notes12))
-t12_note_adjust <- note_adjuster(notes = c(1, 2, 3, 4, 5, 6, 7, 8), table = 12)
-t12_row_heights[t12_note_adjust] <- c(24, 22.5, 11.25, 12.75, 12.75, 24.75, 12.75, 22.5)
+t12_note_adjust <- note_adjuster(notes = c(1, 2, 3, 4, 5, 6, 7, 8, 9), table = 12)
+t12_row_heights[t12_note_adjust] <- c(24, 22.5, 11.7, 12.75, 25, 15, 25, 15, 28)
 
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_12', 
@@ -527,18 +527,18 @@ write_formatted_table(workbook = template,
                       quarterly_format = c(2),
                       note_row_heights = t13_row_heights)
 
-# Block hearings from 2022 Q2
+# Block hearings with [x] from 2022 Q2
 na_adder(wb = template,
          sheet = 'Table_13',
-         value = ':',
+         value = '[x]',
          cols = c(17, 18),
          lengths = rep(nrow(t13_reg_qtr) - 45, 2),
          start_row = t13_start + nrow(t13_reg_year) + 45)
 
-# Block hearings from 2022
+# Block hearings with [x] from 2022
 na_adder(wb = template,
          sheet = 'Table_13',
-         value = ':',
+         value = '[x]',
          cols = c(17, 18),
          lengths = rep(nrow(t13_reg_year) - 19, 2),
          start_row = t13_start + 19)
@@ -639,34 +639,34 @@ write_formatted_table(workbook = template,
                       starting_row = t17_start, 
                       quarterly_format = c(2, 3))
 
-# adding all the nas for this table. This adds dashes for the years and quarters without data
+# adding not available entries for this table. This adds [x] for the years and quarters without a full break down of the data.
 fmpo_dash_columns <- c(3, 4, 7, 8, 9, 10)
 na_adder(wb = template,
          sheet = 'Table_16',
-         value = "-",
+         value = "[x]",
          cols = fmpo_dash_columns,
-         lengths = rep(1, length(fmpo_dash_columns)),
+         lengths = rep(2, length(fmpo_dash_columns)),
          start_row = t17_start)
 
 na_adder(wb = template,
          sheet = 'Table_16',
-         value = "-",
+         value = "[x]",
          cols = fmpo_dash_columns,
          lengths = rep(5, length(fmpo_dash_columns)),
          start_row = t17_start + nrow(t17_reg_year))
 
-# adds dots for FMPO with POA from 2014 Q2 to the current year/quarter
+# adds [x] for FMPO with POA from 2014 Q2 to the current year/quarter - as this data is no longer available - partial year data for 2014 needs to be included.
 fmpo_dot_columns <- c(14, 15)
 na_adder(wb = template,
          sheet = 'Table_16',
-         value = "..",
+         value = "[x]",
          cols = fmpo_dot_columns,
-         lengths = rep(annual_year - 2013, length(fmpo_dot_columns)),
-         start_row = t17_start + 5)
+         lengths = rep(annual_year - 2014, length(fmpo_dot_columns)),
+         start_row = t17_start + 7)
 
 na_adder(wb = template,
          sheet = 'Table_16',
-         value = "..",
+         value = "[x]",
          cols = fmpo_dot_columns,
          lengths = rep(nrow(t17_reg_qtr_all) - 23, length(fmpo_dot_columns)),
          start_row = t17_start + nrow(t17_reg_year) + 23)
@@ -798,13 +798,29 @@ write_formatted_table(workbook = template,
                       starting_row = t21_start, 
                       quarterly_format = c(2))
 
-# Adding dot to table for first deprivation of liberty
+# Adding [x] to table for first deprivation of liberty
 na_adder(wb = template,
          sheet = 'Table_20',
-         value = "..",
+         value = "[x]",
          cols = 16,
          lengths = 1,
          start_row = t21_start)
+
+# Adding [x] to table for the years where interim applications are not available on the old data system.
+na_adder(wb = template,
+         sheet = 'Table_20',
+         value = "[x]",
+         cols = 18,
+         lengths = 16,
+         start_row = t21_start)
+
+# Adding [x] to table for the quarters where interim applications are not available on the old data system.
+na_adder(wb = template,
+         sheet = 'Table_20',
+         value = "[x]",
+         cols = 18,
+         lengths = 54,
+         start_row = t21_start + nrow(t21_reg_year))
 
 # Adding a dotted line to separate the old and new data sources - between Q2 2024 and Q3 2024 - using dotted_line style created for T12
 
@@ -837,13 +853,29 @@ write_formatted_table(workbook = template,
                       starting_row = t22_start, 
                       quarterly_format = c(2))
 
-# Adding dot to table for first deprivation of liberty
+# Adding [x] to table for first deprivation of liberty
 na_adder(wb = template,
          sheet = 'Table_21',
-         value = "..",
+         value = "[x]",
          cols = 16,
          lengths = 1,
          start_row = t22_start)
+
+# Adding [x] to table for the years where interim orders are not available on the old data system.
+na_adder(wb = template,
+         sheet = 'Table_21',
+         value = "[x]",
+         cols = 18,
+         lengths = 16,
+         start_row = t22_start)
+
+# Adding [x] to table for the quarters where interim orders are not available on the old data system.
+na_adder(wb = template,
+         sheet = 'Table_21',
+         value = "[x]",
+         cols = 18,
+         lengths = 54,
+         start_row = t22_start + nrow(t22_reg_year))
 
 # Adding a dotted line to separate the old and new data sources - between Q2 2024 and Q3 2024 - using dotted_line style created for T12
 
@@ -909,26 +941,26 @@ write_formatted_table(workbook = template,
                       quarterly_format = c(2),
                       note_row_heights = t23_row_heights)
 
-# Adding stars to table
+# Adding [c] to table
 na_formatter(wb = template,
              sheet = 'Table_23',
              table = full_t23,
-             value = '*',
+             value = '[c]',
              startRow = t23_start,
              na_value = suppress_value)
 
-# # Block on deputyships from 2008 - 2014 quarterly
+#Adding [x] to deputyships column from 2008 - 2014 quarterly
 na_adder(wb = template,
          sheet = 'Table_23',
-         value = '-',
+         value = '[x]',
          cols = 25,
          lengths = 28,
          start_row = t23_start + nrow(t23_reg_year))
 
-# Block deputyships from 2008 - 2014 annually
+#Adding [x] to deputyships column from 2008 - 2014 annually
 na_adder(wb = template,
          sheet = 'Table_23',
-         value = '-',
+         value = '[x]',
          cols = 25,
          lengths = 7,
          start_row = t23_start)

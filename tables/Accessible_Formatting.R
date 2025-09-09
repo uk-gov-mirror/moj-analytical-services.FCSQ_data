@@ -81,7 +81,7 @@ pwalk(list(perc_sheet_names, perc_table_list, perc_cols), ~style_formatter(acces
 style_formatter(accessible_tables, "Table_13", t13_accessible, seq(from = 5, to = ncol(t13_accessible), by = 2), openxlsx::createStyle(numFmt = "0.0%"))
 
 #Dealing with na and suppression
-pwalk(list(sheet_names, table_list), ~ na_formatter(accessible_tables, ..1, ..2, na_value = na_value))
+pwalk(list(sheet_names, table_list), ~ na_formatter(accessible_tables, ..1, ..2, na_value = na_value, value = '[x]'))
 na_formatter(accessible_tables, 'Table_23', t23_accessible, na_value = suppress_value, value = '[c]' )
 
 

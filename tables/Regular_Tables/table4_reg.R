@@ -7,7 +7,7 @@
 #Head row is the row where the heading starts
 head_row <- 9
 start_row <- 11
-end_row <- 66
+end_row <- 70
 start_col <- 2
 t4_priv_row_start <- 29
 
@@ -16,7 +16,7 @@ t4_row_heights <- rep(14.3, length(notes4))
 t4_note_adjust <- note_adjuster(notes = c(2), table = 4)
 t4_row_heights[t4_note_adjust] = 33
 
-t4_empty <- c(11, 15, 16, 24, 25, 32, 33, 37, 38, 43, 44, 52, 53, 56, 57, 60, 61, 64, 65) #rows excluded because they are blank
+t4_empty <- c(11, 15, 16, 24, 25, 32, 33, 37, 38, 43, 44, 52, 53, 56, 57, 60, 61, 68, 69) #rows excluded because they are blank
 
 t4_years <- annual_year - 2010  #Number of full years in the table
 nrow_lookup <- nrow(table_3_lookup) + 1
@@ -76,7 +76,7 @@ table3_header(wb = template,
 #Adds na
 na_adder(wb = template,
          sheet = 'Table_4',
-         value = "..",
+         value = "[x]",
          cols = t4_priv_columns,
          lengths = rep(t4_na_rownum, length(t4_priv_columns)),
          start_row = 12)
@@ -109,10 +109,10 @@ for (i in t4_priv_rows) {
 # Final Row is na
 na_adder(wb = template,
          sheet = 'Table_4',
-         value = "..",
+         value = "[x]",
          cols = t4_priv_columns,
          lengths = rep(1, length(t4_priv_columns)),
-         start_row = 66)
+         start_row = end_row)
 
 #Total number of cols
 t4_total_cols <- (t4_years + 6) * 2 

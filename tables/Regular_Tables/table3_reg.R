@@ -96,7 +96,7 @@ table3_header(wb = template,
 #Adds na
 na_adder(wb = template,
          sheet = 'Table_3',
-         value = "..",
+         value = "[x]",
          cols = t3_priv_columns,
          lengths = rep(t3_na_rownum, length(t3_priv_columns)),
          start_row = start_row)
