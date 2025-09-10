@@ -84,7 +84,23 @@ style_formatter(accessible_tables, "Table_13", t13_accessible, seq(from = 5, to 
 pwalk(list(sheet_names, table_list), ~ na_formatter(accessible_tables, ..1, ..2, na_value = na_value, value = '[x]'))
 na_formatter(accessible_tables, 'Table_23', t23_accessible, na_value = suppress_value, value = '[c]' )
 
+# Adding a dotted line to separate the old and new data sources for T20 and T21 - between Q2 2024 and Q3 2024 - using dotted_line style created for T12
 
+openxlsx::addStyle(wb = accessible_tables,
+                   sheet = 'Table_20',
+                   style = dotted_line_style,
+                   rows = t21_start + nrow(t21_reg_year) + 51,
+                   cols = seq(ncol(t21_reg_year)),
+                   stack = T,
+                   gridExpand = T)
+
+openxlsx::addStyle(wb = accessible_tables,
+                   sheet = 'Table_21',
+                   style = dotted_line_style,
+                   rows = t22_start + nrow(t22_reg_year) + 51,
+                   cols = seq(ncol(t22_reg_year)),
+                   stack = T,
+                   gridExpand = T)
 
 # A list containing vectors for the worksheets used to add hyperlinks to the Contents Page
 content_list <- list(c('Notes', sheet_names), 

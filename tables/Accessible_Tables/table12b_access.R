@@ -7,7 +7,7 @@ new_divorce_conditional <- divorce_t12b_input %>% filter(Stage == 'Conditional O
 new_divorce_final <- divorce_t12b_input %>% filter(Stage %in% c('Final Order', 'Judicial Separations Granted'), Main_applicant_gender == 'All')
 
 #Applications Annually
-new_divorce_app_year <- new_divorce_applications %>% filter(Quarter == '', Year >= 2023) %>%
+new_divorce_app_year <- new_divorce_applications %>% filter(Quarter == '', Year >= 2022) %>%
   transmute(Year,
             Quarter,
             Case,
@@ -29,7 +29,7 @@ new_divorce_app_qtr <- new_divorce_applications %>% filter(Quarter != '') %>%
 new_divorce_app <- bind_rows(new_divorce_app_year, new_divorce_app_qtr)
 
 #Conditional Orders Annually
-new_divorce_cond_year <- new_divorce_conditional %>% filter(Quarter == '', Year >= 2023) %>%
+new_divorce_cond_year <- new_divorce_conditional %>% filter(Quarter == '', Year >= 2022) %>%
   transmute(Year,
             Quarter,
             Case,
@@ -56,7 +56,7 @@ new_divorce_cond_qtr <- new_divorce_conditional %>% filter(Quarter != '') %>%
 new_divorce_cond <- bind_rows(new_divorce_cond_year, new_divorce_cond_qtr)
 
 #Final Orders Annually
-new_divorce_final_year <- new_divorce_final %>% filter(Quarter == '', Year >= 2023) %>%
+new_divorce_final_year <- new_divorce_final %>% filter(Quarter == '', Year >= 2022) %>%
   transmute(Year,
             Quarter,
             Case,
