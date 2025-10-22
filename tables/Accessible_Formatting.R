@@ -80,8 +80,12 @@ pwalk(list(perc_sheet_names, perc_table_list, perc_cols), ~style_formatter(acces
 #Rounding to 1dp pecentage
 style_formatter(accessible_tables, "Table_13", t13_accessible, seq(from = 5, to = ncol(t13_accessible), by = 2), openxlsx::createStyle(numFmt = "0.0%"))
 
+#Accounting for differing positions of start rows due to data quality notes for some tables
+start_rows_a <- if_else(is.na(custom_rows), 6, 7)
+start_rows <- start_rows_a[4:length(start_rows_a)]
+
 #Dealing with na and suppression
-pwalk(list(sheet_names, table_list), ~ na_formatter(accessible_tables, ..1, ..2, na_value = na_value, value = '[x]'))
+pwalk(list(sheet_names, table_list, start_rows), ~ na_formatter(accessible_tables, ..1, ..2, na_value = na_value, value = '[x]', startRow = ..3))
 na_formatter(accessible_tables, 'Table_23', t23_accessible, na_value = suppress_value, value = '[c]' )
 
 # Adding a dotted line to separate the old and new data sources for T20 and T21 - between Q2 2024 and Q3 2024 - using dotted_line style created for T12
@@ -111,7 +115,7 @@ pwalk(content_list, add_content_link)
 
 openxlsx::writeFormula(wb = accessible_tables,
                        sheet = 'Cover',
-                       startRow = 13,
+                       startRow = 16,
                        x = '=HYPERLINK("mailto:familycourt.statistics@justice.gov.uk", "familycourt.statistics@justice.gov.uk")'
                        )
 
