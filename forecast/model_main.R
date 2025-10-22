@@ -110,9 +110,17 @@ if (c_eval_model == TRUE) {
   
 }
 
+ts_tibble_06_cv_eval %>% filter(Variable == 'Total orders applied for') %>% pull(acc_summary)
 dv_order_applied_for <- dv_complete_ts %>% filter(Variable == 'Total orders applied for')
-first_table <- ts_tibble_04_fcsts %>% filter(Variable == 'Total orders applied for') %>% pull(forecasts) %>% purrr::pluck(1) %>% 
-  filter(.model == 'hw_damp_auto') %>% autoplot(dv_order_applied_for)
+first_table <- ts_tibble_04_fcsts %>% filter(Variable == 'Total orders applied for') %>% pull(forecasts) %>% purrr::pluck(1)
+
+#STL decomposition
+ts_tibble_04_fcsts %>% filter(Variable == 'Total orders applied for') %>% pull(data_to_fit) %>% purrr::pluck(1) %>% 
+  model(stl = STL(Count)) %>% components() %>% autoplot()
+
+first_table %>% filter(.model == 'combo1') 
+
+first_table %>% autoplot(dv_order_applied_for)
 
 #Test
 first_group <- first_table %>% as_tibble() %>%  group_by(.model) %>% 

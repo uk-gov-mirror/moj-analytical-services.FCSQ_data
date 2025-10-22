@@ -15,7 +15,7 @@ dv_ts_graph <- dv_ts_qr %>% gg_subseries(Apps)
 
 dv_fit <- dv_ts_qr %>% filter(Qr < yearquarter('2024 Q1')) %>% 
   model(Snaive = SNAIVE(Apps), Mean = MEAN(Apps), hw_damp_auto = ETS(Apps ~ error("M") + trend("Ad") + season("M"), opt_crit = "mse"),
-        stl = STL(Apps))
+        stl = STL(Apps), arima = ARIMA(Apps))
 
 dv_fit_stl <- dv_ts_qr %>% filter(Qr < yearquarter('2024 Q1')) %>% 
   model(Snaive = SNAIVE(Apps), Mean = MEAN(Apps), hw_damp_auto = ETS(Apps ~ error("M") + trend("Ad") + season("M"), opt_crit = "mse"),
@@ -102,4 +102,23 @@ apply_models <- function(ts_data, mdl_lst){
 apply_combination_models <- function(ts_model, mdl_lst){
   # print(ts_data)
   ts_model %>% dplyr::mutate(!!!mdl_lst)
+}
+
+
+#' Check whether input is a date
+#' 
+#' Check whether the input object is a date
+#' 
+#' @param x an R object.
+#' 
+#' @return Boolean. TRUE if object is a date
+#' 
+is_date_type <- function(x) {
+  
+  if(tsibble::is_yearmonth(x) | tsibble::is_yearquarter(x) | tsibble::is_yearweek(x) | lubridate::is.Date(x)){
+    y <- TRUE
+  } else {
+    y <- FALSE
+  }
+  y
 }
