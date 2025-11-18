@@ -5,7 +5,7 @@
 
 # Note Table 14 has been removed but due to keeping variable names the same in R, note14 will simply be ignored
 no_tables <- 26
-no_tables_seq <- append(seq(no_tables), '10b', after = 10) %>% append('12b', after = 13) %>% append('22a', after = 24)
+no_tables_seq <- append(seq(no_tables), '10b', after = 10) %>% append('12b', after = 13) %>% append('22a', after = 24) %>% append('2b', after = 2)
 table_numbers <- glue('Table {no_tables_seq}')
 
 # Creates a list of notes that correspond to a particular table
@@ -19,6 +19,7 @@ names(rev_notes_list) <- glue('t{no_tables_seq}')
 notes_list <- map(no_tables_seq, ~ notes_select(notes_no_rev, .x))
 
 table_sources_reg <- c("HMCTS FamilyMan and Core Case Data",
+                   "HMCTS FamilyMan and Core Case Data",
                    "HMCTS FamilyMan and Core Case Data",
                    "HMCTS FamilyMan and Core Case Data",
                    "HMCTS FamilyMan and Core Case Data",

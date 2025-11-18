@@ -208,6 +208,64 @@ write_formatted_table(workbook = template,
 #          start_row = t2_start + nrow(t2_reg_year) + 44)
 
 ####################################################################
+#Public Law Open Caseload
+#Table 2b
+
+####################################################################
+# Load the data
+source(paste0(path_to_project, "Regular_Tables/table2b_reg.R"))
+
+openxlsx::writeData(wb = template,
+                    sheet = 'Table_2',
+                    x = timeperiod2,
+                    startRow = 3,
+                    colNames = F)
+
+# setting start row and note heights
+t2_start <- 11
+t2_note_heights <- rep(14.3, length(notes2))
+
+t2_note_adjust <- note_adjuster(notes = c(5), table = 2)
+
+t2_note_heights[t2_note_adjust] = c(25)
+
+# writing the data and notes
+write_formatted_table(workbook = template, 
+                      sheet_name = 'Table_2', 
+                      tables = list(t2_reg_year, t2_reg_qtr), 
+                      notes = notes2, 
+                      starting_row = t2_start, 
+                      quarterly_format = c(2),
+                      note_row_heights = t2_note_heights)
+
+# Data Quality Issues block
+
+# Block on public law orders made and cases disposed - Annually
+# na_adder(wb = template,
+#          sheet = 'Table_2',
+#          value = ':',
+#          cols = c(9),
+#          lengths = rep(nrow(t2_reg_year) - 11, 1),
+#          start_row = t2_start + 11)
+
+# Block on public law orders made and cases disposed - Quarterly
+# na_adder(wb = template,
+#          sheet = 'Table_2',
+#          value = ':',
+#          cols = c(8, 10),
+#          lengths = rep(nrow(t2_reg_qtr) - 46, 2),
+#          start_row = t2_start + nrow(t2_reg_year) + 46)
+# 
+# # Block on public law disposals from 2022 onward data due to CCD affecting public law - Quarterly
+# na_adder(wb = template,
+#          sheet = 'Table_2',
+#          value = ':',
+#          cols = 9,
+#          lengths = nrow(t2_reg_qtr) - 44,
+#          start_row = t2_start + nrow(t2_reg_year) + 44)
+
+
+####################################################################
 #Children Act Individual children
 #Table 5
 
