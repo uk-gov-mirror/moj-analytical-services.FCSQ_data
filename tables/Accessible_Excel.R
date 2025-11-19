@@ -21,7 +21,7 @@ cover_df <- list(
   "Format" = c("A set of tables, all in an accessible format. Each tab contains only one table each. The data for what is Tables 3 and 4 in the regular tables contains two separate counts so are split into Tables 3a, 3b, 4a and 4b respectively"),
   "Publication dates" = c(glue("This data was originally published at 9:30am on {pub_date}. The next publication will be published at 9:30 am on {next_pub_date}.")),
   "Contact details" = c("Rita Kumi-Ampofo\nHead of Access to Justice Data and Statistics\nPhone Number: 07890 398 384 "),
-  "Statistical Contact Email", "")
+  "Statistical Contact Email" = "")
   
 
 table_sources_access <- c("HMCTS FamilyMan and Core Case Data",
@@ -122,6 +122,41 @@ notes_df2 <- tribble(
 
 notes_df <- bind_rows(notes_df2, notes_all)
 
+custom_rows = list(
+  NA_character_,
+  NA_character_,
+  NA_character_,
+  "Data Quality Notice: Forced marriage/FGM protection order data: The data source for these tables (Table 1, 16 and 17) is incomplete and so please use the data with caution. Please refer to the 'Data Quality issues' section of the accompanying bulletin for further details.",
+  "Data Quality Notice: Public law data: Data quality checks carried out during migration from FamilyMan to CCD has revealed an error in the order volumes in the old system, these have now been corrected therefore some orders may have lower volumes compared to those in previous publications. Please treat figures from earlier in the series with caution.",
+  NA_character_,
+  NA_character_,
+  "Data Quality Notice: Public law data: Data quality checks carried out during migration from FamilyMan to CCD has revealed an error in the order volumes in the old system, these have now been corrected therefore some orders may have lower volumes compared to those in previous publications. Please treat figures from earlier in the series with caution.",
+  "Data Quality Notice: Public law data: Data quality checks carried out during migration from FamilyMan to CCD has revealed an error in the order volumes in the old system, these have now been corrected therefore some orders may have lower volumes compared to those in previous publications. Please treat figures from earlier in the series with caution.",
+  NA_character_,
+  NA_character_,
+  "Data Quality Notice: Public law data issues: Data quality checks carried out during migration from FamilyMan to CCD have shown that some cases in FamilyMan were mistakenly being entered as high court cases. This has now been corrected in CCD therefore the number of high court cases may be lower compared to the previously reported volumes. Please treat older figures with caution.",
+  NA_character_,
+  NA_character_,
+  "Data Quality Notice: Financial remedy data: Timeliness data is currently not available in Table 10. Please refer to the 'Data Quality issues' section of the accompanying bulletin for further details.",
+  NA_character_,
+  "Data Quality Notice: Divorce data: Hearing data is not available from Q2 2022 in Tables 11 and 13 when the new law was introduced. Please refer to the 'Data Quality issues' section of the accompanying bulletin for further details.",
+  "Notice: Please note that the Divorce, Dissolution and Separation Act 2020 introduced a minimum period of 20 weeks between the start of proceedings and application for conditional order, which will impact all timeliness measures.",
+  "Notice: Please note that the Divorce, Dissolution and Separation Act 2020 introduced a minimum period of 20 weeks between the start of proceedings and application for conditional order, which will impact all timeliness measures.",
+  "Data Quality Notice: Divorce data: Hearing data is not available from Q2 2022 in Tables 11 and 13 when the new law was introduced. Please refer to the 'Data Quality issues' section of the accompanying bulletin for further details.",
+  NA_character_,
+  NA_character_,
+  NA_character_,
+  NA_character_,
+  NA_character_,
+  NA_character_,
+  "Notice: Court of Protection data: Following the transition to a new data system in July 2024,it is not recommended that comparisons to data prior to this time be made due to improved recording practices and several changes to the categorisations published.",
+  "Notice: Court of Protection data: Following the transition to a new data system in July 2024,it is not recommended that comparisons to data prior to this time be made due to improved recording practices and several changes to the categorisations published.",
+  NA_character_,
+  NA_character_,
+  NA_character_,
+  NA_character_
+  )
+
 fcsq_a11y <- create_a11ytable(
   tab_titles = c("Cover", "Contents", data_table_tabs),
   sheet_types = c("cover", "contents", "notes", rep("tables", table_num_access)),
@@ -138,6 +173,7 @@ fcsq_a11y <- create_a11ytable(
     
   ),
   blank_cells = rep(NA_character_, table_num_access + 3),
+  custom_rows = custom_rows,
   tables = list(
     cover_df,
     contents_df,
