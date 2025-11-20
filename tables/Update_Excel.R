@@ -217,53 +217,27 @@ write_formatted_table(workbook = template,
 source(paste0(path_to_project, "Regular_Tables/table2b_reg.R"))
 
 openxlsx::writeData(wb = template,
-                    sheet = 'Table_2',
-                    x = timeperiod2,
+                    sheet = 'Table_2b',
+                    x = timeperiod2b,
                     startRow = 3,
                     colNames = F)
 
 # setting start row and note heights
-t2_start <- 11
-t2_note_heights <- rep(14.3, length(notes2))
+t2b_start <- 7
+t2b_note_heights <- rep(14.3, length(notes2b))
 
-t2_note_adjust <- note_adjuster(notes = c(5), table = 2)
+t2b_note_adjust <- note_adjuster(notes = c(1, 2, 3), table = "2b")
 
-t2_note_heights[t2_note_adjust] = c(25)
+t2b_note_heights[t2b_note_adjust] = c(21.7, 46, 32.7)
 
 # writing the data and notes
 write_formatted_table(workbook = template, 
-                      sheet_name = 'Table_2', 
-                      tables = list(t2_reg_year, t2_reg_qtr), 
-                      notes = notes2, 
-                      starting_row = t2_start, 
+                      sheet_name = 'Table_2b', 
+                      tables = list(t2b_reg_year, t2b_reg_qtr), 
+                      notes = notes2b, 
+                      starting_row = t2b_start, 
                       quarterly_format = c(2),
-                      note_row_heights = t2_note_heights)
-
-# Data Quality Issues block
-
-# Block on public law orders made and cases disposed - Annually
-# na_adder(wb = template,
-#          sheet = 'Table_2',
-#          value = ':',
-#          cols = c(9),
-#          lengths = rep(nrow(t2_reg_year) - 11, 1),
-#          start_row = t2_start + 11)
-
-# Block on public law orders made and cases disposed - Quarterly
-# na_adder(wb = template,
-#          sheet = 'Table_2',
-#          value = ':',
-#          cols = c(8, 10),
-#          lengths = rep(nrow(t2_reg_qtr) - 46, 2),
-#          start_row = t2_start + nrow(t2_reg_year) + 46)
-# 
-# # Block on public law disposals from 2022 onward data due to CCD affecting public law - Quarterly
-# na_adder(wb = template,
-#          sheet = 'Table_2',
-#          value = ':',
-#          cols = 9,
-#          lengths = nrow(t2_reg_qtr) - 44,
-#          start_row = t2_start + nrow(t2_reg_year) + 44)
+                      note_row_heights = t2b_note_heights)
 
 
 ####################################################################

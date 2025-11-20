@@ -42,6 +42,9 @@ t2_accessible <- t2_accessible %>% add_col_notes(table_num = 2, col_nums = t2_co
   )
   ))
 
+# Table 2b
+title_note_t2b <- glue('[note {note_lookup_selector(note_frame_list, "2b", "01")}][note {note_lookup_selector(note_frame_list, "2b", "02")}][note {note_lookup_selector(note_frame_list, "2b", "03")}][note {note_lookup_selector(note_frame_list, "2b", "04")}]')
+
 # Table 3
 title_note_t3 <- glue('[note {note_lookup_selector(note_frame_list, 3, "01")}, {note_lookup_selector(note_frame_list, 3, "02")}]')
 
@@ -176,7 +179,7 @@ new_t10_cols <- c(glue('Both Applicant and Respondent - Number of Disposals\n[no
 t10_accessible <- t10_accessible %>% add_col_notes(table_num = 10, col_nums = t10_col_change, new_cols = new_t10_cols) %>% 
   mutate(Notes = case_when(`Category` == 'Adoption' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "02")}]'),
                            `Category` == 'Domestic Violence' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "13")}]'),
-                           `Category` == 'Financial Remedy' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "13")}, {note_lookup_selector(note_frame_list, 10, "14")}]'),
+                           `Category` == 'Financial Remedy' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "13")}'),
                            `Category` == 'Old Divorce (incl. annulment and FR)' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "03")}, {note_lookup_selector(note_frame_list, 10, "08")}, {note_lookup_selector(note_frame_list, 10, "11")}, {note_lookup_selector(note_frame_list, 10, "15")}, {note_lookup_selector(note_frame_list, 10, "13")}]'),
                            `Category` == 'Public Law' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "09")}]')
   ))
@@ -206,8 +209,8 @@ new_t11_cols <- c(glue('Applicants - unrepresented parties\n[note {note_lookup_s
 
 t11_accessible <- t11_accessible %>% add_col_notes(table_num = 11, col_nums = t11_col_change, new_cols = new_t11_cols) %>% 
   mutate(Notes = case_when(`Category` == 'Adoption' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "04")}]'),
-                           `Category` == 'Divorce (incl. FR)' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "05")}, {note_lookup_selector(note_frame_list, 11, "13")}, {note_lookup_selector(note_frame_list, 11, "16")}, {note_lookup_selector(note_frame_list, 11, "18")}]'),
-                           `Category` == 'Financial Remedy' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "06")}, {note_lookup_selector(note_frame_list, 11, "07")}, {note_lookup_selector(note_frame_list, 11, "08")}, {note_lookup_selector(note_frame_list, 11, "18")}]'),
+                           `Category` == 'Divorce (incl. FR)' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "05")}, {note_lookup_selector(note_frame_list, 11, "13")}, {note_lookup_selector(note_frame_list, 11, "16")}'),
+                           `Category` == 'Financial Remedy' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "06")}, {note_lookup_selector(note_frame_list, 11, "07")}, {note_lookup_selector(note_frame_list, 11, "08")}'),
                            `Category` == 'Public Law' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "09")}]')
   ))
 
@@ -480,7 +483,7 @@ notes_all <- notes_import %>% select(!c(Lookup, R_Table)) %>%
 
 
 # Gathering all the title notes
-title_notes <- list(title_note_t1, title_note_t2, title_note_t3, title_note_t3, title_note_t4, title_note_t4, title_note_t5,
+title_notes <- list(title_note_t1, title_note_t2, title_note_t2b, title_note_t3, title_note_t3, title_note_t4, title_note_t4, title_note_t5,
                     title_note_t6, title_note_t7, title_note_t8, title_note_t9, title_note_t10, title_note_t10b, title_note_t11, title_note_t12, title_note_t12b, 
                     title_note_t13, title_note_t15, title_note_t16, title_note_t17, title_note_t18, title_note_t19,
                     title_note_t20, title_note_t21, title_note_t22, title_note_t22a, title_note_t23, title_note_t24, title_note_t25)

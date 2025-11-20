@@ -3,6 +3,7 @@
 # Tables
 source(paste0(path_to_project, "Accessible_Tables/table1_access.R"))
 source(paste0(path_to_project, "Accessible_Tables/table2_access.R"))
+source(paste0(path_to_project, "Accessible_Tables/table2b_access.R"))
 source(paste0(path_to_project, "Accessible_Tables/table3_access.R"))
 source(paste0(path_to_project, "Accessible_Tables/table4_access.R"))
 source(paste0(path_to_project, "Accessible_Tables/table5_access.R"))
