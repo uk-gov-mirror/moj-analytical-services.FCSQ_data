@@ -168,9 +168,10 @@ openxlsx::writeData(wb = template,
 t2_start <- 11
 t2_note_heights <- rep(14.3, length(notes2))
 
-t2_note_adjust <- note_adjuster(notes = c(5), table = 2)
+t2_note_adjust <- note_adjuster(notes = c(2, 5, 6), table = 2)
 
 t2_note_heights[t2_note_adjust] = c(25)
+
 
 # writing the data and notes
 write_formatted_table(workbook = template, 
