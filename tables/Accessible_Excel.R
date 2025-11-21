@@ -34,6 +34,7 @@ table_sources_access <- c("HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan and Core Case Data",
+             "HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan",
              "HMCTS FamilyMan and Core Case Data",
              "HMCTS Core Case Data",
@@ -60,6 +61,7 @@ contents_df <- tribble(
   "Notes", "Notes",
   "Table_1", "Cases starting and cases concluding in Family courts in England and Wales",
   "Table_2", "Public and Private (Children Act) cases started and disposed, counted by case, individual children, applications and disposals, in England and Wales",
+  "Table_2b", "Open caseload for public law cases by age of case, England and Wales",
   "Table_3a", "Number of orders applied for in Public and Private law (Children Act) applications made in the Family courts in England and Wales, by type of order",
   "Table_3b", "Number of children involved in Public and Private law (Children Act) applications made in the Family courts in England and Wales, by type of order",
   "Table_4a", "Number of orders in Public and Private law (Children Act) made in Family courts in England and Wales, by type of order",
@@ -92,7 +94,7 @@ contents_df <- tribble(
 
 
 # Adding Sources. timeperiod from index page
-timeperiods_all <- c(timeperiod1, timeperiod2, timeperiod3, timeperiod3, timeperiod4, timeperiod4,
+timeperiods_all <- c(timeperiod1, timeperiod2, timeperiod2b, timeperiod3, timeperiod3, timeperiod4, timeperiod4,
                      timeperiod5, timeperiod6, timeperiod7, timeperiod8, timeperiod9, timeperiod10, timeperiod10b,
                      timeperiod11, timeperiod12, timeperiod12b, timeperiod13, timeperiod15, timeperiod16,
                      timeperiod17, timeperiod18, timeperiod19, timeperiod20, timeperiod21, timeperiod22, timeperiod22a, timeperiod23, timeperiod24, timeperiod25)
@@ -128,6 +130,7 @@ custom_rows = list(
   NA_character_,
   "Data Quality Notice: Forced marriage/FGM protection order data: The data source for these tables (Table 1, 16 and 17) is incomplete and so please use the data with caution. Please refer to the 'Data Quality issues' section of the accompanying bulletin for further details.",
   "Data Quality Notice: Public law data: Data quality checks carried out during migration from FamilyMan to CCD has revealed an error in the order volumes in the old system, these have now been corrected therefore some orders may have lower volumes compared to those in previous publications. Please treat figures from earlier in the series with caution.",
+  NA_character_,
   NA_character_,
   NA_character_,
   "Data Quality Notice: Public law data: Data quality checks carried out during migration from FamilyMan to CCD has revealed an error in the order volumes in the old system, these have now been corrected therefore some orders may have lower volumes compared to those in previous publications. Please treat figures from earlier in the series with caution.",
@@ -180,6 +183,7 @@ fcsq_a11y <- create_a11ytable(
     notes_df,
     t1_accessible,
     t2_accessible,
+    t2b_accessible,
     t3a_accessible,
     t3b_accessible,
     t4a_accessible,

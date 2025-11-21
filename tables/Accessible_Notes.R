@@ -43,7 +43,13 @@ t2_accessible <- t2_accessible %>% add_col_notes(table_num = 2, col_nums = t2_co
   ))
 
 # Table 2b
-title_note_t2b <- glue('[note {note_lookup_selector(note_frame_list, "2b", "01")}][note {note_lookup_selector(note_frame_list, "2b", "02")}][note {note_lookup_selector(note_frame_list, "2b", "03")}][note {note_lookup_selector(note_frame_list, "2b", "04")}]')
+title_note_t2b <- glue('[notes {note_lookup_selector(note_frame_list, "2b", "01")}, {note_lookup_selector(note_frame_list, "2b", "02")}, {note_lookup_selector(note_frame_list, "2b", "03")}, {note_lookup_selector(note_frame_list, "2b", "04")}]')
+
+t2b_col_change <- c(3)
+new_t2b_cols <- c(glue('Total open caseload\n[note {note_lookup_selector(note_frame_list, "2b", "01")}, {note_lookup_selector(note_frame_list, "2b", "02")}]')
+)
+
+t2b_accessible <- t2b_accessible %>% add_col_notes(table_num = "2b", col_nums = t2b_col_change, new_cols = new_t2b_cols)
 
 # Table 3
 title_note_t3 <- glue('[note {note_lookup_selector(note_frame_list, 3, "01")}, {note_lookup_selector(note_frame_list, 3, "02")}]')

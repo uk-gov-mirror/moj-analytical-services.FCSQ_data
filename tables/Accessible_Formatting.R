@@ -19,6 +19,7 @@ names(table_list) <- access_table_numbers
 comma_cols <- list(4:ncol(table_list[['t1']]),
                    #Children Act Tables
                      4:ncol(table_list[['t2']]),
+                     3:ncol(table_list[['t2b']]),
                      3:ncol(table_list[['t3a']]),
                      3:ncol(table_list[['t3b']]),
                      3:ncol(table_list[['t4a']]),
