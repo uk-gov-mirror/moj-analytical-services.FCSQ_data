@@ -2,21 +2,27 @@
 source(paste0(path_to_forecast,'settings.R'))
 source(paste0(path_to_forecast,'fpp3_functions.R'))
 
+# Load in some libraries
+library(ggplot2)
+library(tsibble)
+library(fpp3)
+
 # Set openxlsx options
 options("openxlsx.dateFormat" = "dd/mm/yyyy")
 opxls_terminal_style <- openxlsx::createStyle(fontName = 'Courier New', fontSize = 9)
 
-#Load in dataset
-#This dataset contains several different series overall
+#Setting some variables
 c_fc_upto_period <- tsibble::yearmonth(lubridate::dmy("01-07-2025"))
 path_to_forecast <- '~/FCSQ_data/forecast/'
+
+#Reading my dataset and making it to tsibble
 dv_complete_data <- readr::read_csv(paste0(path_to_forecast, "dv_complete_data.csv")) %>% dplyr::rename_with(stringr::str_to_title)
 
 dv_complete_ts <- dv_complete_data %>% dplyr::mutate(Month_text = make_yearmonth(Year, Month)) %>% 
   fable::as_tsibble(index = Month_text, key = c(Variable, Region))
 
-#Renaming dataset to match
-ts_fpp3 <- dv_complete_ts
+#Renaming dataset to match the name used in Time Series
+ts_fpp3 <- dv_complete_ts %>% select(!c(Year, Quarter, Month))
 
 # Save the keys in vector
 group_keys_vec <- tsibble::key_vars(dv_complete_ts)
@@ -58,7 +64,7 @@ model_def_all_ctype_cmbn <- model_def_expr %>%
   unlist(recursive = FALSE)
 
 # Nesting models for each particular type of data
-ts_tsibble <- dv_complete_ts %>% 
+ts_tsibble <- ts_fpp3 %>% 
   dplyr::group_by(across(dplyr::all_of(group_keys_vec))) %>% 
   # tidyr::nest() %>% 
   dplyr::group_nest(keep = TRUE) %>% 
@@ -171,7 +177,7 @@ output_data_xls <- function(.x){
   model_earliest_date <- .x$data_earliest_date
   model_latest_date <- .x$data_latest_date  
   
-  xls_filename <- paste(fc_period, "fc", court_type, Variable, get_datetime_file_fmt(), sep="_") %>% 
+  xls_filename <- paste(fc_period, "fc", "_", Variable, get_datetime_file_fmt(), sep="_") %>% 
     to_lcase_valid_names(allow_number=TRUE) %>% 
     paste0(".xlsx") 
   

@@ -6,7 +6,7 @@
 c_s3_filepath_mdn_def <- "s3://alpha-civil-and-family-forecast/forecast/fc_inputs/model_definition/cft_model_definition_family_202505.xlsx"
 
 # A forecast horizon or Date to forecast upto. If Date then needs to be same date representation as used in the index column of the tsibble data.
-c_fc_upto_period <- tsibble::yearmonth(lubridate::dmy("01-03-2027"))
+c_fc_upto_period <- tsibble::yearmonth(lubridate::dmy("01-07-2025"))
 
 # Define current forecast period
 c_fc_period <- "202505"
