@@ -667,42 +667,10 @@ openxlsx::writeData(wb = template,
 t17_start <- 8
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_16', 
-                      tables = list(t17_reg_year, t17_reg_qtr_a, t17_reg_qtr_b), 
+                      tables = list(t17_reg_year, t17_reg_qtr), 
                       notes = notes17, 
                       starting_row = t17_start, 
-                      quarterly_format = c(2, 3))
-
-# adding not available entries for this table. This adds [x] for the years and quarters without a full break down of the data.
-fmpo_dash_columns <- c(3, 4, 7, 8, 9, 10)
-na_adder(wb = template,
-         sheet = 'Table_16',
-         value = "[x]",
-         cols = fmpo_dash_columns,
-         lengths = rep(2, length(fmpo_dash_columns)),
-         start_row = t17_start)
-
-na_adder(wb = template,
-         sheet = 'Table_16',
-         value = "[x]",
-         cols = fmpo_dash_columns,
-         lengths = rep(5, length(fmpo_dash_columns)),
-         start_row = t17_start + nrow(t17_reg_year))
-
-# adds [x] for FMPO with POA from 2014 Q2 to the current year/quarter - as this data is no longer available - partial year data for 2014 needs to be included.
-fmpo_dot_columns <- c(14, 15)
-na_adder(wb = template,
-         sheet = 'Table_16',
-         value = "[x]",
-         cols = fmpo_dot_columns,
-         lengths = rep(annual_year - 2014, length(fmpo_dot_columns)),
-         start_row = t17_start + 7)
-
-na_adder(wb = template,
-         sheet = 'Table_16',
-         value = "[x]",
-         cols = fmpo_dot_columns,
-         lengths = rep(nrow(t17_reg_qtr_all) - 23, length(fmpo_dot_columns)),
-         start_row = t17_start + nrow(t17_reg_year) + 23)
+                      quarterly_format = c(2))
 
 ####################################################################
 #Female Genital Mutilation Protection Orders
@@ -723,10 +691,10 @@ t18_note_adjust <- note_adjuster(notes = c(5, 9), table = 18)
 t18_row_heights[t18_note_adjust] <- c(24.75, 24.75)
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_17', 
-                      tables = list(t18_reg_year, t18_reg_qtr_a, t18_reg_qtr_b), 
+                      tables = list(t18_reg_year, t18_reg_qtr), 
                       notes = notes18, 
                       starting_row = t18_start, 
-                      quarterly_format = c(2, 3),
+                      quarterly_format = c(2),
                       note_row_heights = t18_row_heights)
 
 

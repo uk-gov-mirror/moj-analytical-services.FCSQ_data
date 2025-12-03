@@ -286,40 +286,25 @@ t16_accessible <- t16_accessible %>% add_col_notes(table_num = 16, col_nums = t1
 
 # Table 17
 title_note_t17 <- glue('[note {note_lookup_selector(note_frame_list, 17, "01")}, {note_lookup_selector(note_frame_list, 17, "16")}]')
-t17_col_change <- c(1, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 17)
+t17_col_change <- c(1, 4, 5, 6)
 new_t17_cols <- c(glue('Year\n[note {note_lookup_selector(note_frame_list, 17, "17")}]'),
-                  glue('Applications: Age of person to be protected - 17 and under\n[note {note_lookup_selector(note_frame_list, 17, "03")}]'),
-                  glue('Applications: Age of person to be protected - Over 17\n[note {note_lookup_selector(note_frame_list, 17, "03")}]'),
-                  glue('Applications: Age of person to be protected - Unknown\n[note {note_lookup_selector(note_frame_list, 17, "03")}]'),
-                  glue('Applications: Applicant type - Person to be protected\n[note {note_lookup_selector(note_frame_list, 17, "04")}, {note_lookup_selector(note_frame_list, 17, "05")}]'),
-                  glue('Applications: Applicant type - Relevant 3rd party\n[note {note_lookup_selector(note_frame_list, 17, "04")}, {note_lookup_selector(note_frame_list, 17, "06")}]'),
-                  glue('Applications: Applicant type - Other 3rd party\n[note {note_lookup_selector(note_frame_list, 17, "04")}], {note_lookup_selector(note_frame_list, 17, "07")}]'),
-                  glue('Applications: Applicant type - Other\n[note {note_lookup_selector(note_frame_list, 17, "04")}]'),
                   glue('Total cases started\n[note {note_lookup_selector(note_frame_list, 17, "08")}]'),
-                  glue('Disposals: Orders made with power of arrest attached\n[note {note_lookup_selector(note_frame_list, 17, "09")}, {note_lookup_selector(note_frame_list, 17, "10")}]'),
-                  glue('Disposals: Orders made without power of arrest attached\n[note {note_lookup_selector(note_frame_list, 17, "09")}, {note_lookup_selector(note_frame_list, 17, "10")}]'),
-                  glue('Disposals: Total orders made\n[note {note_lookup_selector(note_frame_list, 17, "09")}]'),
-                  glue('Disposals: Other disposals\n[note {note_lookup_selector(note_frame_list, 17, "11")}]'),
+                  glue('Total orders made\n[note {note_lookup_selector(note_frame_list, 17, "09")}]'),
                   glue('Total cases concluded\n[note {note_lookup_selector(note_frame_list, 17, "12")}, {note_lookup_selector(note_frame_list, 17, "13")}]')
                   
 )
 
-t17_accessible <- t17_accessible %>% 
-  mutate(Notes = case_when(Year == 2008 & Quarter == 'Q4' ~ glue('[note {note_lookup_selector(note_frame_list, 17, "01")}]'))) %>% 
+t17_accessible <- t17_accessible %>%
   add_col_notes(table_num = 17, col_nums = t17_col_change, new_cols = new_t17_cols)
   
 
 
 # Table 18
 title_note_t18 <- glue('[note {note_lookup_selector(note_frame_list, 18, "01")}, {note_lookup_selector(note_frame_list, 18, "11")}]')
-t18_col_change <- c(1, 6, 7, 8, 10, 11, 12, 14)
+t18_col_change <- c(1, 4, 5, 6)
 new_t18_cols <- c(glue('Year\n[note {note_lookup_selector(note_frame_list, 18, "01")}]'),
-                  glue('Applications: Applicant type - Person to be protected\n[note {note_lookup_selector(note_frame_list, 18, "02")}]'),
-                  glue('Applications: Applicant type - Relevant 3rd party\n[note {note_lookup_selector(note_frame_list, 18, "03")}]'),
-                  glue('Applications: Applicant type - Other 3rd party\n[note {note_lookup_selector(note_frame_list, 18, "04")}]'),
                   glue('Total cases started\n[note {note_lookup_selector(note_frame_list, 18, "05")}]'),
-                  glue('Disposals: Total FGMPO orders made\n[note {note_lookup_selector(note_frame_list, 18, "06")}]'),
-                  glue('Disposals: Other disposals\n[note {note_lookup_selector(note_frame_list, 18, "07")}]'),
+                  glue('Total FGMPO orders made\n[note {note_lookup_selector(note_frame_list, 18, "06")}]'),
                   glue('Total cases concluded\n[note {note_lookup_selector(note_frame_list, 18, "08")}, {note_lookup_selector(note_frame_list, 18, "09")}]')
 )
 
