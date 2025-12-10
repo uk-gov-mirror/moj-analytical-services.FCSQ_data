@@ -52,6 +52,7 @@ table_sources_access <- c("HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan",
              "Office of the Public Guardian data management systems SIRIUS and Casrec",
              "HMCTS ProbateMan system to Q1 2019, HMCTS Core Case Data from Q2 2019, HMCTS Pentaho system (contested cases only)",
+             "HMCTS Core Case Data",
              "HMCTS Core Case Data")
 
 # A contents page, with the sheet names and titles
@@ -86,7 +87,8 @@ contents_df <- tribble(
   "Table_22", "Number of deprivation of liberty applications made in the High Court in England and Wales by age of child",
   "Table_23", "Office of the Public Guardian applications registered in England and Wales",
   "Table_24", "Number of applications made and grants issued for grants of representation in probate proceedings, by type and method of application, and grant revocations, standings searches and contested probate cases",
-  "Table_25", "Average time to grant issue for grants of representation in probate proceedings, England and Wales"
+  "Table_25", "Average time to grant issue for grants of representation in probate proceedings, England and Wales",
+  "Table_26", "Probate - Open caseload in the Probate Service by type and age of case, England and Wales"
   
 )
 
@@ -95,7 +97,7 @@ contents_df <- tribble(
 timeperiods_all <- c(timeperiod1, timeperiod2, timeperiod3, timeperiod3, timeperiod4, timeperiod4,
                      timeperiod5, timeperiod6, timeperiod7, timeperiod8, timeperiod9, timeperiod10, timeperiod10b,
                      timeperiod11, timeperiod12, timeperiod12b, timeperiod13, timeperiod15, timeperiod16,
-                     timeperiod17, timeperiod18, timeperiod19, timeperiod20, timeperiod21, timeperiod22, timeperiod22a, timeperiod23, timeperiod24, timeperiod25)
+                     timeperiod17, timeperiod18, timeperiod19, timeperiod20, timeperiod21, timeperiod22, timeperiod22a, timeperiod23, timeperiod24, timeperiod25, timeperiod26)
 
 contents_df <- contents_df %>% mutate(Source = c(NA, table_sources_access),
                                       `Time period` = c(NA, timeperiods_all))
@@ -170,7 +172,9 @@ fcsq_a11y <- create_a11ytable(
     t22a_accessible,
     t23_accessible,
     t24_accessible,
-    t25_accessible
+    t25_accessible,
+    t26_accessible
+    
   )
 )
 
