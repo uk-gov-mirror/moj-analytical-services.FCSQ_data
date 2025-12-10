@@ -469,6 +469,24 @@ t25_accessible <- t25_accessible %>% add_col_notes(table_num = 25, col_nums = t2
                            )
          )
 
+# Table 26
+title_note_t26 <- glue('[note {note_lookup_selector(note_frame_list, 26, "01")}]')
+
+t26_col_change <- c(4,5,6,7,11,12,13,14)
+
+new_t26_cols <- c(glue('Digital or Paper\n[note {note_lookup_selector(note_frame_list, 26, "02")}, {note_lookup_selector(note_frame_list, 26, "08")}]'),
+                  glue('Total Open Caseload\n[note {note_lookup_selector(note_frame_list, 26, "03")}, {note_lookup_selector(note_frame_list, 26, "04")}]'),
+                  glue('Caseload type: Cases that are stopped, or new cases where HMCTS is waiting for documentation\n[note {note_lookup_selector(note_frame_list, 26, "05")}]'),
+                  glue('Caseload type: The remaining caseload, which is workable\n[note {note_lookup_selector(note_frame_list, 26, "06")}]'),
+                  glue('Age of open case: up to but not including 6 months old \n[note {note_lookup_selector(note_frame_list, 26, "07")}]'),
+                  glue('Age of open case: 6 months up to but not including 12 months old\n[note {note_lookup_selector(note_frame_list, 26, "07")}]'),
+                  glue('Age of open case: 12 months up to but not including 24 months old\n[note {note_lookup_selector(note_frame_list, 26, "07")}]'),
+                  glue('Age of open case: 24 months and older\n[note {note_lookup_selector(note_frame_list, 26, "07")}]')
+)
+
+t26_accessible <- t26_accessible %>% add_col_notes(table_num = 26, col_nums = t26_col_change, new_cols = new_t26_cols)
+
+
 # Removing the lookup column for the final table. Also editing notes to replace with symbols. Repeated for clarity
 notes_all <- notes_import %>% select(!c(Lookup, R_Table)) %>% 
   mutate(`Note text` = str_replace(`Note text`, "'-'", "'[z]'")) %>% 
