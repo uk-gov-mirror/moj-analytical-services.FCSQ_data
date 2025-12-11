@@ -49,7 +49,8 @@ comma_cols <- list(4:ncol(table_list[['t1']]),
                    99,
                    3:ncol(table_list[['t23']]),
                    3:ncol(table_list[['t24']]),
-                   seq(from = 5, to = 20, by = 5)
+                   seq(from = 5, to = 20, by = 5),
+                   c(5,6,7,8,9,10,11,12,13,14)
                    
                    )
                         
