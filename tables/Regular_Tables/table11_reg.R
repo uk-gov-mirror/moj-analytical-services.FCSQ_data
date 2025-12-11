@@ -4,7 +4,7 @@
 # Content #########################################################################################
 
 # years and quarters
-table11_alt <- table_11_lookup %>% separate(Lookup, c("Case_type", "Year", "Quarter"), sep = '\\|', convert = TRUE)
+table11_alt <- table_11_lookup %>% separate(Lookup, c("Case_type", "Year", "Quarter"), sep = '\\|', convert = TRUE) %>% arrange(Case_type, Year, Quarter)
 
 legrep_dates_annual <- table11_alt %>% distinct(Year) %>% mutate(Quarter = NA) %>% filter(Year <= annual_year)
 

@@ -41,13 +41,14 @@ pub_child_arr_split_year <- child_act_pub %>%
 # Until child arrangement can be split again, it's the split that is removed from 2021 and onwards
 pub_child_arr_combine_join <- pub_ca_ord_appl_year %>% 
   left_join(pub_child_arr_comb_year, by = 'Year') %>% 
-  filter(Year < 2021 | Year >= 2025) %>% 
+  filter(Year < 2021) %>% 
   mutate(combine_col = pub_ord_appl - pub_child_arr_comb_appl) %>% 
   select(Year, combine_col)
 
 pub_child_arr_split_join <- pub_ca_ord_appl_year %>% 
   left_join(pub_child_arr_split_year, by = 'Year') %>% 
-  filter(Year >= 2021, Year < 2025) %>% 
+  filter(Year >= 2021) %>% 
+  mutate(pub_child_arr_split_appl = replace_na(pub_child_arr_split_appl, 0)) %>% 
   mutate(combine_col = pub_ord_appl - pub_child_arr_split_appl) %>% 
   select(Year, combine_col)
 
@@ -92,6 +93,7 @@ pub_child_arr_combine_ord_join <- pub_ca_ord_made_year %>%
 pub_child_arr_split_ord_join <- pub_ca_ord_made_year %>% 
   left_join(pub_child_arr_split_ord_year, by = 'Year') %>% 
   filter(Year >= 2021, Year < 2025) %>% 
+  mutate(pub_child_arr_split_ord_made = replace_na(pub_child_arr_split_ord_made, 0)) %>% 
   mutate(combine_col = pub_ord_made - pub_child_arr_split_ord_made) %>% 
   select(Year, combine_col)
 
@@ -327,13 +329,14 @@ pub_child_arr_split_qtr <- child_act_pub %>%
 # Until child arrangement can be split again, it's the split that is removed from 2021 and onwards
 pub_child_arr_combine_qtr_join <- pub_ca_ord_appl_qtr %>% 
   left_join(pub_child_arr_comb_qtr, by = c('Year', 'Qtr')) %>% 
-  filter(Year < 2021 | Year >= 2025) %>% 
+  filter(Year < 2021) %>% 
   mutate(combine_col = pub_ord_appl - pub_child_arr_comb_appl) %>% 
   select(Year, Qtr, combine_col)
 
 pub_child_arr_split_qtr_join <- pub_ca_ord_appl_qtr %>% 
   left_join(pub_child_arr_split_qtr, by = c('Year', 'Qtr')) %>% 
-  filter(Year >= 2021, Year < 2025) %>% 
+  filter(Year >= 2021) %>% 
+  mutate(pub_child_arr_split_appl = replace_na(pub_child_arr_split_appl, 0)) %>% 
   mutate(combine_col = pub_ord_appl - pub_child_arr_split_appl) %>% 
   select(Year, Qtr, combine_col)
 
@@ -377,6 +380,7 @@ pub_child_arr_combine_ord_qtr_join <- pub_ca_ord_made_qtr %>%
 pub_child_arr_split_ord_qtr_join <- pub_ca_ord_made_qtr %>% 
   left_join(pub_child_arr_split_ord_qtr, by = c('Year', 'Qtr')) %>% 
   filter(Year >= 2021, Year < 2025) %>% 
+  mutate(pub_child_arr_split_ord_made = replace_na(pub_child_arr_split_ord_made, 0)) %>% 
   mutate(combine_col = pub_ord_made - pub_child_arr_split_ord_made) %>% 
   select(Year, Qtr, combine_col)
 
