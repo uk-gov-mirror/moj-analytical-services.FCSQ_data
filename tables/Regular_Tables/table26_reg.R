@@ -17,7 +17,7 @@ probate_open_caseload_period_years <- probate_open_caseload_lookup %>%
 
 probate_open_caseload_period_quarter <- probate_open_caseload_lookup %>% 
                                         distinct(Year, Quarter) %>% 
-                                        filter(Year <= annual_year,!Quarter=="") %>% 
+                                        filter(!Quarter=="") %>% 
                                         arrange(Year, Quarter)
 
 
