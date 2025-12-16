@@ -11,11 +11,9 @@ t2_pub_law <- full_t2 %>%
             Year,
             Quarter = Qtr,
             `Individual children involved in Applications` = pub_ind_child,
-            `Applications made` = na_value,
             `Total orders applied for` = pub_ord_appl,
             `Cases starting` = pub_case_start,
             `Orders made` = pub_ord_made,
-            `Disposals made` = na_value,
             `Cases disposed` = pub_case_close)
 
 # Private Law
@@ -24,11 +22,9 @@ t2_priv_law <- full_t2 %>%
             Year,
             Quarter = Qtr,
             `Individual children involved in Applications` = priv_ind_child,
-            `Applications made` = priv_app_made,
             `Total orders applied for` = priv_ord_appl,
             `Cases starting` = priv_case_start,
             `Orders made` = priv_ord_made,
-            `Disposals made` = priv_disp_made,
             `Cases disposed` = priv_case_close)
 
 #Combining for the final table

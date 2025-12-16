@@ -26,13 +26,11 @@ t1_accessible <- t1_accessible %>% add_col_notes(table_num = 1, col_nums = t1_co
   ))
 
 # Table 2
-title_note_t2 <- glue('[note {note_lookup_selector(note_frame_list, 2, "01")}][note {note_lookup_selector(note_frame_list, 2, "01")}][note {note_lookup_selector(note_frame_list, 2, "01")}]')
-t2_col_change <- c(4, 5, 7, 8, 9, 10)
+title_note_t2 <- ''
+t2_col_change <- c(4, 6, 7, 8)
 new_t2_cols <- c(glue('Individual children involved in Applications\n[note {note_lookup_selector(note_frame_list, 2, "04")}, {note_lookup_selector(note_frame_list, 2, "05")}]'),
-  glue('Applications made\n[note {note_lookup_selector(note_frame_list, 2, "06")}, {note_lookup_selector(note_frame_list, 2, "07")}]'),
   glue('Cases starting\n[note {note_lookup_selector(note_frame_list, 2, "08")}]'),
   glue('Orders made\n[note {note_lookup_selector(note_frame_list, 2, "09")}]'),
-  glue('Disposals made\n[note {note_lookup_selector(note_frame_list, 2, "06")}, {note_lookup_selector(note_frame_list, 2, "09")}, {note_lookup_selector(note_frame_list, 2, "10")}]'),
   glue('Cases disposed\n[note {note_lookup_selector(note_frame_list, 2, "08")}, {note_lookup_selector(note_frame_list, 2, "11")}]')
   
 )
@@ -285,12 +283,11 @@ new_t16_cols <- c(glue('Non-Molestation Orders applied for\n[note {note_lookup_s
 t16_accessible <- t16_accessible %>% add_col_notes(table_num = 16, col_nums = t16_col_change, new_cols = new_t16_cols)
 
 # Table 17
-title_note_t17 <- glue('[note {note_lookup_selector(note_frame_list, 17, "01")}, {note_lookup_selector(note_frame_list, 17, "16")}]')
-t17_col_change <- c(1, 4, 5, 6)
-new_t17_cols <- c(glue('Year\n[note {note_lookup_selector(note_frame_list, 17, "17")}]'),
-                  glue('Total cases started\n[note {note_lookup_selector(note_frame_list, 17, "08")}]'),
-                  glue('Total orders made\n[note {note_lookup_selector(note_frame_list, 17, "09")}]'),
-                  glue('Total cases concluded\n[note {note_lookup_selector(note_frame_list, 17, "12")}, {note_lookup_selector(note_frame_list, 17, "13")}]')
+title_note_t17 <- glue('[note {note_lookup_selector(note_frame_list, 17, "01")}')
+t17_col_change <- c(4, 6)
+new_t17_cols <- c(
+                  glue('Total cases started\n[note {note_lookup_selector(note_frame_list, 17, "02")}]'),
+                  glue('Total cases concluded\n[note {note_lookup_selector(note_frame_list, 17, "04")}, {note_lookup_selector(note_frame_list, 17, "05")}]')
                   
 )
 
@@ -300,12 +297,12 @@ t17_accessible <- t17_accessible %>%
 
 
 # Table 18
-title_note_t18 <- glue('[note {note_lookup_selector(note_frame_list, 18, "01")}, {note_lookup_selector(note_frame_list, 18, "11")}]')
-t18_col_change <- c(1, 4, 5, 6)
-new_t18_cols <- c(glue('Year\n[note {note_lookup_selector(note_frame_list, 18, "01")}]'),
-                  glue('Total cases started\n[note {note_lookup_selector(note_frame_list, 18, "05")}]'),
-                  glue('Total FGMPO orders made\n[note {note_lookup_selector(note_frame_list, 18, "06")}]'),
-                  glue('Total cases concluded\n[note {note_lookup_selector(note_frame_list, 18, "08")}, {note_lookup_selector(note_frame_list, 18, "09")}]')
+title_note_t18 <- glue('[note {note_lookup_selector(note_frame_list, 18, "01")}')
+t18_col_change <- c(4, 6)
+new_t18_cols <- c(
+  glue('Total cases started\n[note {note_lookup_selector(note_frame_list, 17, "02")}]'),
+  glue('Total cases concluded\n[note {note_lookup_selector(note_frame_list, 17, "04")}, {note_lookup_selector(note_frame_list, 17, "05")}]')
+  
 )
 
 t18_accessible <- t18_accessible %>% add_col_notes(table_num = 18, col_nums = t18_col_change, new_cols = new_t18_cols)
@@ -468,7 +465,7 @@ title_note_t26 <- glue('[note {note_lookup_selector(note_frame_list, 26, "01")}]
 
 t26_col_change <- c(4,5,6,7,11,12,13,14)
 
-new_t26_cols <- c(glue('Digital or Paper\n[note {note_lookup_selector(note_frame_list, 26, "02")}, {note_lookup_selector(note_frame_list, 26, "08")}]'),
+new_t26_cols <- c(glue('Digital or Paper\n[note {note_lookup_selector(note_frame_list, 26, "02")}'),
                   glue('Total Open Caseload\n[note {note_lookup_selector(note_frame_list, 26, "03")}, {note_lookup_selector(note_frame_list, 26, "04")}]'),
                   glue('Caseload type: Cases that are stopped, or new cases where HMCTS is waiting for documentation\n[note {note_lookup_selector(note_frame_list, 26, "05")}]'),
                   glue('Caseload type: The remaining caseload, which is workable\n[note {note_lookup_selector(note_frame_list, 26, "06")}]'),

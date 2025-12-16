@@ -8,5 +8,5 @@ t17_accessible <- full_t17 %>% transmute(Year,
                        Quarter = replace_na(Quarter, 'Annual'),
                        `Total applications made` = total_apps,
                        `Total cases started` = case_start,
-                       `Total orders made` = total_ords,
+                       `Total orders (including interim and variations of existing orders)` = total_ords,
                        `Total cases concluded` = case_close)

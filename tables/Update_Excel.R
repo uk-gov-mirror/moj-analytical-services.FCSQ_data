@@ -686,16 +686,15 @@ openxlsx::writeData(wb = template,
                     colNames = F)
 
 t18_start <- 8
-t18_row_heights <- rep(15, length(notes18))
-t18_note_adjust <- note_adjuster(notes = c(5, 9), table = 18)
-t18_row_heights[t18_note_adjust] <- c(24.75, 24.75)
+# t18_row_heights <- rep(15, length(notes18))
+# t18_note_adjust <- note_adjuster(notes = c(5, 9), table = 18)
+# t18_row_heights[t18_note_adjust] <- c(24.75, 24.75)
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_17', 
                       tables = list(t18_reg_year, t18_reg_qtr), 
                       notes = notes18, 
                       starting_row = t18_start, 
-                      quarterly_format = c(2),
-                      note_row_heights = t18_row_heights)
+                      quarterly_format = c(2))
 
 
 ####################################################################

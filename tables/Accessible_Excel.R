@@ -20,7 +20,7 @@ cover_df <- list(
                                  "- A series of CSV files are published alongside these tables. For detailed information about their contents, please refer to the *'Family Court CSV'* zip file, which includes a guide and the accompanying datasets. This file can be downloaded from the publication page."),
   "Format" = c("A set of tables, all in an accessible format. Each tab contains only one table each. The data for what is Tables 3 and 4 in the regular tables contains two separate counts so are split into Tables 3a, 3b, 4a and 4b respectively"),
   "Publication dates" = c(glue("This data was originally published at 9:30am on {pub_date}. The next publication will be published at 9:30 am on {next_pub_date}.")),
-  "Contact details" = c("Rita Kumi-Ampofo\nHead of Access to Justice Data and Statistics\nPhone Number: 07890 398 384 "),
+  "Contact details" = c("Carly Gray\nHead of Access to Justice Data and Statistics\nPhone Number: 0778 427 5495"),
   "Statistical Contact Email" = "")
   
 
@@ -43,9 +43,9 @@ table_sources_access <- c("HMCTS FamilyMan and Core Case Data",
              "HMCTS Core Case Data",
              "HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan and Core Case Data",
+             "HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan",
-             "HMCTS One Performance Truth (OPT) system",
-             "HMCTS One Performance Truth (OPT) system",
+             "HMCTS FamilyMan",
              "HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan and Core Case Data",
              "Court of Protection data management system",
@@ -156,6 +156,7 @@ custom_rows = list(
   NA_character_,
   "Notice: Court of Protection data: Following the transition to a new data system in July 2024,it is not recommended that comparisons to data prior to this time be made due to improved recording practices and several changes to the categorisations published.",
   "Notice: Court of Protection data: Following the transition to a new data system in July 2024,it is not recommended that comparisons to data prior to this time be made due to improved recording practices and several changes to the categorisations published.",
+  NA_character_,
   NA_character_,
   NA_character_,
   NA_character_,
