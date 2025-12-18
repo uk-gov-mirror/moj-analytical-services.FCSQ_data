@@ -15,6 +15,10 @@ table_list <- fcsq_a11y %>% filter(sheet_type == 'tables') %>% pull(table)
 access_table_numbers <- paste0('t', contents_df %>% filter(`Sheet name` != 'Notes') %>% pull(`Sheet name`) %>% str_extract('\\d+.?'))
 names(table_list) <- access_table_numbers
 
+#Accounting for differing positions of start rows due to data quality notes for some tables
+start_rows_a <- if_else(is.na(custom_rows), 6, 7)
+start_rows <- start_rows_a[4:length(start_rows_a)]
+
 # List of columns that have comma formatting applied in each table. 99 represents no formatting applied. Also tables are based on sheet titles rather than R titles
 comma_cols <- list(4:ncol(table_list[['t1']]),
                    #Children Act Tables
@@ -57,7 +61,7 @@ comma_cols <- list(4:ncol(table_list[['t1']]),
                         
 
 # Adds commas at the thousand separator and changes any na and suppressed values with their replacements
-pwalk(list(sheet_names, table_list, comma_cols), ~comma_formatter(accessible_tables, ..1, ..2, ..3))
+pwalk(list(sheet_names, table_list, comma_cols, start_rows), ~comma_formatter(accessible_tables, ..1, ..2, ..3, rows = ..4))
 
 # Rounding to 1dp
 round_sheet_names <- c("Table_8", "Table_9", "Table_10", "Table_10b", "Table_25" )
@@ -68,23 +72,21 @@ round_cols <- list(c(4, 5), c(4, 5),
                    )
 round_table_list <- list(t8_accessible, t9_accessible, t10_accessible, t10b_accessible, t24_accessible)
 round_style <- openxlsx::createStyle(numFmt = "0.0")
+round_rows <- c(6, 6, 7, 6, 6)
 
-pwalk(list(round_sheet_names, round_table_list, round_cols), ~style_formatter(accessible_tables, ..1, ..2, ..3, style = round_style))
+pwalk(list(round_sheet_names, round_table_list, round_cols, round_rows), ~style_formatter(accessible_tables, ..1, ..2, ..3, style = round_style, rows = ..4))
 
 # Rounding to 0dp percentage
 perc_sheet_names <- c("Table_8", "Table_12", "Table_12b")
 perc_cols <- list(6, 13, 12)
 perc_table_list <- list(t8_accessible, t12_accessible, t12b_accessible)
 perc_style <- openxlsx::createStyle(numFmt = "0%")
+perc_rows <- c(6, 7, 7)
 
-pwalk(list(perc_sheet_names, perc_table_list, perc_cols), ~style_formatter(accessible_tables, ..1, ..2, ..3, style = perc_style))
+pwalk(list(perc_sheet_names, perc_table_list, perc_cols, perc_rows), ~style_formatter(accessible_tables, ..1, ..2, ..3, style = perc_style, rows = ..4))
 
 #Rounding to 1dp pecentage
-style_formatter(accessible_tables, "Table_13", t13_accessible, seq(from = 5, to = ncol(t13_accessible), by = 2), openxlsx::createStyle(numFmt = "0.0%"))
-
-#Accounting for differing positions of start rows due to data quality notes for some tables
-start_rows_a <- if_else(is.na(custom_rows), 6, 7)
-start_rows <- start_rows_a[4:length(start_rows_a)]
+style_formatter(accessible_tables, "Table_13", t13_accessible, seq(from = 5, to = ncol(t13_accessible), by = 2), openxlsx::createStyle(numFmt = "0.0%"), rows = 7)
 
 #Dealing with na and suppression
 pwalk(list(sheet_names, table_list, start_rows), ~ na_formatter(accessible_tables, ..1, ..2, na_value = na_value, value = '[x]', startRow = ..3))
