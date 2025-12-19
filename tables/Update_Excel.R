@@ -88,14 +88,14 @@ na_adder(wb = template,
          sheet = 'Table_1',
          value = "[x]",
          cols = na_cols_fmpo_fgm,
-         lengths = c(3, 9, 3, 9),
+         lengths = rep(12, length(na_cols_fmpo_fgm)),
          start_row = t1_start)
 
 na_adder(wb = template,
          sheet = 'Table_1',
          value = "[x]",
-         cols = c(9, 19),
-         lengths = c(18, 18),
+         cols = c(8, 9, 18, 19),
+         lengths = c(28, 28, 28, 28),
          start_row = t1_start + nrow(t1_reg_year))
 
 #Temporary Data Quality Issues blocked

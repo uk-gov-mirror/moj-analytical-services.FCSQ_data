@@ -29,7 +29,6 @@ dv_hard_annual_part <- dv_hard_full %>% filter(is.na(Quarter)) %>% transmute(Yea
                                  `Non-Molestation Orders applied for`,
                                  `Occupation Orders applied for`,
                                  `Total Orders applied for`,
-                                 `Applications made` = na_value,
                                  `Cases started` = na_value,
                                  `Non-Molestation Orders made`,
                                  `Occupation Orders made`,
@@ -44,7 +43,6 @@ dv_hard_qtr_part <- dv_hard_full %>% filter(!is.na(Quarter)) %>%
           `Non-Molestation Orders applied for`,
            `Occupation Orders applied for`,
           `Total Orders applied for`,
-           `Applications made` = na_value,
            `Cases started` = na_value,
            `Non-Molestation Orders made`,
            `Occupation Orders made`,
@@ -101,10 +99,10 @@ dv_apps_all_year <- dv_csv %>%
   summarise(`Total Orders applied for` = sum(Total))
 
 # All Applications made
-dv_app_event_all_year <- dv_csv %>%
-  filter(Type == 'Application events') %>%
-  group_by(Year) %>%
-  summarise(`Applications made` = sum(Total))
+# dv_app_event_all_year <- dv_csv %>%
+#   filter(Type == 'Application events') %>%
+#   group_by(Year) %>%
+#   summarise(`Applications made` = sum(Total))
 
 # cases started
 dv_case_starts_year <- dv_csv %>%
@@ -165,7 +163,7 @@ dv_case_disps_year <- dv_csv %>%
 #list of tables in order
 dv_tables <- list(dv_exp_apps_nmo_year, dv_on_apps_nmo_year, dv_apps_nmo_year, 
                   dv_exp_apps_oo_year, dv_on_apps_oo_year, dv_apps_oo_year,
-                  dv_apps_all_year, dv_app_event_all_year, dv_case_starts_year,
+                  dv_apps_all_year, dv_case_starts_year,
                   dv_exp_ords_nmo_year, dv_on_ords_nmo_year, dv_ords_nmo_year,
                   dv_exp_ords_oo_year, dv_on_ords_oo_year, dv_ords_oo_year,
                   dv_ords_all_year, dv_case_disps_year)
@@ -222,10 +220,10 @@ dv_apps_all_qtr <- dv_csv %>%
   summarise(`Total Orders applied for` = sum(Total))
 
 # All Applications made
-dv_app_event_all_qtr <- dv_csv %>%
-  filter(Type == 'Application events') %>%
-  group_by(Year, Quarter) %>%
-  summarise(`Applications made` = sum(Total))
+# dv_app_event_all_qtr <- dv_csv %>%
+#   filter(Type == 'Application events') %>%
+#   group_by(Year, Quarter) %>%
+#   summarise(`Applications made` = sum(Total))
 
 # cases started
 dv_case_starts_qtr <- dv_csv %>%
@@ -286,7 +284,7 @@ dv_case_disps_qtr <- dv_csv %>%
 #list of tables in order
 dv_qtr_tables <- list(dv_exp_apps_nmo_qtr, dv_on_apps_nmo_qtr, dv_apps_nmo_qtr, 
                   dv_exp_apps_oo_qtr, dv_on_apps_oo_qtr, dv_apps_oo_qtr,
-                  dv_apps_all_qtr, dv_app_event_all_qtr, dv_case_starts_qtr,
+                  dv_apps_all_qtr, dv_case_starts_qtr,
                   dv_exp_ords_nmo_qtr, dv_on_ords_nmo_qtr, dv_ords_nmo_qtr,
                   dv_exp_ords_oo_qtr, dv_on_ords_oo_qtr, dv_ords_oo_qtr,
                   dv_ords_all_qtr, dv_case_disps_qtr)
@@ -308,7 +306,6 @@ t16_exparte_part <- full_t16 %>% transmute(Year = Year,
                        `Non-Molestation Orders applied for` = `Exparte Non-Molestation Orders applied for`,
                        `Occupation Orders applied for` = `Exparte Occupation Orders applied for`,
                        `Total Orders applied for` = `Non-Molestation Orders applied for` + `Occupation Orders applied for`,
-                       `Applications made` = na_value,
                        `Cases started` = na_value,
                        `Non-Molestation Orders made` = `Exparte Non-Molestation Orders made`,
                        `Occupation Orders made` = `Exparte Occupation Orders made`,
@@ -321,7 +318,6 @@ t16_onnotice_part <- full_t16 %>% transmute(Year = Year,
                                            `Non-Molestation Orders applied for` = `On Notice Non-Molestation Orders applied for`,
                                            `Occupation Orders applied for` = `On Notice Occupation Orders applied for`,
                                            `Total Orders applied for` = `Non-Molestation Orders applied for` + `Occupation Orders applied for`,
-                                           `Applications made` = na_value,
                                            `Cases started` = na_value,
                                            `Non-Molestation Orders made` = `On Notice Non-Molestation Orders made`,
                                            `Occupation Orders made` = `On Notice Occupation Orders made`,
@@ -334,7 +330,6 @@ t16_all_part <- full_t16 %>% transmute(Year = Year,
                                        `Non-Molestation Orders applied for` = `Total Non-Molestation Orders applied for`,
                                        `Occupation Orders applied for` = `Total Occupation Orders applied for`,
                                        `Total Orders applied for` = `Non-Molestation Orders applied for` + `Occupation Orders applied for`,
-                                       `Applications made`,
                                        `Cases started`,
                                        `Non-Molestation Orders made` = `Total Non-Molestation Orders made`,
                                        `Occupation Orders made` = `Total Occupation Orders made`,

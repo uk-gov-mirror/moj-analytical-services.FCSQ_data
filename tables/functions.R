@@ -93,7 +93,7 @@ make_reg_notes <- function(notes, source, revision){
  else{
    notes <- c("Source:",
               glue(source),
-              glue("R- {revision}"),
+              glue("[r] - {revision}"),
               "",
               "Notes:",
               glue("{seq_along(notes)}) {notes}"))

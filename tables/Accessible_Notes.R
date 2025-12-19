@@ -272,7 +272,7 @@ t15_accessible <- t15_accessible %>% add_col_notes(table_num = 15, col_nums = t1
 
 # Table 16
 title_note_t16 <- glue('[note {note_lookup_selector(note_frame_list, 16, "05")}, {note_lookup_selector(note_frame_list, 16, "06")}]')
-t16_col_change <- c(4, 5, 6, 12)
+t16_col_change <- c(4, 5, 6, 11)
 new_t16_cols <- c(glue('Non-Molestation Orders applied for\n[note {note_lookup_selector(note_frame_list, 16, "03")}]'),
                   glue('Occupation Orders applied for\n[note {note_lookup_selector(note_frame_list, 16, "03")}]'),
                   glue('Total Orders applied for\n[note {note_lookup_selector(note_frame_list, 16, "03")}]'),
