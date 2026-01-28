@@ -20,7 +20,7 @@ log_threshold(WARN, namespace = 'botor')
 #Loading Data
 source(paste0(path_to_project, "functions.R"))
 
-na_keys <- c(":", ".", "..", "*", "#REF!", "-", "**", "NULL")
+na_keys <- c(":", ".", "..", "*", "#REF!", "-", "**", "NULL", '[c]', '[x]', '[z]')
 
 child_act_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, "CSV Children Act", " ", pub_year_quarter, ".csv" ), na = na_keys,
                             col_types = cols(
@@ -56,6 +56,9 @@ priv_law_disposal_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder
 probate_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV Probate National', " ", pub_year_quarter, ".csv"), na = na_keys) %>% rename_with(str_to_title)
 probate_timeliness_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV Probate timeliness', " ", pub_year_quarter, ".csv"), na = na_keys) %>% rename_with(str_to_title)
 probate_open_caseload_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV Probate open caseload', " ", pub_year_quarter, ".csv"), na = na_keys) %>% rename_with(str_to_title)
+
+pub_open_caseload_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV Public Law Open Caseload', " ", pub_year_quarter, ".csv"), 
+                                              na =  na_keys) %>% rename_with(str_to_title)
 
 opg_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV OPG Powers of Attorney National', " ", pub_year_quarter, ".csv"), 
                       na =  na_keys) %>% rename_with(str_to_title) %>% select(1:5)

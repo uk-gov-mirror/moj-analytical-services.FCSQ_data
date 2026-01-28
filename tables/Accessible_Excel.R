@@ -20,7 +20,7 @@ cover_df <- list(
                                  "- A series of CSV files are published alongside these tables. For detailed information about their contents, please refer to the *'Family Court CSV'* zip file, which includes a guide and the accompanying datasets. This file can be downloaded from the publication page."),
   "Format" = c("A set of tables, all in an accessible format. Each tab contains only one table each. The data for what is Tables 3 and 4 in the regular tables contains two separate counts so are split into Tables 3a, 3b, 4a and 4b respectively"),
   "Publication dates" = c(glue("This data was originally published at 9:30am on {pub_date}. The next publication will be published at 9:30 am on {next_pub_date}.")),
-  "Contact details" = c("Rita Kumi-Ampofo\nHead of Access to Justice Data and Statistics\nPhone Number: 07890 398 384 "),
+  "Contact details" = c("Carly Gray\nHead of Access to Justice Data and Statistics\nPhone Number: 0778 427 5495"),
   "Statistical Contact Email" = "")
   
 
@@ -34,6 +34,7 @@ table_sources_access <- c("HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan and Core Case Data",
+             "HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan",
              "HMCTS FamilyMan and Core Case Data",
              "HMCTS Core Case Data",
@@ -42,9 +43,9 @@ table_sources_access <- c("HMCTS FamilyMan and Core Case Data",
              "HMCTS Core Case Data",
              "HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan and Core Case Data",
+             "HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan",
-             "HMCTS One Performance Truth (OPT) system",
-             "HMCTS One Performance Truth (OPT) system",
+             "HMCTS FamilyMan",
              "HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan and Core Case Data",
              "Court of Protection data management system",
@@ -52,6 +53,7 @@ table_sources_access <- c("HMCTS FamilyMan and Core Case Data",
              "HMCTS FamilyMan",
              "Office of the Public Guardian data management systems SIRIUS and Casrec",
              "HMCTS ProbateMan system to Q1 2019, HMCTS Core Case Data from Q2 2019, HMCTS Pentaho system (contested cases only)",
+             "HMCTS Core Case Data",
              "HMCTS Core Case Data")
 
 # A contents page, with the sheet names and titles
@@ -60,6 +62,7 @@ contents_df <- tribble(
   "Notes", "Notes",
   "Table_1", "Cases starting and cases concluding in Family courts in England and Wales",
   "Table_2", "Public and Private (Children Act) cases started and disposed, counted by case, individual children, applications and disposals, in England and Wales",
+  "Table_2b", "Open caseload for public law cases by age of case, England and Wales",
   "Table_3a", "Number of orders applied for in Public and Private law (Children Act) applications made in the Family courts in England and Wales, by type of order",
   "Table_3b", "Number of children involved in Public and Private law (Children Act) applications made in the Family courts in England and Wales, by type of order",
   "Table_4a", "Number of orders in Public and Private law (Children Act) made in Family courts in England and Wales, by type of order",
@@ -86,16 +89,17 @@ contents_df <- tribble(
   "Table_22", "Number of deprivation of liberty applications made in the High Court in England and Wales by age of child",
   "Table_23", "Office of the Public Guardian applications registered in England and Wales",
   "Table_24", "Number of applications made and grants issued for grants of representation in probate proceedings, by type and method of application, and grant revocations, standings searches and contested probate cases",
-  "Table_25", "Average time to grant issue for grants of representation in probate proceedings, England and Wales"
+  "Table_25", "Average time to grant issue for grants of representation in probate proceedings, England and Wales",
+  "Table_26", "Probate - Open caseload in the Probate Service by type and age of case, England and Wales"
   
 )
 
 
 # Adding Sources. timeperiod from index page
-timeperiods_all <- c(timeperiod1, timeperiod2, timeperiod3, timeperiod3, timeperiod4, timeperiod4,
+timeperiods_all <- c(timeperiod1, timeperiod2, timeperiod2b, timeperiod3, timeperiod3, timeperiod4, timeperiod4,
                      timeperiod5, timeperiod6, timeperiod7, timeperiod8, timeperiod9, timeperiod10, timeperiod10b,
                      timeperiod11, timeperiod12, timeperiod12b, timeperiod13, timeperiod15, timeperiod16,
-                     timeperiod17, timeperiod18, timeperiod19, timeperiod20, timeperiod21, timeperiod22, timeperiod22a, timeperiod23, timeperiod24, timeperiod25)
+                     timeperiod17, timeperiod18, timeperiod19, timeperiod20, timeperiod21, timeperiod22, timeperiod22a, timeperiod23, timeperiod24, timeperiod25, timeperiod26)
 
 contents_df <- contents_df %>% mutate(Source = c(NA, table_sources_access),
                                       `Time period` = c(NA, timeperiods_all))
@@ -130,6 +134,7 @@ custom_rows = list(
   "Data Quality Notice: Public law data: Data quality checks carried out during migration from FamilyMan to CCD has revealed an error in the order volumes in the old system, these have now been corrected therefore some orders may have lower volumes compared to those in previous publications. Please treat figures from earlier in the series with caution.",
   NA_character_,
   NA_character_,
+  NA_character_,
   "Data Quality Notice: Public law data: Data quality checks carried out during migration from FamilyMan to CCD has revealed an error in the order volumes in the old system, these have now been corrected therefore some orders may have lower volumes compared to those in previous publications. Please treat figures from earlier in the series with caution.",
   "Data Quality Notice: Public law data: Data quality checks carried out during migration from FamilyMan to CCD has revealed an error in the order volumes in the old system, these have now been corrected therefore some orders may have lower volumes compared to those in previous publications. Please treat figures from earlier in the series with caution.",
   NA_character_,
@@ -151,6 +156,7 @@ custom_rows = list(
   NA_character_,
   "Notice: Court of Protection data: Following the transition to a new data system in July 2024,it is not recommended that comparisons to data prior to this time be made due to improved recording practices and several changes to the categorisations published.",
   "Notice: Court of Protection data: Following the transition to a new data system in July 2024,it is not recommended that comparisons to data prior to this time be made due to improved recording practices and several changes to the categorisations published.",
+  NA_character_,
   NA_character_,
   NA_character_,
   NA_character_,
@@ -180,6 +186,7 @@ fcsq_a11y <- create_a11ytable(
     notes_df,
     t1_accessible,
     t2_accessible,
+    t2b_accessible,
     t3a_accessible,
     t3b_accessible,
     t4a_accessible,
@@ -206,7 +213,9 @@ fcsq_a11y <- create_a11ytable(
     t22a_accessible,
     t23_accessible,
     t24_accessible,
-    t25_accessible
+    t25_accessible,
+    t26_accessible
+    
   )
 )
 

@@ -3,6 +3,7 @@
 # Tables
 source(paste0(path_to_project, "Accessible_Tables/table1_access.R"))
 source(paste0(path_to_project, "Accessible_Tables/table2_access.R"))
+source(paste0(path_to_project, "Accessible_Tables/table2b_access.R"))
 source(paste0(path_to_project, "Accessible_Tables/table3_access.R"))
 source(paste0(path_to_project, "Accessible_Tables/table4_access.R"))
 source(paste0(path_to_project, "Accessible_Tables/table5_access.R"))
@@ -28,6 +29,7 @@ source(paste0(path_to_project, "Accessible_Tables/table22a_access.R"))
 source(paste0(path_to_project, "Accessible_Tables/table23_access.R"))
 source(paste0(path_to_project, "Accessible_Tables/table24_access.R"))
 source(paste0(path_to_project, "Accessible_Tables/table25_access.R"))
+source(paste0(path_to_project, "Accessible_Tables/table26_access.R"))
 
 # Producing the Excel Tables
 source(paste0(path_to_project, "footnotes.R"))

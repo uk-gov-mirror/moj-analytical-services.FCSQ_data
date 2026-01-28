@@ -16,7 +16,6 @@ dv_hard_code <- tibble(Year = 2003:2010,
                        Nmo_app = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!O{dv_hard_code_seq},"[x]")'),
                        Oo_app = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!P{dv_hard_code_seq},"[x]")'),
                        Appl_total = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!Q{dv_hard_code_seq},"[x]")'),
-                       App_made = '[x]',
                        Case_start = '[x]',
                        blank1 = NA,
                        Nmo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!T{dv_hard_code_seq},"[x]")'),
@@ -55,27 +54,27 @@ dv_year <- tibble(Year = current_dv_year,
               
                   Appl_total = glue('C{dv_year_row_seq}+D{dv_year_row_seq}'),
                   
-                  App_made = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_year_row_seq}\\
-                                    ,Table_15_source!$D:$D,"Application events"), "[x]")'),
+                  # App_made = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_year_row_seq}\\
+                  #                   ,Table_15_source!$D:$D,"Application events"), "[x]")'),
                                     
                   Case_start = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_year_row_seq}\\
                                       ,Table_15_source!$D:$D,"Cases started"),"[x]")'),
                   blank1 = NA,
                                       
                   Nmo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_year_row_seq}\\
-                                    ,Table_15_source!$D:$D,$I$8,Table_15_source!$E:$E,I$9)\\
+                                    ,Table_15_source!$D:$D,$H$8,Table_15_source!$E:$E,H$9)\\
                                     ,SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_year_row_seq}\\
-                                    ,Table_15_source!$D:$D,$I$8,Table_15_source!$E:$E,I$9,Table_15_source!$F:$F,${t16_list_letter}${t16_list_row}))'),
+                                    ,Table_15_source!$D:$D,$H$8,Table_15_source!$E:$E,H$9,Table_15_source!$F:$F,${t16_list_letter}${t16_list_row}))'),
                   
                   Oo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_year_row_seq}\\
-                                   ,Table_15_source!$D:$D,$I$8,Table_15_source!$E:$E,J$9)\\
+                                   ,Table_15_source!$D:$D,$H$8,Table_15_source!$E:$E,I$9)\\
                                    ,SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_year_row_seq}\\
-                                   ,Table_15_source!$D:$D,$I$8,Table_15_source!$E:$E,J$9,Table_15_source!$F:$F,${t16_list_letter}${t16_list_row}))'),
+                                   ,Table_15_source!$D:$D,$H$8,Table_15_source!$E:$E,I$9,Table_15_source!$F:$F,${t16_list_letter}${t16_list_row}))'),
                   
-                  Ords_total = glue('I{dv_year_row_seq}+J{dv_year_row_seq}'),
+                  Ords_total = glue('H{dv_year_row_seq}+I{dv_year_row_seq}'),
                   
                   Case_close = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_year_row_seq}\\
-                                      ,Table_15_source!$D:$D,LEFT(L$8, LEN(L$8)-1)),"[x]")'))
+                                      ,Table_15_source!$D:$D,LEFT(K$8, LEN(K$8)-1)),"[x]")'))
 
 #Marking formula columns. This is so write data writes the column as a formula.
 dv_year <- dv_year %>% mutate(across(.cols = 3:ncol(.), .fns = formula_add))
@@ -90,7 +89,6 @@ dv_hard_code_qtr <- tibble(Year = rep(c(2009, 2010), each = 4),
                        Nmo_app = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!O{dv_hard_code_qtr_seq},"[x]")'),
                        Oo_app = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!P{dv_hard_code_qtr_seq},"[x]")'),
                        Appl_total = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!Q{dv_hard_code_qtr_seq},"[x]")'),
-                       App_made = '[x]',
                        Case_start = '[x]',
                        blank1 = NA,
                        Nmo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",Table_15_source!T{dv_hard_code_qtr_seq},"[x]")'),
@@ -134,10 +132,10 @@ dv_qtr <- tibble(Year = current_dv_years,
                   
                   Appl_total = glue('C{dv_qtr_row_seq}+D{dv_qtr_row_seq}'),
                   
-                  App_made = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_qtr_row_seq}\\
-                                    ,Table_15_source!$D:$D,"Application events"\\
-                                    ,Table_15_source!$B:$B,MID($B{dv_qtr_row_seq},2,1))\\
-                                    ,"[x]")'),
+                  # App_made = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_qtr_row_seq}\\
+                  #                   ,Table_15_source!$D:$D,"Application events"\\
+                  #                   ,Table_15_source!$B:$B,MID($B{dv_qtr_row_seq},2,1))\\
+                  #                   ,"[x]")'),
                   
                   Case_start = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_qtr_row_seq}\\
                                       ,Table_15_source!$D:$D,"Cases started"\\
@@ -146,23 +144,23 @@ dv_qtr <- tibble(Year = current_dv_years,
                  blank1 = NA,
                   
                   Nmo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_qtr_row_seq}\\
-                                    ,Table_15_source!$D:$D,$I$8,Table_15_source!$E:$E,I$9\\
+                                    ,Table_15_source!$D:$D,$H$8,Table_15_source!$E:$E,H$9\\
                                     ,Table_15_source!$B:$B,MID($B{dv_qtr_row_seq},2,1))\\
                                     ,SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_qtr_row_seq}\\
-                                    ,Table_15_source!$D:$D,$I$8,Table_15_source!$E:$E,I$9,Table_15_source!$F:$F,${t16_list_letter}${t16_list_row}\\
+                                    ,Table_15_source!$D:$D,$H$8,Table_15_source!$E:$E,H$9,Table_15_source!$F:$F,${t16_list_letter}${t16_list_row}\\
                                     ,Table_15_source!$B:$B,MID($B{dv_qtr_row_seq},2,1)))'),
                   
                   Oo_ords = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_qtr_row_seq}\\
-                                   ,Table_15_source!$D:$D,$I$8,Table_15_source!$E:$E,J$9\\
+                                   ,Table_15_source!$D:$D,$H$8,Table_15_source!$E:$E,I$9\\
                                    ,Table_15_source!$B:$B,MID($B{dv_qtr_row_seq},2,1))\\
                                    ,SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_qtr_row_seq}\\
-                                   ,Table_15_source!$D:$D,$I$8,Table_15_source!$E:$E,J$9,Table_15_source!$F:$F,${t16_list_letter}${t16_list_row}\\
+                                   ,Table_15_source!$D:$D,$H$8,Table_15_source!$E:$E,I$9,Table_15_source!$F:$F,${t16_list_letter}${t16_list_row}\\
                                    ,Table_15_source!$B:$B,MID($B{dv_qtr_row_seq},2,1)))'),
                   
-                  Ords_total = glue('I{dv_qtr_row_seq}+J{dv_qtr_row_seq}'),
+                  Ords_total = glue('H{dv_qtr_row_seq}+I{dv_qtr_row_seq}'),
                   
                   Case_close = glue('IF(${t16_list_letter}${t16_list_row}="All",SUMIFS(Table_15_source!$H:$H,Table_15_source!$A:$A,$A{dv_qtr_row_seq}\\
-                                      ,Table_15_source!$D:$D,LEFT(L$8, LEN(L$8)-1)\\
+                                      ,Table_15_source!$D:$D,LEFT(K$8, LEN(K$8)-1)\\
                                       ,Table_15_source!$B:$B,MID($B{dv_qtr_row_seq},2,1))\\
                                       ,"[x]")'))
 

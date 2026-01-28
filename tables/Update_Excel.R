@@ -88,14 +88,14 @@ na_adder(wb = template,
          sheet = 'Table_1',
          value = "[x]",
          cols = na_cols_fmpo_fgm,
-         lengths = c(3, 9, 3, 9),
+         lengths = rep(12, length(na_cols_fmpo_fgm)),
          start_row = t1_start)
 
 na_adder(wb = template,
          sheet = 'Table_1',
          value = "[x]",
-         cols = c(9, 19),
-         lengths = c(18, 18),
+         cols = c(8, 9, 18, 19),
+         lengths = c(28, 28, 28, 28),
          start_row = t1_start + nrow(t1_reg_year))
 
 #Temporary Data Quality Issues blocked
@@ -207,6 +207,38 @@ write_formatted_table(workbook = template,
 #          cols = 9,
 #          lengths = nrow(t2_reg_qtr) - 44,
 #          start_row = t2_start + nrow(t2_reg_year) + 44)
+
+####################################################################
+#Public Law Open Caseload
+#Table 2b
+
+####################################################################
+# Load the data
+source(paste0(path_to_project, "Regular_Tables/table2b_reg.R"))
+
+openxlsx::writeData(wb = template,
+                    sheet = 'Table_2b',
+                    x = timeperiod2b,
+                    startRow = 3,
+                    colNames = F)
+
+# setting start row and note heights
+t2b_start <- 7
+t2b_note_heights <- rep(14.3, length(notes2b))
+
+t2b_note_adjust <- note_adjuster(notes = c(1, 2, 3), table = "2b")
+
+t2b_note_heights[t2b_note_adjust] = c(21.7, 46, 32.7)
+
+# writing the data and notes
+write_formatted_table(workbook = template, 
+                      sheet_name = 'Table_2b', 
+                      tables = list(t2b_reg_year, t2b_reg_qtr), 
+                      notes = notes2b, 
+                      starting_row = t2b_start, 
+                      quarterly_format = c(2),
+                      note_row_heights = t2b_note_heights)
+
 
 ####################################################################
 #Children Act Individual children
@@ -635,42 +667,10 @@ openxlsx::writeData(wb = template,
 t17_start <- 8
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_16', 
-                      tables = list(t17_reg_year, t17_reg_qtr_a, t17_reg_qtr_b), 
+                      tables = list(t17_reg_year, t17_reg_qtr), 
                       notes = notes17, 
                       starting_row = t17_start, 
-                      quarterly_format = c(2, 3))
-
-# adding not available entries for this table. This adds [x] for the years and quarters without a full break down of the data.
-fmpo_dash_columns <- c(3, 4, 7, 8, 9, 10)
-na_adder(wb = template,
-         sheet = 'Table_16',
-         value = "[x]",
-         cols = fmpo_dash_columns,
-         lengths = rep(2, length(fmpo_dash_columns)),
-         start_row = t17_start)
-
-na_adder(wb = template,
-         sheet = 'Table_16',
-         value = "[x]",
-         cols = fmpo_dash_columns,
-         lengths = rep(5, length(fmpo_dash_columns)),
-         start_row = t17_start + nrow(t17_reg_year))
-
-# adds [x] for FMPO with POA from 2014 Q2 to the current year/quarter - as this data is no longer available - partial year data for 2014 needs to be included.
-fmpo_dot_columns <- c(14, 15)
-na_adder(wb = template,
-         sheet = 'Table_16',
-         value = "[x]",
-         cols = fmpo_dot_columns,
-         lengths = rep(annual_year - 2014, length(fmpo_dot_columns)),
-         start_row = t17_start + 7)
-
-na_adder(wb = template,
-         sheet = 'Table_16',
-         value = "[x]",
-         cols = fmpo_dot_columns,
-         lengths = rep(nrow(t17_reg_qtr_all) - 23, length(fmpo_dot_columns)),
-         start_row = t17_start + nrow(t17_reg_year) + 23)
+                      quarterly_format = c(2))
 
 ####################################################################
 #Female Genital Mutilation Protection Orders
@@ -686,16 +686,15 @@ openxlsx::writeData(wb = template,
                     colNames = F)
 
 t18_start <- 8
-t18_row_heights <- rep(15, length(notes18))
-t18_note_adjust <- note_adjuster(notes = c(5, 9), table = 18)
-t18_row_heights[t18_note_adjust] <- c(24.75, 24.75)
+# t18_row_heights <- rep(15, length(notes18))
+# t18_note_adjust <- note_adjuster(notes = c(5, 9), table = 18)
+# t18_row_heights[t18_note_adjust] <- c(24.75, 24.75)
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_17', 
-                      tables = list(t18_reg_year, t18_reg_qtr_a, t18_reg_qtr_b), 
+                      tables = list(t18_reg_year, t18_reg_qtr), 
                       notes = notes18, 
                       starting_row = t18_start, 
-                      quarterly_format = c(2, 3),
-                      note_row_heights = t18_row_heights)
+                      quarterly_format = c(2))
 
 
 ####################################################################

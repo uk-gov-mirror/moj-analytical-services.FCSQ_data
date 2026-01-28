@@ -93,7 +93,7 @@ make_reg_notes <- function(notes, source, revision){
  else{
    notes <- c("Source:",
               glue(source),
-              glue("R- {revision}"),
+              glue("[r] - {revision}"),
               "",
               "Notes:",
               glue("{seq_along(notes)}) {notes}"))
@@ -470,12 +470,12 @@ formula_add <- function(col){
 
 # Formatting Functions ##########################
 #Creates a style to separate thousands
-comma_formatter <- function(wb, sheet, data, cols){
+comma_formatter <- function(wb, sheet, data, cols, rows){
   comma_style <- openxlsx::createStyle(numFmt = 'COMMA')
   openxlsx::addStyle(wb = wb,
                      sheet = sheet,
                      style = comma_style,
-                     rows = seq(nrow(data)) + 5,
+                     rows = seq(nrow(data)) + rows - 1,
                      cols = cols,
                      gridExpand = TRUE,
                      stack = TRUE)
@@ -483,11 +483,11 @@ comma_formatter <- function(wb, sheet, data, cols){
 }
 
 # A more generic style formatter than the comma formatter
-style_formatter <- function(wb, sheet, data, cols, style){
+style_formatter <- function(wb, sheet, data, cols, style, rows){
   openxlsx::addStyle(wb = wb,
                      sheet = sheet,
                      style = style,
-                     rows = seq(nrow(data)) + 5,
+                     rows = seq(nrow(data)) + rows - 1,
                      cols = cols,
                      gridExpand = TRUE,
                      stack = TRUE)

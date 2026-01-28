@@ -26,13 +26,11 @@ t1_accessible <- t1_accessible %>% add_col_notes(table_num = 1, col_nums = t1_co
   ))
 
 # Table 2
-title_note_t2 <- glue('[note {note_lookup_selector(note_frame_list, 2, "01")}][note {note_lookup_selector(note_frame_list, 2, "01")}][note {note_lookup_selector(note_frame_list, 2, "01")}]')
-t2_col_change <- c(4, 5, 7, 8, 9, 10)
+title_note_t2 <- ''
+t2_col_change <- c(4, 6, 7, 8)
 new_t2_cols <- c(glue('Individual children involved in Applications\n[note {note_lookup_selector(note_frame_list, 2, "04")}, {note_lookup_selector(note_frame_list, 2, "05")}]'),
-  glue('Applications made\n[note {note_lookup_selector(note_frame_list, 2, "06")}, {note_lookup_selector(note_frame_list, 2, "07")}]'),
   glue('Cases starting\n[note {note_lookup_selector(note_frame_list, 2, "08")}]'),
   glue('Orders made\n[note {note_lookup_selector(note_frame_list, 2, "09")}]'),
-  glue('Disposals made\n[note {note_lookup_selector(note_frame_list, 2, "06")}, {note_lookup_selector(note_frame_list, 2, "09")}, {note_lookup_selector(note_frame_list, 2, "10")}]'),
   glue('Cases disposed\n[note {note_lookup_selector(note_frame_list, 2, "08")}, {note_lookup_selector(note_frame_list, 2, "11")}]')
   
 )
@@ -41,6 +39,15 @@ t2_accessible <- t2_accessible %>% add_col_notes(table_num = 2, col_nums = t2_co
   mutate(Notes = case_when(`Category` == 'Private law' ~ glue('[note {note_lookup_selector(note_frame_list, 2, "03")}]'
   )
   ))
+
+# Table 2b
+title_note_t2b <- glue('[notes {note_lookup_selector(note_frame_list, "2b", "01")}, {note_lookup_selector(note_frame_list, "2b", "02")}, {note_lookup_selector(note_frame_list, "2b", "03")}, {note_lookup_selector(note_frame_list, "2b", "04")}]')
+
+t2b_col_change <- c(3)
+new_t2b_cols <- c(glue('Total open caseload\n[note {note_lookup_selector(note_frame_list, "2b", "01")}, {note_lookup_selector(note_frame_list, "2b", "02")}]')
+)
+
+t2b_accessible <- t2b_accessible %>% add_col_notes(table_num = "2b", col_nums = t2b_col_change, new_cols = new_t2b_cols)
 
 # Table 3
 title_note_t3 <- glue('[note {note_lookup_selector(note_frame_list, 3, "01")}, {note_lookup_selector(note_frame_list, 3, "02")}]')
@@ -176,7 +183,7 @@ new_t10_cols <- c(glue('Both Applicant and Respondent - Number of Disposals\n[no
 t10_accessible <- t10_accessible %>% add_col_notes(table_num = 10, col_nums = t10_col_change, new_cols = new_t10_cols) %>% 
   mutate(Notes = case_when(`Category` == 'Adoption' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "02")}]'),
                            `Category` == 'Domestic Violence' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "13")}]'),
-                           `Category` == 'Financial Remedy' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "13")}, {note_lookup_selector(note_frame_list, 10, "14")}]'),
+                           `Category` == 'Financial Remedy' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "13")}'),
                            `Category` == 'Old Divorce (incl. annulment and FR)' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "03")}, {note_lookup_selector(note_frame_list, 10, "08")}, {note_lookup_selector(note_frame_list, 10, "11")}, {note_lookup_selector(note_frame_list, 10, "15")}, {note_lookup_selector(note_frame_list, 10, "13")}]'),
                            `Category` == 'Public Law' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "09")}]')
   ))
@@ -206,8 +213,8 @@ new_t11_cols <- c(glue('Applicants - unrepresented parties\n[note {note_lookup_s
 
 t11_accessible <- t11_accessible %>% add_col_notes(table_num = 11, col_nums = t11_col_change, new_cols = new_t11_cols) %>% 
   mutate(Notes = case_when(`Category` == 'Adoption' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "04")}]'),
-                           `Category` == 'Divorce (incl. FR)' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "05")}, {note_lookup_selector(note_frame_list, 11, "13")}, {note_lookup_selector(note_frame_list, 11, "16")}, {note_lookup_selector(note_frame_list, 11, "18")}]'),
-                           `Category` == 'Financial Remedy' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "06")}, {note_lookup_selector(note_frame_list, 11, "07")}, {note_lookup_selector(note_frame_list, 11, "08")}, {note_lookup_selector(note_frame_list, 11, "18")}]'),
+                           `Category` == 'Divorce (incl. FR)' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "05")}, {note_lookup_selector(note_frame_list, 11, "13")}, {note_lookup_selector(note_frame_list, 11, "16")}'),
+                           `Category` == 'Financial Remedy' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "06")}, {note_lookup_selector(note_frame_list, 11, "07")}, {note_lookup_selector(note_frame_list, 11, "08")}'),
                            `Category` == 'Public Law' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "09")}]')
   ))
 
@@ -265,7 +272,7 @@ t15_accessible <- t15_accessible %>% add_col_notes(table_num = 15, col_nums = t1
 
 # Table 16
 title_note_t16 <- glue('[note {note_lookup_selector(note_frame_list, 16, "05")}, {note_lookup_selector(note_frame_list, 16, "06")}]')
-t16_col_change <- c(4, 5, 6, 12)
+t16_col_change <- c(4, 5, 6, 11)
 new_t16_cols <- c(glue('Non-Molestation Orders applied for\n[note {note_lookup_selector(note_frame_list, 16, "03")}]'),
                   glue('Occupation Orders applied for\n[note {note_lookup_selector(note_frame_list, 16, "03")}]'),
                   glue('Total Orders applied for\n[note {note_lookup_selector(note_frame_list, 16, "03")}]'),
@@ -276,42 +283,26 @@ new_t16_cols <- c(glue('Non-Molestation Orders applied for\n[note {note_lookup_s
 t16_accessible <- t16_accessible %>% add_col_notes(table_num = 16, col_nums = t16_col_change, new_cols = new_t16_cols)
 
 # Table 17
-title_note_t17 <- glue('[note {note_lookup_selector(note_frame_list, 17, "01")}, {note_lookup_selector(note_frame_list, 17, "16")}]')
-t17_col_change <- c(1, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 17)
-new_t17_cols <- c(glue('Year\n[note {note_lookup_selector(note_frame_list, 17, "17")}]'),
-                  glue('Applications: Age of person to be protected - 17 and under\n[note {note_lookup_selector(note_frame_list, 17, "03")}]'),
-                  glue('Applications: Age of person to be protected - Over 17\n[note {note_lookup_selector(note_frame_list, 17, "03")}]'),
-                  glue('Applications: Age of person to be protected - Unknown\n[note {note_lookup_selector(note_frame_list, 17, "03")}]'),
-                  glue('Applications: Applicant type - Person to be protected\n[note {note_lookup_selector(note_frame_list, 17, "04")}, {note_lookup_selector(note_frame_list, 17, "05")}]'),
-                  glue('Applications: Applicant type - Relevant 3rd party\n[note {note_lookup_selector(note_frame_list, 17, "04")}, {note_lookup_selector(note_frame_list, 17, "06")}]'),
-                  glue('Applications: Applicant type - Other 3rd party\n[note {note_lookup_selector(note_frame_list, 17, "04")}], {note_lookup_selector(note_frame_list, 17, "07")}]'),
-                  glue('Applications: Applicant type - Other\n[note {note_lookup_selector(note_frame_list, 17, "04")}]'),
-                  glue('Total cases started\n[note {note_lookup_selector(note_frame_list, 17, "08")}]'),
-                  glue('Disposals: Orders made with power of arrest attached\n[note {note_lookup_selector(note_frame_list, 17, "09")}, {note_lookup_selector(note_frame_list, 17, "10")}]'),
-                  glue('Disposals: Orders made without power of arrest attached\n[note {note_lookup_selector(note_frame_list, 17, "09")}, {note_lookup_selector(note_frame_list, 17, "10")}]'),
-                  glue('Disposals: Total orders made\n[note {note_lookup_selector(note_frame_list, 17, "09")}]'),
-                  glue('Disposals: Other disposals\n[note {note_lookup_selector(note_frame_list, 17, "11")}]'),
-                  glue('Total cases concluded\n[note {note_lookup_selector(note_frame_list, 17, "12")}, {note_lookup_selector(note_frame_list, 17, "13")}]')
+title_note_t17 <- glue('[note {note_lookup_selector(note_frame_list, 17, "01")}')
+t17_col_change <- c(4, 6)
+new_t17_cols <- c(
+                  glue('Total cases started\n[note {note_lookup_selector(note_frame_list, 17, "02")}]'),
+                  glue('Total cases concluded\n[note {note_lookup_selector(note_frame_list, 17, "04")}, {note_lookup_selector(note_frame_list, 17, "05")}]')
                   
 )
 
-t17_accessible <- t17_accessible %>% 
-  mutate(Notes = case_when(Year == 2008 & Quarter == 'Q4' ~ glue('[note {note_lookup_selector(note_frame_list, 17, "01")}]'))) %>% 
+t17_accessible <- t17_accessible %>%
   add_col_notes(table_num = 17, col_nums = t17_col_change, new_cols = new_t17_cols)
   
 
 
 # Table 18
-title_note_t18 <- glue('[note {note_lookup_selector(note_frame_list, 18, "01")}, {note_lookup_selector(note_frame_list, 18, "11")}]')
-t18_col_change <- c(1, 6, 7, 8, 10, 11, 12, 14)
-new_t18_cols <- c(glue('Year\n[note {note_lookup_selector(note_frame_list, 18, "01")}]'),
-                  glue('Applications: Applicant type - Person to be protected\n[note {note_lookup_selector(note_frame_list, 18, "02")}]'),
-                  glue('Applications: Applicant type - Relevant 3rd party\n[note {note_lookup_selector(note_frame_list, 18, "03")}]'),
-                  glue('Applications: Applicant type - Other 3rd party\n[note {note_lookup_selector(note_frame_list, 18, "04")}]'),
-                  glue('Total cases started\n[note {note_lookup_selector(note_frame_list, 18, "05")}]'),
-                  glue('Disposals: Total FGMPO orders made\n[note {note_lookup_selector(note_frame_list, 18, "06")}]'),
-                  glue('Disposals: Other disposals\n[note {note_lookup_selector(note_frame_list, 18, "07")}]'),
-                  glue('Total cases concluded\n[note {note_lookup_selector(note_frame_list, 18, "08")}, {note_lookup_selector(note_frame_list, 18, "09")}]')
+title_note_t18 <- glue('[note {note_lookup_selector(note_frame_list, 18, "01")}')
+t18_col_change <- c(4, 6)
+new_t18_cols <- c(
+  glue('Total cases started\n[note {note_lookup_selector(note_frame_list, 17, "02")}]'),
+  glue('Total cases concluded\n[note {note_lookup_selector(note_frame_list, 17, "04")}, {note_lookup_selector(note_frame_list, 17, "05")}]')
+  
 )
 
 t18_accessible <- t18_accessible %>% add_col_notes(table_num = 18, col_nums = t18_col_change, new_cols = new_t18_cols)
@@ -469,6 +460,24 @@ t25_accessible <- t25_accessible %>% add_col_notes(table_num = 25, col_nums = t2
                            )
          )
 
+# Table 26
+title_note_t26 <- glue('[note {note_lookup_selector(note_frame_list, 26, "01")}]')
+
+t26_col_change <- c(4,5,6,7,11,12,13,14)
+
+new_t26_cols <- c(glue('Digital or Paper\n[note {note_lookup_selector(note_frame_list, 26, "02")}'),
+                  glue('Total Open Caseload\n[note {note_lookup_selector(note_frame_list, 26, "03")}, {note_lookup_selector(note_frame_list, 26, "04")}]'),
+                  glue('Caseload type: Cases that are stopped, or new cases where HMCTS is waiting for documentation\n[note {note_lookup_selector(note_frame_list, 26, "05")}]'),
+                  glue('Caseload type: The remaining caseload, which is workable\n[note {note_lookup_selector(note_frame_list, 26, "06")}]'),
+                  glue('Age of open case: up to but not including 6 months old \n[note {note_lookup_selector(note_frame_list, 26, "07")}]'),
+                  glue('Age of open case: 6 months up to but not including 12 months old\n[note {note_lookup_selector(note_frame_list, 26, "07")}]'),
+                  glue('Age of open case: 12 months up to but not including 24 months old\n[note {note_lookup_selector(note_frame_list, 26, "07")}]'),
+                  glue('Age of open case: 24 months and older\n[note {note_lookup_selector(note_frame_list, 26, "07")}]')
+)
+
+t26_accessible <- t26_accessible %>% add_col_notes(table_num = 26, col_nums = t26_col_change, new_cols = new_t26_cols)
+
+
 # Removing the lookup column for the final table. Also editing notes to replace with symbols. Repeated for clarity
 notes_all <- notes_import %>% select(!c(Lookup, R_Table)) %>% 
   mutate(`Note text` = str_replace(`Note text`, "'-'", "'[z]'")) %>% 
@@ -480,7 +489,7 @@ notes_all <- notes_import %>% select(!c(Lookup, R_Table)) %>%
 
 
 # Gathering all the title notes
-title_notes <- list(title_note_t1, title_note_t2, title_note_t3, title_note_t3, title_note_t4, title_note_t4, title_note_t5,
+title_notes <- list(title_note_t1, title_note_t2, title_note_t2b, title_note_t3, title_note_t3, title_note_t4, title_note_t4, title_note_t5,
                     title_note_t6, title_note_t7, title_note_t8, title_note_t9, title_note_t10, title_note_t10b, title_note_t11, title_note_t12, title_note_t12b, 
                     title_note_t13, title_note_t15, title_note_t16, title_note_t17, title_note_t18, title_note_t19,
                     title_note_t20, title_note_t21, title_note_t22, title_note_t22a, title_note_t23, title_note_t24, title_note_t25)
