@@ -1,26 +1,18 @@
 # Accessible Tables 
 
-
-# A cover page, with subheaded sections of information
-# cover_df <- tribble(
-#   ~"Subsection title", ~"Subsection body",
-#   "Description", "Statistics on the types and volume of cases that have passed through the Family Court in an accessible format",
-#   "Data issues to note", "Please refer to the 'Data Quality issues' section of the accompanying bulletin for further details",
-#   "Format", "A set of tables, all in an accessible format. Each tab contains only one table each. The data for what is Tables 3 and 4 in the regular tables contains two separate counts so are split into Tables 3a, 3b, 4a and 4b respectively",
-#   "Publication dates", glue("This data was originally published at 9:30am on {pub_date}. The next publication will be published at 9:30 am on {next_pub_date}."),
-#   "Contact details", "Carly Gray\nHead of Access to Justice Data and Statistics\nPhone Number: 0778 427 5495",
-#   "Statistical Contact Email", ""
-# )
-
 cover_df <- list(
   "Description" = c("Statistics on the types and volume of cases that have passed through the Family Court in an accessible format"),
-  "Data issues to note" = c("Please refer to the 'Data Quality issues' section of the accompanying bulletin for further details"),
+  "Data issues to note" = c("Public law data issues: As a result of Reform for Family Public Law, there are data issues that affect a number of data series (across Tables 2, 4 and 7).\n 
+Private law/Domestic Violence data: Private law/domestic violence remedy figures have been revised following work to amalgamate historical FamilyMan data and new Core Case Data following HMCTS Reform. There may be small differences with figures published previously as a result of this change. Several data series have been paused and will be reinstated as soon as possible (T3, T7 and T11)\n
+Divorce data: Hearing data is not available from Q2 2022 in Tables 11 and 13 when the new law was introduced.\n
+Court of Protection data: Following the transition to a new data system in July 2024,it is not recommended that comparisons to data prior to this time be made due to improved recording practices and several changes to the categorisations published."),
+  
   "Notes about these tables" = c("- Figures in these tables may differ from those published previously, as the data are sourced from live administrative systems. Minor revisions may appear in earlier years, while more recent quarters are more likely to show larger changes.",
                                  
                                  "- A series of CSV files are published alongside these tables. For detailed information about their contents, please refer to the *'Family Court CSV'* zip file, which includes a guide and the accompanying datasets. This file can be downloaded from the publication page."),
   "Format" = c("A set of tables, all in an accessible format. Each tab contains only one table each. The data for what is Tables 3 and 4 in the regular tables contains two separate counts so are split into Tables 3a, 3b, 4a and 4b respectively"),
   "Publication dates" = c(glue("This data was originally published at 9:30am on {pub_date}. The next publication will be published at 9:30 am on {next_pub_date}.")),
-  "Contact details" = c("Carly Gray\nHead of Access to Justice Data and Statistics\nPhone Number: 0778 427 5495"),
+  "Contact details" = c("Sarah Steadman\nHead of Family Court Statistics\nPhone Number: 07967 592428"),
   "Statistical Contact Email" = "")
   
 
@@ -130,7 +122,7 @@ custom_rows = list(
   NA_character_,
   NA_character_,
   NA_character_,
-  "Data Quality Notice: Forced marriage/FGM protection order data: The data source for these tables (Table 1, 16 and 17) is incomplete and so please use the data with caution. Please refer to the 'Data Quality issues' section of the accompanying bulletin for further details.",
+  NA_character_,
   "Data Quality Notice: Public law data: Data quality checks carried out during migration from FamilyMan to CCD has revealed an error in the order volumes in the old system, these have now been corrected therefore some orders may have lower volumes compared to those in previous publications. Please treat figures from earlier in the series with caution.",
   NA_character_,
   NA_character_,
@@ -142,7 +134,7 @@ custom_rows = list(
   "Data Quality Notice: Public law data issues: Data quality checks carried out during migration from FamilyMan to CCD have shown that some cases in FamilyMan were mistakenly being entered as high court cases. This has now been corrected in CCD therefore the number of high court cases may be lower compared to the previously reported volumes. Please treat older figures with caution.",
   NA_character_,
   NA_character_,
-  "Data Quality Notice: Financial remedy data: Timeliness data is currently not available in Table 10. Please refer to the 'Data Quality issues' section of the accompanying bulletin for further details.",
+  NA_character_,
   NA_character_,
   "Data Quality Notice: Divorce data: Hearing data is not available from Q2 2022 in Tables 11 and 13 when the new law was introduced. Please refer to the 'Data Quality issues' section of the accompanying bulletin for further details.",
   "Notice: Please note that the Divorce, Dissolution and Separation Act 2020 introduced a minimum period of 20 weeks between the start of proceedings and application for conditional order, which will impact all timeliness measures.",
@@ -154,8 +146,8 @@ custom_rows = list(
   NA_character_,
   NA_character_,
   NA_character_,
-  "Notice: Court of Protection data: Following the transition to a new data system in July 2024,it is not recommended that comparisons to data prior to this time be made due to improved recording practices and several changes to the categorisations published.",
-  "Notice: Court of Protection data: Following the transition to a new data system in July 2024,it is not recommended that comparisons to data prior to this time be made due to improved recording practices and several changes to the categorisations published.",
+  "Notice: Court of Protection data: Following the transition to a new data system in July 2024, it is not recommended that comparisons to data prior to this time be made due to improved recording practices and several changes to the categorisations published.",
+  "Notice: Court of Protection data: Following the transition to a new data system in July 2024, it is not recommended that comparisons to data prior to this time be made due to improved recording practices and several changes to the categorisations published.",
   NA_character_,
   NA_character_,
   NA_character_,
