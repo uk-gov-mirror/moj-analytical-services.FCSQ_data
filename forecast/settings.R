@@ -1,3 +1,6 @@
+# This is called by the main model. Not all the variables are currently used but the c_fc_period and c_fc_upto_period are the most
+# important in setting up what period yoy want to forecast to
+
 ##### Variable settings
 
 #### Forecast settings ####

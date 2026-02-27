@@ -1,3 +1,7 @@
+# This file contains the model and spreadsheet generation. It takes the source code for Domestic Violence 
+# and then fits and evaluates several different models to it.
+# File should be uploaded to the forecast folder
+
 # Load in source files
 source(paste0(path_to_forecast,'settings.R'))
 source(paste0(path_to_forecast,'fpp3_functions.R'))
