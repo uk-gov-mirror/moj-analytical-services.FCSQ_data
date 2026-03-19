@@ -52,7 +52,7 @@ openxlsx::writeData(wb = template,
                     colNames = F)
 
 # the start row of the data
-t1_start <- 9
+t1_start <- 8
 
 # Adjusting row height for notes.
 t1_note_heights <- rep(14.3, length(notes1))
@@ -302,7 +302,7 @@ write_formatted_table(workbook = template,
 ####################################################################
 # Loads and writes the data
 source(paste0(path_to_project, "Regular_Tables/table7_reg.R"))
-t7_start <- 8
+t7_start <- 10
 
 t7_note_heights <- rep(14.3, length(notes7))
 t7_note_adjust <- note_adjuster(notes = c(1), table = 7)
@@ -407,7 +407,7 @@ write_formatted_table(workbook = template,
 ####################################################################
 # Loads and writes the data
 source(paste0(path_to_project, "Regular_Tables/table9_reg.R"))
-t9_start <- 6
+t9_start <- 8
 
 t9_row_heights <- rep(15, length(notes9))
 t9_note_adjust <- note_adjuster(notes = c(1, 2, 3), table = 9)
