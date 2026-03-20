@@ -911,7 +911,7 @@ openxlsx::writeData(wb = template,
                     colNames = F)
 
 # data
-t22a_start <- 9
+t22a_start <- 8
 t22a_row_heights <- rep(15, length(notes22a))
 t22a_note_adjust <- note_adjuster(notes = c(3), table = '22a')
 t22a_row_heights[t22a_note_adjust] <- c(22.9)
