@@ -52,7 +52,7 @@ openxlsx::writeData(wb = template,
                     colNames = F)
 
 # the start row of the data
-t1_start <- 8
+t1_start <- 7
 
 # Adjusting row height for notes.
 t1_note_heights <- rep(14.3, length(notes1))
