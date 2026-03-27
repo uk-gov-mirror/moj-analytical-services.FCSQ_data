@@ -20,7 +20,7 @@ if(pub_quarter=="1"){
 
 titleindex <- paste0("Court of Protection Tables, ", pub_months, " ", pub_year)
 
-timeperiod_col <- data.frame(c(paste0("2024 (Jul-Sep) - ", pub_year, " (", pub_months_short, ")"),
+coptimeperiod_col <- data.frame(c(paste0("2024 (Jul-Sep) - ", pub_year, " (", pub_months_short, ")"),
                                paste0("2024 (Jul-Sep) - ", pub_year, " (", pub_months_short, ")"),
                                paste0("2024 (Jul-Sep) - ", pub_year, " (", pub_months_short, ")"),
                                paste0("2024 (Jul-Sep) - ", pub_year, " (", pub_months_short, ")")))
@@ -30,12 +30,12 @@ publish_dates <- data.frame(c(paste0("Published ", pub_date), paste0("Next updat
 # Output ##########################################################################################
 
 # title
-openxlsx::writeData(wb = template,
+openxlsx::writeData(wb = cop_template,
                     sheet = 'Index',
                     x = titleindex,
                     startRow = 1,
                     colNames = F)
-openxlsx::addStyle(wb = template,
+openxlsx::addStyle(wb = cop_template,
                    sheet = 'Index',
                    style = openxlsx::createStyle(textDecoration = "bold"),
                    rows = 1,
@@ -44,16 +44,16 @@ openxlsx::addStyle(wb = template,
                    gridExpand = T)
 
 # time period
-openxlsx::writeData(wb = template,
+openxlsx::writeData(wb = cop_template,
                     sheet = 'Index',
-                    x = timeperiod_col,
-                    startRow = 7,
+                    x = coptimeperiod_col,
+                    startRow = 6,
                     startCol = 4,
                     colNames = F)
 
 # publishing dates
-openxlsx::writeData(wb = template,
+openxlsx::writeData(wb = cop_template,
                     sheet = 'Index',
                     x = publish_dates,
-                    startRow = 52,
+                    startRow = 26,
                     colNames = F)

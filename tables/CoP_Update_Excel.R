@@ -10,9 +10,8 @@ options(dplyr.summarise.inform = FALSE)
 
 # Downloads the template from the s3 bucket. This will be filled in with data
 Rs3tools::download_file_from_s3(paste0(csv_folder, "CoP Annex template", " ", pub_year, " Q", pub_quarter, ".xlsx"), "tables/CoP Annex Template.xlsx", overwrite = TRUE)
-template <- openxlsx::loadWorkbook(file=paste0(path_to_project, "CoP Annex Template.xlsx"))
+cop_template <- openxlsx::loadWorkbook(file=paste0(path_to_project, "CoP Annex Template.xlsx"))
 
-#template <- openxlsx::loadWorkbook(file=paste0(path_to_project, "My template.xlsx"))
 
 # Editing #########################################################################################
 # data is used for source data where needed for tables with drop downs
@@ -26,55 +25,147 @@ source(paste0(path_to_project, "footnotes.R"))
 
 #Formula tables. Formulas are added in the sheet as well using write formula.
 
+#Table 1
+
+####################################################################
+# Loading the data source
+source(paste0(path_to_project, "Regular_Tables/CoP_table1_reg.R"))
+openxlsx::writeData(wb = cop_template,
+                    sheet = 'Table_1',
+                    x = coptimeperiod,
+                    startRow = 3,
+                    colNames = F)
+
+# Adjusting row height for notes.
+t2_note_heights <- rep(14.3, length(notes1))
+
+
+
+t2_note_adjust <- note_adjuster(notes = c(1), table = 1)
+t2_note_heights[t1_note_adjust] = c(25)
+
+# Writing the data and notes into the template
+write_formatted_table(workbook = cop_template, 
+                      sheet_name = 'Table_1', 
+                      tables = list(cop_t1_year_final, cop_t1_qtr_final), 
+                      notes = notes2, 
+                      starting_row = cop_t1_start, 
+                      quarterly_format = c(2),
+                      note_row_heights = t2_note_heights)
+
+####################################################################
+
+#Table 3
+
+####################################################################
+source(paste0(path_to_project, "Regular_Tables/CoP_table3_reg.R"))
+openxlsx::writeData(wb = cop_template,
+                    sheet = 'Table_3',
+                    x = coptimeperiod,
+                    startRow = 3,
+                    colNames = F)
+
+# Adjusting row height for notes.
+t2_note_heights <- rep(14.3, length(notes1))
+
+
+
+t2_note_adjust <- note_adjuster(notes = c(1), table = 1)
+t2_note_heights[t1_note_adjust] = c(25)
+
+# Writing the data and notes into the template
+write_formatted_table(workbook = cop_template, 
+                      sheet_name = 'Table_3', 
+                      tables = list(cop_t3_year_final, cop_t3_qtr_final), 
+                      notes = notes2, 
+                      starting_row = cop_t3_start, 
+                      quarterly_format = c(2),
+                      note_row_heights = t2_note_heights)
+
+
+####################################################################
 
 # Now data frames for the non formula tables are added into the excel workbook.
 # Any not applicable and suppressed values are also added here.
 # tables
 #None Formula Tables - These tables don't contain formulas so the scripts just create the data frames containing the data
 ####################################################################
-#Summary Tables
-#Table 1
+
+#Table 2
 
 ####################################################################
 # Loading the data source
-source(paste0(path_to_project, "Regular_Tables/table1_reg.R"))
+source(paste0(path_to_project, "Regular_Tables/CoP_table2_reg.R"))
 
 # Writing the time period
-openxlsx::writeData(wb = template,
-                    sheet = 'Table_1',
-                    x = timeperiod1,
+openxlsx::writeData(wb = cop_template,
+                    sheet = 'Table_2',
+                    x = coptimeperiod,
                     startRow = 3,
                     colNames = F)
 
 # the start row of the data
-t1_start <- 9
+cop_t2_start <- 6
 
 # Adjusting row height for notes.
-t1_note_heights <- rep(14.3, length(notes1))
+t2_note_heights <- rep(14.3, length(notes1))
 
 
 
-t1_note_adjust <- note_adjuster(notes = c(1), table = 1)
-t1_note_heights[t1_note_adjust] = c(25)
+t2_note_adjust <- note_adjuster(notes = c(1), table = 1)
+t2_note_heights[t1_note_adjust] = c(25)
 
 # Writing the data and notes into the template
-write_formatted_table(workbook = template, 
-                      sheet_name = 'Table_1', 
-                      tables = list(t1_reg_year, t1_reg_qtr), 
-                      notes = notes1, 
-                      starting_row = t1_start, 
+write_formatted_table(workbook = cop_template, 
+                      sheet_name = 'Table_2', 
+                      tables = list(cop_t2_final), 
+                      notes = notes2, 
+                      starting_row = cop_t2_start, 
                       quarterly_format = c(2),
-                      note_row_heights = t1_note_heights)
+                      note_row_heights = t2_note_heights)
+
+############################################################################
+
+#Table 4
+
+############################################################################
+# Loading the data source
+source(paste0(path_to_project, "Regular_Tables/CoP_table4_reg.R"))
+
+# Writing the time period
+openxlsx::writeData(wb = cop_template,
+                    sheet = 'Table_4',
+                    x = coptimeperiod,
+                    startRow = 3,
+                    colNames = F)
+
+# the start row of the data
+cop_t4_start <- 7
+
+# Adjusting row height for notes.
+t2_note_heights <- rep(14.3, length(notes1))
+
+
+
+t2_note_adjust <- note_adjuster(notes = c(1), table = 1)
+t2_note_heights[t1_note_adjust] = c(25)
+
+# Writing the data and notes into the template
+write_formatted_table(workbook = cop_template, 
+                      sheet_name = 'Table_4', 
+                      tables = list(cop_t4_final), 
+                      notes = notes2, 
+                      starting_row = cop_t4_start, 
+                      quarterly_format = c(2),
+                      note_row_heights = t2_note_heights)
 
 ############################################################################
 # Extra parts added for formula tables
 
 # Adding sources for formula tables
-source(paste0(path_to_project, "Regular_Tables/table_sources.R"))
+source(paste0(path_to_project, "Regular_Tables/CoP_table_sources.R"))
 
-# dropdowns used for formulas are added here
-source(paste0(path_to_project, "Regular_Tables/lists.R"))
 
 # Export ##########################################################################################
-openxlsx::saveWorkbook(template, paste0(path_to_project, glue("Family Court Tables ({pub_months_short} {pub_year}).xlsx")), overwrite = TRUE)
+openxlsx::saveWorkbook(cop_template, paste0(path_to_project, glue("Court of Protection Tables ({pub_months_short} {pub_year}).xlsx")), overwrite = TRUE)
 #openxlsx::saveWorkbook(template, paste0(path_to_project,"test_output_2022_q1.xlsx"), overwrite = TRUE)
