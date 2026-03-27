@@ -97,6 +97,7 @@ contest_probate <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'Con
   
 #notes_import <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'Notes.csv'), na = na_keys)
 notes_import <- Rs3tools::read_using(openxlsx::read.xlsx, paste0(csv_folder, 'Notes Workbook', " ", pub_year_quarter, '.xlsx'), sheet = 'Notes', na.strings = na_keys, sep.names = ' ') %>% as_tibble()
+cop_notes_import <- Rs3tools::read_using(openxlsx::read.xlsx, paste0(csv_folder, 'CoP Notes Workbook', " ", pub_year_quarter, '.xlsx'), sheet = 'Notes', na.strings = na_keys, sep.names = ' ') %>% as_tibble()
 
 #notes_import <- openxlsx::read.xlsx(paste0(path_to_project, 'Notes Workbook 2022 Q2.xlsx'), sheet = 'Notes', na.strings = na_keys, sep.names = ' ') %>% as_tibble()
 

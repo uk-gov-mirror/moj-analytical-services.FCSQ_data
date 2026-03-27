@@ -31,3 +31,6 @@ cop_t4_final <- cop_16_18 %>%
   arrange(desc(is.na(Quarter)), Year, Quarter)
 
 
+cop_t4_year_final <- cop_t4_final %>% filter(is.na(Quarter))
+cop_t4_qtr_final_a <- cop_t4_final %>% filter(Year == 2024, !is.na(Quarter))
+cop_t4_qtr_final_b <- cop_t4_final %>% filter(Year > 2024, !is.na(Quarter))

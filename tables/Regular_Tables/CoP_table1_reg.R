@@ -73,6 +73,8 @@ cop_t1_qtr <- tibble(Year = current_cop_qtr$Year,
 cop_t1_qtr_final <- cop_t1_qtr %>% 
   mutate(across(3:ncol(.), .fns = formula_add))
 
+cop_t1_qtr_final_a <- cop_t1_qtr_final %>% filter(Year == 2024) %>% mutate(across(3:ncol(.), .fns = formula_add))
+cop_t1_qtr_final_b <- cop_t1_qtr_final %>% filter(Year > 2024) %>% mutate(across(3:ncol(.), .fns = formula_add))
 
 
 

@@ -115,3 +115,7 @@ cop_t2_final <- cop_all_orders %>%
   full_join(cop_other_orders, by = c("Year", "Quarter")) %>%
   full_join(cop_interim_orders, by = c("Year", "Quarter")) %>%
   arrange(desc(is.na(Quarter)), Year, Quarter)
+
+cop_t2_year_final <- cop_t2_final %>% filter(is.na(Quarter))
+cop_t2_qtr_final_a <- cop_t2_final %>% filter(Year == 2024, !is.na(Quarter))
+cop_t2_qtr_final_b <- cop_t2_final %>% filter(Year > 2024, !is.na(Quarter))

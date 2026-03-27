@@ -21,7 +21,7 @@ cop_template <- openxlsx::loadWorkbook(file=paste0(path_to_project, "CoP Annex T
 source(paste0(path_to_project, "CoP_index.R"))
 
 # loads the footnotes for each table
-source(paste0(path_to_project, "footnotes.R"))
+source(paste0(path_to_project, "CoP footnotes.R"))
 
 #Formula tables. Formulas are added in the sheet as well using write formula.
 
@@ -37,21 +37,16 @@ openxlsx::writeData(wb = cop_template,
                     colNames = F)
 
 # Adjusting row height for notes.
-t2_note_heights <- rep(14.3, length(notes1))
-
-
-
-t2_note_adjust <- note_adjuster(notes = c(1), table = 1)
-t2_note_heights[t1_note_adjust] = c(25)
+cop_t1_note_heights <- rep(14.3, length(cop_notes1))
 
 # Writing the data and notes into the template
 write_formatted_table(workbook = cop_template, 
                       sheet_name = 'Table_1', 
-                      tables = list(cop_t1_year_final, cop_t1_qtr_final), 
-                      notes = notes2, 
+                      tables = list(cop_t1_year_final, cop_t1_qtr_final_a, cop_t1_qtr_final_b), 
+                      notes = cop_notes1, 
                       starting_row = cop_t1_start, 
-                      quarterly_format = c(2),
-                      note_row_heights = t2_note_heights)
+                      quarterly_format = c(2,3),
+                      note_row_heights = cop_t1_note_heights)
 
 ####################################################################
 
@@ -66,21 +61,20 @@ openxlsx::writeData(wb = cop_template,
                     colNames = F)
 
 # Adjusting row height for notes.
-t2_note_heights <- rep(14.3, length(notes1))
+cop_t3_note_heights <- rep(14.3, length(cop_notes3))
 
 
-
-t2_note_adjust <- note_adjuster(notes = c(1), table = 1)
-t2_note_heights[t1_note_adjust] = c(25)
+cop_t3_note_adjust <- note_adjuster(notes = c(2,3,4), table = 3)
+cop_t3_note_heights[cop_t3_note_adjust] = c(25,30,25)
 
 # Writing the data and notes into the template
 write_formatted_table(workbook = cop_template, 
                       sheet_name = 'Table_3', 
-                      tables = list(cop_t3_year_final, cop_t3_qtr_final), 
-                      notes = notes2, 
+                      tables = list(cop_t3_year_final, cop_t3_qtr_final_a, cop_t3_qtr_final_b), 
+                      notes = cop_notes3, 
                       starting_row = cop_t3_start, 
-                      quarterly_format = c(2),
-                      note_row_heights = t2_note_heights)
+                      quarterly_format = c(2,3),
+                      note_row_heights = cop_t3_note_heights)
 
 
 ####################################################################
@@ -108,21 +102,16 @@ openxlsx::writeData(wb = cop_template,
 cop_t2_start <- 6
 
 # Adjusting row height for notes.
-t2_note_heights <- rep(14.3, length(notes1))
-
-
-
-t2_note_adjust <- note_adjuster(notes = c(1), table = 1)
-t2_note_heights[t1_note_adjust] = c(25)
+cop_t2_note_heights <- rep(14.3, length(cop_notes2))
 
 # Writing the data and notes into the template
 write_formatted_table(workbook = cop_template, 
                       sheet_name = 'Table_2', 
-                      tables = list(cop_t2_final), 
-                      notes = notes2, 
+                      tables = list(cop_t2_year_final,cop_t2_qtr_final_a,cop_t2_qtr_final_b), 
+                      notes = cop_notes2, 
                       starting_row = cop_t2_start, 
-                      quarterly_format = c(2),
-                      note_row_heights = t2_note_heights)
+                      quarterly_format = c(2,3),
+                      note_row_heights = cop_t2_note_heights)
 
 ############################################################################
 
@@ -143,21 +132,20 @@ openxlsx::writeData(wb = cop_template,
 cop_t4_start <- 7
 
 # Adjusting row height for notes.
-t2_note_heights <- rep(14.3, length(notes1))
+cop_t4_note_heights <- rep(14.3, length(cop_notes4))
 
 
-
-t2_note_adjust <- note_adjuster(notes = c(1), table = 1)
-t2_note_heights[t1_note_adjust] = c(25)
+cop_t4_note_adjust <- note_adjuster(notes = c(1), table = 4)
+cop_t4_note_heights[cop_t4_note_adjust] = c(25)
 
 # Writing the data and notes into the template
 write_formatted_table(workbook = cop_template, 
                       sheet_name = 'Table_4', 
-                      tables = list(cop_t4_final), 
-                      notes = notes2, 
+                      tables = list(cop_t4_year_final,cop_t4_qtr_final_a,cop_t4_qtr_final_b), 
+                      notes = cop_notes4, 
                       starting_row = cop_t4_start, 
-                      quarterly_format = c(2),
-                      note_row_heights = t2_note_heights)
+                      quarterly_format = c(2,3),
+                      note_row_heights = cop_t4_note_heights)
 
 ############################################################################
 # Extra parts added for formula tables
