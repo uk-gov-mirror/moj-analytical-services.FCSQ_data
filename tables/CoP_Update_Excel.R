@@ -65,7 +65,7 @@ cop_t3_note_heights <- rep(14.3, length(cop_notes3))
 
 
 cop_t3_note_adjust <- note_adjuster(notes = c(2,3,4), table = 3)
-cop_t3_note_heights[cop_t3_note_adjust] = c(25,30,25)
+cop_t3_note_heights[cop_t3_note_adjust] = c(25,35,25)
 
 # Writing the data and notes into the template
 write_formatted_table(workbook = cop_template, 
