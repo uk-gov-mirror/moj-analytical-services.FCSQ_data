@@ -40,6 +40,14 @@ t3_list_row <- 7
 #Lookup end column
 t3_last_col <- num_to_letter(ncol(table_3_lookup))
 
+#Adds [x] to replace the CAO breakdown which is no longer collected on CCD
+na_adder(wb = template,
+         sheet = 'Table_3',
+         value = "[x]",
+         cols = start_col + 10,
+         lengths = rep(4, length(t3_years - 2014)),
+         start_row = 41)
+
 #Main Public Law formulae
 for (i in t3_pub_rows) {
   lookup_col <- 2
