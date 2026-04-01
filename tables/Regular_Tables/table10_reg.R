@@ -65,8 +65,8 @@ openxlsx::writeData(wb = template,
 # table
 #setting row heights
 t10_row_heights <- rep(15, length(notes10))
-t10_note_adjust <- note_adjuster(notes = c(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13), table = 10)
-t10_row_heights[t10_note_adjust] <- c(21.75, 24, 14.7, 24, 13.2, 14.7, 24, 21, 24, 36, 14.7, 14.7, 14.7)
+t10_note_adjust <- note_adjuster(notes = c(1, 2, 4, 7, 8, 9), table = 10)
+t10_row_heights[t10_note_adjust] <- c(24, 24, 24, 24, 24, 35)
 
 t10_col_length <- 16
 write_formatted_table(workbook = template, 
