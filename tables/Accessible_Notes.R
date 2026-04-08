@@ -213,8 +213,8 @@ new_t11_cols <- c(glue('Applicants - unrepresented parties\n[note {note_lookup_s
 
 t11_accessible <- t11_accessible %>% add_col_notes(table_num = 11, col_nums = t11_col_change, new_cols = new_t11_cols) %>% 
   mutate(Notes = case_when(`Category` == 'Adoption' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "04")}]'),
-                           `Category` == 'Divorce (incl. FR)' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "05")}, {note_lookup_selector(note_frame_list, 11, "13")}, {note_lookup_selector(note_frame_list, 11, "16")}'),
-                           `Category` == 'Financial Remedy' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "06")}, {note_lookup_selector(note_frame_list, 11, "07")}, {note_lookup_selector(note_frame_list, 11, "08")}'),
+                           `Category` == 'Divorce (incl. FR)' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "05")}, {note_lookup_selector(note_frame_list, 11, "13")}, {note_lookup_selector(note_frame_list, 11, "16")}]'),
+                           `Category` == 'Financial Remedy' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "06")}, {note_lookup_selector(note_frame_list, 11, "07")}, {note_lookup_selector(note_frame_list, 11, "08")}]'),
                            `Category` == 'Public Law' ~ glue('[note {note_lookup_selector(note_frame_list, 11, "09")}]')
   ))
 
@@ -283,10 +283,11 @@ new_t16_cols <- c(glue('Non-Molestation Orders applied for\n[note {note_lookup_s
 t16_accessible <- t16_accessible %>% add_col_notes(table_num = 16, col_nums = t16_col_change, new_cols = new_t16_cols)
 
 # Table 17
-title_note_t17 <- glue('[note {note_lookup_selector(note_frame_list, 17, "01")}')
-t17_col_change <- c(4, 6)
+title_note_t17 <- glue('[note {note_lookup_selector(note_frame_list, 17, "01")}]')
+t17_col_change <- c(4, 5, 6)
 new_t17_cols <- c(
                   glue('Total cases started\n[note {note_lookup_selector(note_frame_list, 17, "02")}]'),
+                  glue('Total orders (including interim and variations of existing orders)\n[note {note_lookup_selector(note_frame_list, 17, "03")}, {note_lookup_selector(note_frame_list, 17, "06")}]'),
                   glue('Total cases concluded\n[note {note_lookup_selector(note_frame_list, 17, "04")}, {note_lookup_selector(note_frame_list, 17, "05")}]')
                   
 )
@@ -297,10 +298,11 @@ t17_accessible <- t17_accessible %>%
 
 
 # Table 18
-title_note_t18 <- glue('[note {note_lookup_selector(note_frame_list, 18, "01")}')
-t18_col_change <- c(4, 6)
+title_note_t18 <- glue('[note {note_lookup_selector(note_frame_list, 18, "01")}]')
+t18_col_change <- c(4, 5, 6)
 new_t18_cols <- c(
   glue('Total cases started\n[note {note_lookup_selector(note_frame_list, 17, "02")}]'),
+  glue('Total orders (including interim and variations of existing orders)\n[note {note_lookup_selector(note_frame_list, 17, "03")}]'),
   glue('Total cases concluded\n[note {note_lookup_selector(note_frame_list, 17, "04")}, {note_lookup_selector(note_frame_list, 17, "05")}]')
   
 )
@@ -403,7 +405,7 @@ new_t23_cols <- c(glue('Registered applications - Application Type: Enduring Pow
                   glue('Registered applications - Case Subtype: Health and welfare\n[note {note_lookup_selector(note_frame_list, 23, "05")}]'),
                   glue('Registered applications - Gender of Donor: Female\n[note  {note_lookup_selector(note_frame_list, 23, "06")}]'),
                   glue('Registered applications - Gender of Donor: Male\n[note {note_lookup_selector(note_frame_list, 23, "06")}]'),
-                  glue('Registered applications - Gender of Donor: Unknown\n[note {note_lookup_selector(note_frame_list, 23, "01")}][note {note_lookup_selector(note_frame_list, 23, "06")}][note {note_lookup_selector(note_frame_list, 23, "08")}]'),
+                  glue('Registered applications - Gender of Donor: Unknown\n[note {note_lookup_selector(note_frame_list, 23, "01")}, {note_lookup_selector(note_frame_list, 23, "06")}, {note_lookup_selector(note_frame_list, 23, "08")}]'),
                   glue('Registered applications - Age of Donor: 18-24\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}]'),
                   glue('Registered applications - Age of Donor: 25-34\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}]'),
                   glue('Registered applications - Age of Donor: 35-44\n[note {note_lookup_selector(note_frame_list, 23, "07")}, {note_lookup_selector(note_frame_list, 23, "09")}]'),
@@ -465,7 +467,7 @@ title_note_t26 <- glue('[note {note_lookup_selector(note_frame_list, 26, "01")}]
 
 t26_col_change <- c(4,5,6,7,11,12,13,14)
 
-new_t26_cols <- c(glue('Digital or Paper\n[note {note_lookup_selector(note_frame_list, 26, "02")}'),
+new_t26_cols <- c(glue('Digital or Paper\n[note {note_lookup_selector(note_frame_list, 26, "02")}]'),
                   glue('Total Open Caseload\n[note {note_lookup_selector(note_frame_list, 26, "03")}, {note_lookup_selector(note_frame_list, 26, "04")}]'),
                   glue('Caseload type: Cases that are stopped, or new cases where HMCTS is waiting for documentation\n[note {note_lookup_selector(note_frame_list, 26, "05")}]'),
                   glue('Caseload type: The remaining caseload, which is workable\n[note {note_lookup_selector(note_frame_list, 26, "06")}]'),
