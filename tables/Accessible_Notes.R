@@ -184,8 +184,7 @@ t10_accessible <- t10_accessible %>% add_col_notes(table_num = 10, col_nums = t1
   mutate(Notes = case_when(`Category` == 'Adoption' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "02")}]'),
                            `Category` == 'Domestic Violence' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "13")}]'),
                            `Category` == 'Financial Remedy' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "13")}'),
-                           `Category` == 'Old Divorce (incl. annulment and FR)' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "03")}, {note_lookup_selector(note_frame_list, 10, "08")}, {note_lookup_selector(note_frame_list, 10, "11")}, {note_lookup_selector(note_frame_list, 10, "15")}, {note_lookup_selector(note_frame_list, 10, "13")}]'),
-                           `Category` == 'Public Law' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "09")}]')
+                           `Category` == 'Old Divorce (incl. annulment and FR)' ~ glue('[note {note_lookup_selector(note_frame_list, 10, "03")}, {note_lookup_selector(note_frame_list, 10, "08")}, {note_lookup_selector(note_frame_list, 10, "11")}, {note_lookup_selector(note_frame_list, 10, "15")}, {note_lookup_selector(note_frame_list, 10, "13")}]')
   ))
 
 

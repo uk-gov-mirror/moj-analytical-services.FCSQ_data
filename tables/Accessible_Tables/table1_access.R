@@ -13,6 +13,7 @@ t1_accessible_a <- full_t1 %>% select(Year, Quarter, contains('Cases started')) 
             `Forced Marriage Protection` = `Forced Marriage Protection Cases started`,
             `Female Genital Mutilation`= `Female Genital Mutilation Cases started`,
             `Adoption`= `Adoption Cases started`,
+            `Deprivation of liberty` = `Deprivation of Liberty Cases started`,
             `Total` = `Total Cases started`)
 
 t1_accessible_b <- full_t1 %>% select(Year, Quarter, contains('Cases closed')) %>% 
@@ -27,12 +28,13 @@ t1_accessible_b <- full_t1 %>% select(Year, Quarter, contains('Cases closed')) %
             `Forced Marriage Protection` = `Forced Marriage Protection Cases closed`,
             `Female Genital Mutilation`= `Female Genital Mutilation Cases closed`,
             `Adoption`= `Adoption Cases closed`,
+            `Deprivation of liberty` = `Deprivation of Liberty Cases closed`,
             `Total` = `Total Cases closed`)
 
 # Adding NA. These tend to remain the same quarter on quarter
 
 # Categories with NA before 2011. This is Public Law, Private Law, Domestic Violence, Adoption and Total
-t1_na_2011 <- c(4, 5, 8, 11, 12)
+t1_na_2011 <- c(4, 5, 8, 11, 13)
 
 # Adding the NA values for the categories to be replaced later
 t1_accessible <- bind_rows(t1_accessible_a, t1_accessible_b) %>% 
@@ -44,6 +46,13 @@ t1_accessible <- bind_rows(t1_accessible_a, t1_accessible_b) %>%
   mutate(`Forced Marriage Protection` = case_when(Year < 2018 ~ na_value,
                                                   TRUE ~ `Forced Marriage Protection`),
          `Female Genital Mutilation` = case_when((Year < 2018) ~ na_value,
-                                                 TRUE ~ `Female Genital Mutilation`)) %>% 
+                                                 TRUE ~ `Female Genital Mutilation`),
+         `Deprivation of liberty` = case_when(
+           (
+           (Year < 2023) | (Year == 2023 & Quarter %in% c('Q1', 'Q2'))
+           ) ~ na_value,
+           TRUE ~ `Deprivation of liberty`
+         )
+         ) %>% 
   mutate(Quarter = replace_na(Quarter, 'Annual'))
   

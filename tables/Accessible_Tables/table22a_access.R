@@ -1,5 +1,5 @@
 # Table 22a accessible
-full_t22a <- t22a_reg_qtr %>% ungroup()
+full_t22a <- bind_rows(t22a_reg_year,t22a_reg_qtr)
 
 t22a_accessible <- full_t22a %>% transmute(Year,
                                          Quarter = replace_na(Quarter, 'Annual'),
@@ -16,6 +16,7 @@ t22a_accessible <- full_t22a %>% transmute(Year,
                                          `Length between first order and expiration of final order: 3-6 months` = less_than_6,
                                          `Length between first order and expiration of final order: 6-9 months` = less_than_9,
                                          `Length between first order and expiration of final order: 9-12 months` = less_than_12,
-                                         `Length between first order and expiration of final order: Over 12 months` = over_12
+                                         `Length between first order and expiration of final order: Over 12 months` = over_12,
+                                         `Cases disposed` = case_close
                                          
                                          )
