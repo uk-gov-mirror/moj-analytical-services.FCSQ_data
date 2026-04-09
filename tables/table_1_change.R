@@ -93,8 +93,20 @@ fgmpo_case_close <- fgmpo_case %>% filter(Type == 'Cases concluded', Year > 2010
 
 fgm_fmpo_part <- bind_rows(fmpo_case_start, fmpo_case_close, fgmpo_case_start, fgmpo_case_close)
 
+#Deprivation of Liberty
+dol_case <- dol_hc_csv %>% group_by(Year,Quarter,Count_type) %>% summarise(Count = sum_na(Count)) %>% 
+  ungroup()
+
+dol_case_start <- dol_case %>% filter(Count_type == 'Cases Started') %>% 
+  transmute(Category = 'Deprivation of Liberty', Year = Year, Quarter = Quarter, Stage = 'Cases started', Count = Count)
+
+dol_case_close <- dol_case %>% filter(Count_type == 'Cases Closed') %>% 
+  transmute(Category = 'Deprivation of Liberty', Year = Year, Quarter = Quarter, Stage = 'Cases closed', Count = Count)
+
+dol_part <- bind_rows(dol_case_start, dol_case_close)
+
 #Preparing Table 1
-table_1_prep <- bind_rows(ca_part, divorce_part, fr_part, dv_part, fgm_fmpo_part, adopt_part)
+table_1_prep <- bind_rows(ca_part, divorce_part, fr_part, dv_part, fgm_fmpo_part, adopt_part, dol_part)
 all_cases <- table_1_prep %>% group_by(Year, Quarter, Stage) %>% summarise(Count = sum_na(Count)) %>% ungroup()
 all_cases_prep <- all_cases %>% filter(Year > 2010) %>% transmute(Category = 'Total', Year = Year, Quarter = Quarter, 
                                                                   Stage = Stage, Count = Count)

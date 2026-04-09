@@ -1,5 +1,100 @@
 #Table 22a
 
+# Annually
+
+dol_case_starts_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Cases Started') %>% 
+  group_by(Year) %>% 
+  summarise(case_starts = sum_na(Count))
+
+dol_under_12_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Child_Age', Ageband == '0-12 years') %>% 
+  group_by(Year) %>% 
+  summarise(under_12 = sum_na(Count))
+
+dol_under_15_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Child_Age', Ageband == '13-15 years') %>% 
+  group_by(Year) %>% 
+  summarise(under_15 = sum_na(Count))
+
+dol_under_18_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Child_Age', Ageband == '16-18 years') %>% 
+  group_by(Year) %>% 
+  summarise(under_18 = sum_na(Count))
+
+dol_unknown_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Child_Age', Ageband == 'Unknown') %>% 
+  group_by(Year) %>% 
+  summarise(unknown = sum_na(Count))
+
+dol_total_child_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Child_Sex') %>% 
+  group_by(Year) %>% 
+  summarise(total_child = sum_na(Count))
+
+dol_applications_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Applications') %>% 
+  group_by(Year) %>% 
+  summarise(total_apps = sum_na(Count))
+
+dol_total_orders_made_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Orders') %>% 
+  group_by(Year) %>% 
+  summarise(total_ords = sum_na(Count))
+
+dol_final_orders_made_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Final Order Made') %>% 
+  group_by(Year) %>% 
+  summarise(total_final = sum_na(Count))
+
+dol_less_than_3_span_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Final Order Made', Spanband == '0-3 months') %>% 
+  group_by(Year) %>% 
+  summarise(less_than_3 = sum_na(Count))
+
+dol_less_than_6_span_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Final Order Made', Spanband == '3-6 months') %>% 
+  group_by(Year) %>% 
+  summarise(less_than_6 = sum_na(Count))
+
+dol_less_than_9_span_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Final Order Made', Spanband == '6-9 months') %>% 
+  group_by(Year) %>% 
+  summarise(less_than_9 = sum_na(Count))
+
+dol_less_than_12_span_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Final Order Made', Spanband == '9-12 months') %>% 
+  group_by(Year) %>% 
+  summarise(less_than_12 = sum_na(Count))
+
+dol_over_12_span_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Final Order Made', Spanband == 'Over 12 months') %>% 
+  group_by(Year) %>% 
+  summarise(over_12 = sum_na(Count))
+
+dol_case_closed_year <- dol_hc_csv %>% 
+  filter(Count_type == 'Cases Closed') %>% 
+  group_by(Year) %>% 
+  summarise(case_close = sum_na(Count))
+
+
+
+# Joining the columns together
+dol_tables_annual <- list(dol_case_starts_year, dol_under_12_year, dol_under_15_year, dol_under_18_year, dol_unknown_year, 
+                   dol_total_child_year, dol_applications_year, 
+                   dol_total_orders_made_year, dol_final_orders_made_year,
+                   dol_less_than_3_span_year, dol_less_than_6_span_year, dol_less_than_9_span_year, dol_less_than_12_span_year, 
+                   dol_over_12_span_year, dol_case_closed_year)
+
+dol_tables_year <- reduce(dol_tables_annual, left_join, by = c('Year'))
+
+t22a_reg_year <- dol_tables_year %>% 
+  mutate(Quarter = NA, blank1 = NA) %>% 
+  relocate(blank1, .after = total_apps) %>% 
+  relocate(Quarter, .after = Year) %>%  
+  mutate(across(where(is.numeric), ~ replace_na(.x, 0)))
+
+
 # Quarterly #
 
 dol_case_starts_qtr <- dol_hc_csv %>% 
@@ -71,6 +166,11 @@ dol_over_12_span_qtr <- dol_hc_csv %>%
   filter(Count_type == 'Final Order Made', Spanband == 'Over 12 months') %>% 
   group_by(Year, Quarter) %>% 
   summarise(over_12 = sum_na(Count))
+
+dol_case_closed_qtr <- dol_hc_csv %>% 
+  filter(Count_type == 'Cases Closed') %>% 
+  group_by(Year, Quarter) %>% 
+  summarise(case_close = sum_na(Count))
   
 
 
@@ -79,7 +179,7 @@ dol_tables <- list(dol_case_starts_qtr, dol_under_12_qtr, dol_under_15_qtr, dol_
                    dol_total_child_qtr, dol_applications_qtr, 
                    dol_total_orders_made_qtr, dol_final_orders_made_qtr,
                    dol_less_than_3_span_qtr, dol_less_than_6_span_qtr, dol_less_than_9_span_qtr, dol_less_than_12_span_qtr, 
-                   dol_over_12_span_qtr)
+                   dol_over_12_span_qtr, dol_case_closed_qtr)
 
 dol_tables_qtr <- reduce(dol_tables, left_join, by = c('Year', 'Quarter'))
 

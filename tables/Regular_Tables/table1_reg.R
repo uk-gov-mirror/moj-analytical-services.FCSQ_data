@@ -23,6 +23,7 @@ t1_reg_year <- table1_annual %>%
            `Forced Marriage Protection Cases started`,
            `Female Genital Mutilation Cases started`,
            `Adoption Cases started`,
+           `Deprivation of Liberty Cases started`,
            `Total Cases started`,
            `Public Law Cases closed`,
            `Private Law Cases closed`,
@@ -32,6 +33,7 @@ t1_reg_year <- table1_annual %>%
            `Forced Marriage Protection Cases closed`,
            `Female Genital Mutilation Cases closed`,
            `Adoption Cases closed`,
+           `Deprivation of Liberty Cases closed`,
            `Total Cases closed`) %>%
   #Tidying up, replacing NA and adding blank column
   mutate(across(everything(), ~replace_na(.x, 0))) %>% 
@@ -59,6 +61,7 @@ t1_reg_qtr <- table1_quarterly %>%
            `Forced Marriage Protection Cases started`,
            `Female Genital Mutilation Cases started`,
            `Adoption Cases started`,
+           `Deprivation of Liberty Cases started`,
            `Total Cases started`,
            `Public Law Cases closed`,
            `Private Law Cases closed`,
@@ -68,6 +71,7 @@ t1_reg_qtr <- table1_quarterly %>%
            `Forced Marriage Protection Cases closed`,
            `Female Genital Mutilation Cases closed`,
            `Adoption Cases closed`,
+           `Deprivation of Liberty Cases closed`,
            `Total Cases closed`) %>%
   #Tidying up, replacing NA and adding blank column
   mutate(across(everything(), ~replace_na(.x, 0))) %>% 

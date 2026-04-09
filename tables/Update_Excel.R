@@ -74,7 +74,7 @@ write_formatted_table(workbook = template,
 # Adding expressions for missing values. As these are strings they have to be added separately from the numbers
 
 #Blocking before years before 2011 for some categories
-na_cols <- c(3, 4, 7, 10, 11, 13, 14, 17, 20, 21)
+na_cols <- c(3, 4, 7, 10, 12, 14, 15, 18, 21, 23)
 na_adder(wb = template,
          sheet = 'Table_1',
          value = "[x]",
@@ -83,7 +83,7 @@ na_adder(wb = template,
          start_row = t1_start)
 
 #Blocking forced marriage and female genital mutilation
-na_cols_fmpo_fgm <- c(8, 9, 18, 19)
+na_cols_fmpo_fgm <- c(8, 9, 19, 20)
 na_adder(wb = template,
          sheet = 'Table_1',
          value = "[x]",
@@ -94,9 +94,27 @@ na_adder(wb = template,
 na_adder(wb = template,
          sheet = 'Table_1',
          value = "[x]",
-         cols = c(8, 9, 18, 19),
+         cols = c(8, 9, 19, 20),
          lengths = c(28, 28, 28, 28),
          start_row = t1_start + nrow(t1_reg_year))
+
+#Blocking deprivation of liberty
+na_cols_dol <- c(11, 22)
+
+na_adder(wb = template,
+         sheet = 'Table_1',
+         value = "[x]",
+         cols = na_cols_dol,
+         lengths = rep(17, length(na_cols_dol)),
+         start_row = t1_start)
+
+na_adder(wb = template,
+         sheet = 'Table_1',
+         value = "[x]",
+         cols = na_cols_dol,
+         lengths = rep(50, length(na_cols_dol)),
+         start_row = t1_start + nrow(t1_reg_year))
+
 
 #Temporary Data Quality Issues blocked
 
@@ -918,10 +936,10 @@ t22a_row_heights[t22a_note_adjust] <- c(22.9)
 
 write_formatted_table(workbook = template, 
                       sheet_name = 'Table_22', 
-                      tables = list(t22a_reg_qtr_a, t22a_reg_qtr_b), 
+                      tables = list(t22a_reg_year, t22a_reg_qtr_a, t22a_reg_qtr_b), 
                       notes = notes22a, 
                       starting_row = t22a_start, 
-                      quarterly_format = c(1, 2))
+                      quarterly_format = c(2, 3))
 ####################################################################
 #OPG
 #Table 23
