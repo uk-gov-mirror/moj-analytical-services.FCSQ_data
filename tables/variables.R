@@ -1,8 +1,8 @@
 # Variables #######################################################################################
 
 pub_year <- 2025       # Specify the publication year and quarter - UPDATE IN THE FIRST QUARTER OF A NEW YEAR
-pub_quarter <- 3      # UPDATE EACH QUARTER
-annual_year <- 2024    # UPDATE IN THE FOURTH QUARTER OF EVERY YEAR
+pub_quarter <- 4      # UPDATE EACH QUARTER
+annual_year <- 2025    # UPDATE IN THE FOURTH QUARTER OF EVERY YEAR
 pub_date <-"18th December 2025" # UPDATE EACH QUARTER
 next_pub_date <- "26th March 2026"  # UPDATE EACH QUARTER
 path_to_project = '~/FCSQ_data/tables/'                                       # UPDATE ONLY IF YOU CHANGE THE LOCATION OF THE PROJECT FILES
