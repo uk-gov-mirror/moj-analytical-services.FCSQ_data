@@ -15,7 +15,7 @@ library(a11ytables)
 #library(mojtable)
 # to disable botor debug warning messages
 library(logger) 
-log_threshold(WARN, namespace = 'botor')
+logger::log_threshold(WARN, namespace = 'botor')
 
 #Loading Data
 source(paste0(path_to_project, "functions.R"))
