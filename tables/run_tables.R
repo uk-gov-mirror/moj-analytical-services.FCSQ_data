@@ -10,7 +10,8 @@ library(glue)
 library(readr)
 library(tidyverse)
 library(xltabr)
-library(a11ytables)
+#library(a11ytables)
+library(aftables)
 library(mojtable)
 
 # Variables #######################################################################################
