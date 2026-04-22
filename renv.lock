@@ -8,6 +8,11 @@
       }
     ]
   },
+  "Python": {
+    "Version": "3.12.3",
+    "Type": "virtualenv",
+    "Name": "./renv/python/virtualenvs/renv-python-3.12"
+  },
   "Packages": {
     "DBI": {
       "Package": "DBI",
@@ -5437,7 +5442,7 @@
       "NeedsCompilation": "no",
       "Author": "Jim Hester [aut], Lionel Henry [aut, cre], Kirill Müller [aut], Kevin Ushey [aut], Hadley Wickham [aut], Winston Chang [aut], Jennifer Bryan [ctb], Richard Cotton [ctb], Posit Software, PBC [cph, fnd]",
       "Maintainer": "Lionel Henry <lionel@posit.co>",
-      "Repository": "https://p3m.dev/cran/__linux__/noble/latest"
+      "Repository": "CRAN"
     },
     "xfun": {
       "Package": "xfun",
