@@ -21,7 +21,7 @@ cop_template <- openxlsx::loadWorkbook(file=paste0(path_to_project, "CoP Annex T
 source(paste0(path_to_project, "CoP_index.R"))
 
 # loads the footnotes for each table
-source(paste0(path_to_project, "CoP footnotes.R"))
+source(paste0(path_to_project, "CoP_footnotes.R"))
 
 #Formula tables. Formulas are added in the sheet as well using write formula.
 
