@@ -14,13 +14,13 @@ time_dates_quarter <- table10_alt %>% distinct(Year, Quarter) %>% filter(Quarter
 time_rowcount <- nrow(time_dates_annual) + nrow(time_dates_quarter)
 
 # formulae
-t10_start <- 15
+t10_start <- 13
 start_col <- 3
 
 #drop down list info - This is the cell containing the list
 t10_list_col <- 2
 t10_list_letter <- num_to_letter(t10_list_col)
-t10_list_row <- 9
+t10_list_row <- 7
 
 #Columns in Excel sheet. There are blank columns that are missed out.
 columns <- c(1,2,4,5,7,8,10,11,13,14)
@@ -65,8 +65,8 @@ openxlsx::writeData(wb = template,
 # table
 #setting row heights
 t10_row_heights <- rep(15, length(notes10))
-t10_note_adjust <- note_adjuster(notes = c(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13), table = 10)
-t10_row_heights[t10_note_adjust] <- c(21.75, 24, 14.7, 24, 13.2, 14.7, 24, 21, 24, 36, 14.7, 14.7, 14.7)
+t10_note_adjust <- note_adjuster(notes = c(1, 2, 4, 7, 8, 9), table = 10)
+t10_row_heights[t10_note_adjust] <- c(24, 24, 24, 24, 24, 35)
 
 t10_col_length <- 16
 write_formatted_table(workbook = template, 
