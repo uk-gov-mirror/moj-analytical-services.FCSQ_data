@@ -24,4 +24,4 @@ cop_reg_notes <- pmap(list(cop_notes_list, cop_table_sources_reg, blank_revision
 names(cop_reg_notes) <- glue('cop_notes{cop_no_tables_seq}')
 
 #Binding to use variable names instead of having to refer to the list
-rlang::env_bind(rlang::current_env(), !!!reg_notes)
+rlang::env_bind(rlang::current_env(), !!!cop_reg_notes)
