@@ -67,6 +67,11 @@ divorce_t12_input <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'D
 divorce_t12b_input <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV Divorce New Law', " ", pub_year_quarter, '.csv'), na = na_keys) %>% rename_with(str_to_title)
 dol_hc_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV High Court Deprivation of Liberty', " ", pub_year_quarter, '.csv'), na = na_keys) %>% rename_with(str_to_title)
 
+cop_t1_t2_input <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV CoP Applications and Orders', " ", pub_year_quarter, '.csv'), na = na_keys) %>% rename_with(str_to_title)
+cop_t3_input <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV CoP Timeliness', " ", pub_year_quarter, '.csv'), na = na_keys) %>% rename_with(str_to_title)
+cop_t4_input <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CSV CoP Property and Affairs Deputy Ages', " ", pub_year_quarter, '.csv'), na = na_keys) %>% rename_with(str_to_title)
+
+
 #Additional non csv inputs
 care_disposal_csv <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'CARE_FINAL', " ", pub_year_quarter,'.csv'), na = na_keys) %>% rename_with(str_to_title)
 
@@ -92,6 +97,7 @@ contest_probate <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'Con
   
 #notes_import <- Rs3tools::read_using(readr::read_csv, paste0(csv_folder, 'Notes.csv'), na = na_keys)
 notes_import <- Rs3tools::read_using(openxlsx::read.xlsx, paste0(csv_folder, 'Notes Workbook', " ", pub_year_quarter, '.xlsx'), sheet = 'Notes', na.strings = na_keys, sep.names = ' ') %>% as_tibble()
+cop_notes_import <- Rs3tools::read_using(openxlsx::read.xlsx, paste0(csv_folder, 'CoP Notes Workbook', " ", pub_year_quarter, '.xlsx'), sheet = 'Notes', na.strings = na_keys, sep.names = ' ') %>% as_tibble()
 
 #notes_import <- openxlsx::read.xlsx(paste0(path_to_project, 'Notes Workbook 2022 Q2.xlsx'), sheet = 'Notes', na.strings = na_keys, sep.names = ' ') %>% as_tibble()
 
